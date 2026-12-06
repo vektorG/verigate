@@ -1,0 +1,275 @@
+{
+  "generatedAt": "2026-12-03T18:32:28.616Z",
+  "chainId": 11155111,
+  "owner": "0xeB33465E53b824770Ccb428750edfB405776636B",
+  "agents": {
+    "alpha": {
+      "address": "0x55e6b3638fF4191dC5824120103Ebe90aA2388f6",
+      "agentId": "1"
+    },
+    "beta": {
+      "address": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f",
+      "agentId": "2"
+    }
+  },
+  "contracts": {
+    "agentRegistry": "0x447610b911ab245ff55b91b79c84a4c9dc5dab82",
+    "ethRegistry": "0xd4ebcbbdf463c9c45784603db0ddd499bc44a8b4",
+    "ethRegistrar": "0xf633e7fc17e2bbe0d0965d18ec1821dcb754a3d3",
+    "universalResolverV2": "0x24e1d8e068620b647ca097f961a61055f4f42d72",
+    "permissionedResolverImpl": "0x115eb53f0c60696633855f90b138178fb40b2b2c",
+    "verifiableFactory": "0xda70306c98e97ece36f997a21368e53298572991",
+    "mockUsdc": "0x240b0316df57887dbbe58b586508b19e633a14aa",
+    "sharedResolver": "0x78b3A52D1256b47141320a2705490D2C32338Def",
+    "resolverA": "0xE6F50565F6631e4F1D11a4aB788e97F6187BC17e",
+    "resolverB": "0xAE3b6A35F35CEBB1A12932d416bE5DEe12767Ad0"
+  },
+  "names": [
+    {
+      "name": "mfleet-alpha.eth",
+      "label": "mfleet-alpha",
+      "labelhash": "0xa0abe74e7448da577b49810872c844aa8bcf1271727e674fd6c8e83c71f6aa84",
+      "namehash": "0xaea2219fbf9e60286be9ac7dfcd91b7993384f8111d1f00a55fe05bde5339d57",
+      "owner": "0xeB33465E53b824770Ccb428750edfB405776636B",
+      "subregistry": "0x0000000000000000000000000000000000000000",
+      "referrer": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "duration": "31536000",
+      "paymentToken": "0x240b0316df57887dbbe58b586508b19e633a14aa",
+      "commitment": "0x9940e343baa2d59564cb231ec181c60caeb0bd5ff9e5dd9f377fcb916205b89c",
+      "registrationTx": {
+        "hash": "0x18aad89457246e0fef6e7ef0321bf4ece188ff741384461643b7f2a531dd52d3",
+        "block": "12264622",
+        "status": "success",
+        "explorer": "https://sepolia.etherscan.io/tx/0x18aad89457246e0fef6e7ef0321bf4ece188ff741384461643b7f2a531dd52d3"
+      }
+    },
+    {
+      "name": "mfleet-beta.eth",
+      "label": "mfleet-beta",
+      "labelhash": "0x05aec051bd2befcd2dc7fad502f8439184e2e91e45694ffa9107af9a1f008f83",
+      "namehash": "0xb8538bb5f58c1b483682639bab20aaec9270deec23e96a1ad215c5566fffefac",
+      "owner": "0xeB33465E53b824770Ccb428750edfB405776636B",
+      "subregistry": "0x0000000000000000000000000000000000000000",
+      "referrer": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "duration": "31536000",
+      "paymentToken": "0x240b0316df57887dbbe58b586508b19e633a14aa",
+      "commitment": "0x25deb7f5bd4a00f6be72a9e7dc197ff80642472cd4d825c83c76096ebcdbe8de",
+      "registrationTx": {
+        "hash": "0x687b016462de7b165399c33c1ed88973dc10e4457aba02b8dd00b0f2a8ca7af7",
+        "block": "12264623",
+        "status": "success",
+        "explorer": "https://sepolia.etherscan.io/tx/0x687b016462de7b165399c33c1ed88973dc10e4457aba02b8dd00b0f2a8ca7af7"
+      }
+    }
+  ],
+  "phaseA": {
+    "description": "shared resolver: AGENT_A key-scoped setter role allows writing BETA",
+    "succeedTx": {
+      "hash": "0xb41cdcfe287b07e7a50c69a919696ee29b54f474f58d7974048131c38e5fc141",
+      "block": "12264634",
+      "status": "success",
+      "explorer": "https://sepolia.etherscan.io/tx/0xb41cdcfe287b07e7a50c69a919696ee29b54f474f58d7974048131c38e5fc141"
+    },
+    "grantTx": {
+      "hash": "0x3e3f094d0c01dfeed756eaa00a90929b1808da141d8ad0bb1b5e5a003d111d01",
+      "block": "12264633",
+      "status": "success",
+      "explorer": "https://sepolia.etherscan.io/tx/0x3e3f094d0c01dfeed756eaa00a90929b1808da141d8ad0bb1b5e5a003d111d01"
+    },
+    "value": "phase-a-shared-resolver-write"
+  },
+  "commits": {
+    "mfleet-alpha": {
+      "commitment": "0x9940e343baa2d59564cb231ec181c60caeb0bd5ff9e5dd9f377fcb916205b89c",
+      "timestamp": "1796322264",
+      "tx": {
+        "hash": "0x630922528ed4dccd402de35eac96f6bd7799092a1a2550ed1796c76d27979ee0",
+        "block": "12264615",
+        "status": "success",
+        "explorer": "https://sepolia.etherscan.io/tx/0x630922528ed4dccd402de35eac96f6bd7799092a1a2550ed1796c76d27979ee0"
+      }
+    },
+    "mfleet-beta": {
+      "commitment": "0x25deb7f5bd4a00f6be72a9e7dc197ff80642472cd4d825c83c76096ebcdbe8de",
+      "timestamp": "1796322276",
+      "tx": {
+        "hash": "0x6ddf2ab66af7e5d5ecf516e83db197b0dfff5e9eeca0e952932ed76fe8675ffd",
+        "block": "12264616",
+        "status": "success",
+        "explorer": "https://sepolia.etherscan.io/tx/0x6ddf2ab66af7e5d5ecf516e83db197b0dfff5e9eeca0e952932ed76fe8675ffd"
+      }
+    }
+  },
+  "records": {
+    "mfleet-alpha.eth": {
+      "resolver": "0xE6F50565F6631e4F1D11a4aB788e97F6187BC17e",
+      "address": "0x55e6b3638ff4191dc5824120103ebe90aa2388f6",
+      "text": {
+        "agent-context": "{\n  \"version\": \"1\",\n  \"role\": \"MandateFleet policy-bound trading agent\",\n  \"ens\": \"mfleet-alpha.eth\",\n  \"agentId\": \"1\",\n  \"registry\": \"0x447610b911ab245ff55b91b79c84a4c9dc5dab82\",\n  \"card\": \"https://github.com/vektorG/mandate-fleet\",\n  \"policy\": \"Executes only within a signed Mandate; verification is fail-closed; no self-escalation.\"\n}",
+        "agent-endpoint[web]": "https://github.com/vektorG/mandate-fleet",
+        "agent-registration[0x0001000003aa36a714447610b911ab245ff55b91b79c84a4c9dc5dab82][1]": "1"
+      },
+      "data": {
+        "accounts[11155111]": "0x00000000000000000000000055e6b3638ff4191dc5824120103ebe90aa2388f6",
+        "accounts[11155111][0x55e6b3638ff4191dc5824120103ebe90aa2388f6]": "0x000000000000000000000000000000000000000000000000000000006cf2e8b40000000000000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000000004118cd07e157d065f9fc4333928e049e5482cf6bb8ebe6bdbe09556adb8549ebf80974a8be989942ec3c7b2c14b1bad7047a4d23c9298e53b3bb69a9c2803358f21c00000000000000000000000000000000000000000000000000000000000000",
+        "payment-preference": "0x0001000003aa36a7141c7d4b196cb0c7b01d743fbc6116a902379c72380001000003aa36a714fff9976782d46cc05630d1f6ebab18b2324d6b14"
+      }
+    },
+    "mfleet-beta.eth": {
+      "resolver": "0xAE3b6A35F35CEBB1A12932d416bE5DEe12767Ad0",
+      "address": "0x27f1e5619aa4b7aa6106be1ea7d131cb918fa32f",
+      "text": {
+        "agent-context": "{\n  \"version\": \"1\",\n  \"role\": \"MandateFleet policy-bound trading agent\",\n  \"ens\": \"mfleet-beta.eth\",\n  \"agentId\": \"2\",\n  \"registry\": \"0x447610b911ab245ff55b91b79c84a4c9dc5dab82\",\n  \"card\": \"https://github.com/vektorG/mandate-fleet\",\n  \"policy\": \"Executes only within a signed Mandate; verification is fail-closed; no self-escalation.\"\n}",
+        "agent-endpoint[web]": "https://github.com/vektorG/mandate-fleet",
+        "agent-registration[0x0001000003aa36a714447610b911ab245ff55b91b79c84a4c9dc5dab82][2]": "1"
+      },
+      "data": {
+        "accounts[11155111]": "0x00000000000000000000000027f1e5619aa4b7aa6106be1ea7d131cb918fa32f",
+        "accounts[11155111][0x27f1e5619aa4b7aa6106be1ea7d131cb918fa32f]": "0x000000000000000000000000000000000000000000000000000000006cf2e8b4000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000419c93ef9d83235a53c40e82d182b70f04fbb568ab130a8a4db5ba1da71e66c3ad085e870e768d763320e187ae1f3a834989319bb03aa188855c33e4ed3898269d1c00000000000000000000000000000000000000000000000000000000000000",
+        "payment-preference": "0x0001000003aa36a7141c7d4b196cb0c7b01d743fbc6116a902379c72380001000003aa36a714fff9976782d46cc05630d1f6ebab18b2324d6b14"
+      }
+    }
+  },
+  "phaseB": {
+    "description": "per-name resolvers: AGENT_A has no role on BETA's resolver",
+    "revertTx": {
+      "hash": "0x9f87e2a9f9fcc288eede9eed9fcc02534076c8f2920d3e2547eb4a0fff24b2e2",
+      "block": "12264648",
+      "status": "reverted",
+      "explorer": "https://sepolia.etherscan.io/tx/0x9f87e2a9f9fcc288eede9eed9fcc02534076c8f2920d3e2547eb4a0fff24b2e2"
+    },
+    "revertData": "0x4b27a1330eb67ac3d846c66620149339afafba0bea3690807b6bd24abcbfc47b8919f398000000000000000000000000000000000000000000000000000000000000001000000000000000000000000055e6b3638ff4191dc5824120103ebe90aa2388f6",
+    "revertError": "EACUnauthorizedAccountRoles(6654793338975874073312747529972591099847889057846901160559539720112987304856, 16, 0x55e6b3638fF4191dC5824120103Ebe90aA2388f6)",
+    "betaValueAfter": "https://github.com/vektorG/mandate-fleet",
+    "resolverA": "0xE6F50565F6631e4F1D11a4aB788e97F6187BC17e",
+    "resolverB": "0xAE3b6A35F35CEBB1A12932d416bE5DEe12767Ad0"
+  },
+  "transactions": {
+    "deploy:AgentRegistry": {
+      "hash": "0xb106c842111898b01746d0ad8ff12a537ceac59b2648b7e8fe731ca1f69818c4",
+      "block": "12264599",
+      "status": "success",
+      "explorer": "https://sepolia.etherscan.io/tx/0xb106c842111898b01746d0ad8ff12a537ceac59b2648b7e8fe731ca1f69818c4"
+    },
+    "registerAgent:alpha": {
+      "hash": "0xff1a87dd8737f39dcf27cff0b725feccb48b8021fef57b4bffd629f4f96202a6",
+      "block": "12264600",
+      "status": "success",
+      "explorer": "https://sepolia.etherscan.io/tx/0xff1a87dd8737f39dcf27cff0b725feccb48b8021fef57b4bffd629f4f96202a6"
+    },
+    "registerAgent:beta": {
+      "hash": "0x7576a2cc3c8f182923dacfa28b8a9a4c15a2ff226a18c6cd832a9040579c3b9f",
+      "block": "12264606",
+      "status": "success",
+      "explorer": "https://sepolia.etherscan.io/tx/0x7576a2cc3c8f182923dacfa28b8a9a4c15a2ff226a18c6cd832a9040579c3b9f"
+    },
+    "mint:MockUSDC": {
+      "hash": "0xb9046a21554dc6bca4f5277fc26aebd09eae23d22df637061fae770b0130d7a4",
+      "block": "12264610",
+      "status": "success",
+      "explorer": "https://sepolia.etherscan.io/tx/0xb9046a21554dc6bca4f5277fc26aebd09eae23d22df637061fae770b0130d7a4"
+    },
+    "approve:ETHRegistrar": {
+      "hash": "0x598385bad721ca0157ec7690c8bef7bf76c0fc73a1a802713d9d3186362f848b",
+      "block": "12264611",
+      "status": "success",
+      "explorer": "https://sepolia.etherscan.io/tx/0x598385bad721ca0157ec7690c8bef7bf76c0fc73a1a802713d9d3186362f848b"
+    },
+    "deploy:shared": {
+      "hash": "0xd177fe633bbd300101926939b2a2037e913b8c4749d0b1d4d99a0fc432ab1b21",
+      "block": "12264613",
+      "status": "success",
+      "explorer": "https://sepolia.etherscan.io/tx/0xd177fe633bbd300101926939b2a2037e913b8c4749d0b1d4d99a0fc432ab1b21"
+    },
+    "register:mfleet-alpha": {
+      "hash": "0x18aad89457246e0fef6e7ef0321bf4ece188ff741384461643b7f2a531dd52d3",
+      "block": "12264622",
+      "status": "success",
+      "explorer": "https://sepolia.etherscan.io/tx/0x18aad89457246e0fef6e7ef0321bf4ece188ff741384461643b7f2a531dd52d3"
+    },
+    "register:mfleet-beta": {
+      "hash": "0x687b016462de7b165399c33c1ed88973dc10e4457aba02b8dd00b0f2a8ca7af7",
+      "block": "12264623",
+      "status": "success",
+      "explorer": "https://sepolia.etherscan.io/tx/0x687b016462de7b165399c33c1ed88973dc10e4457aba02b8dd00b0f2a8ca7af7"
+    },
+    "phaseA:records:alpha:first": {
+      "hash": "0x0bd717f7528075aaef15ca2f9d4f0600c90cb1c75ceb56dfc8050e68519bac67",
+      "block": "12264625",
+      "status": "success",
+      "explorer": "https://sepolia.etherscan.io/tx/0x0bd717f7528075aaef15ca2f9d4f0600c90cb1c75ceb56dfc8050e68519bac67"
+    },
+    "phaseA:records:alpha": {
+      "hash": "0xc0db593c316470276b2c08d5bb5ab82e7febbead3777d58a0d9ae7db477d529c",
+      "block": "12264631",
+      "status": "success",
+      "explorer": "https://sepolia.etherscan.io/tx/0xc0db593c316470276b2c08d5bb5ab82e7febbead3777d58a0d9ae7db477d529c"
+    },
+    "phaseA:records:beta": {
+      "hash": "0xa4a0a7d2495509c6ae581111548f7c9accaf0bf6e14b6463310183db7d8cfb2e",
+      "block": "12264632",
+      "status": "success",
+      "explorer": "https://sepolia.etherscan.io/tx/0xa4a0a7d2495509c6ae581111548f7c9accaf0bf6e14b6463310183db7d8cfb2e"
+    },
+    "phaseA:grant": {
+      "hash": "0x3e3f094d0c01dfeed756eaa00a90929b1808da141d8ad0bb1b5e5a003d111d01",
+      "block": "12264633",
+      "status": "success",
+      "explorer": "https://sepolia.etherscan.io/tx/0x3e3f094d0c01dfeed756eaa00a90929b1808da141d8ad0bb1b5e5a003d111d01"
+    },
+    "phaseA:write:beta": {
+      "hash": "0xb41cdcfe287b07e7a50c69a919696ee29b54f474f58d7974048131c38e5fc141",
+      "block": "12264634",
+      "status": "success",
+      "explorer": "https://sepolia.etherscan.io/tx/0xb41cdcfe287b07e7a50c69a919696ee29b54f474f58d7974048131c38e5fc141"
+    },
+    "deploy:resolverA": {
+      "hash": "0xff6abd2bc972cd9be9d72ba1298bc4c741a1f4c3c0dbf311e00e0cde52185e50",
+      "block": "12264636",
+      "status": "success",
+      "explorer": "https://sepolia.etherscan.io/tx/0xff6abd2bc972cd9be9d72ba1298bc4c741a1f4c3c0dbf311e00e0cde52185e50"
+    },
+    "deploy:resolverB": {
+      "hash": "0xbbf09b956d795cfee40ef547075e3277e0f8099ff66d048565fdee4874fb84fc",
+      "block": "12264640",
+      "status": "success",
+      "explorer": "https://sepolia.etherscan.io/tx/0xbbf09b956d795cfee40ef547075e3277e0f8099ff66d048565fdee4874fb84fc"
+    },
+    "phaseB:records:alpha": {
+      "hash": "0xca82d934694dd2d6fe86eea9abbd045dfc223c2561f66f583faca70e00ec4159",
+      "block": "12264644",
+      "status": "success",
+      "explorer": "https://sepolia.etherscan.io/tx/0xca82d934694dd2d6fe86eea9abbd045dfc223c2561f66f583faca70e00ec4159"
+    },
+    "phaseB:records:beta": {
+      "hash": "0x9c686abc9b051a40385d886a3356656775e0bbceda970b390c57782914855fec",
+      "block": "12264645",
+      "status": "success",
+      "explorer": "https://sepolia.etherscan.io/tx/0x9c686abc9b051a40385d886a3356656775e0bbceda970b390c57782914855fec"
+    },
+    "phaseB:repoint:alpha": {
+      "hash": "0xaa244fe4cb3e32d7f3516bc16919cd336ec33667dbca532c03fd98015860f89d",
+      "block": "12264642",
+      "status": "success",
+      "explorer": "https://sepolia.etherscan.io/tx/0xaa244fe4cb3e32d7f3516bc16919cd336ec33667dbca532c03fd98015860f89d"
+    },
+    "phaseB:repoint:beta": {
+      "hash": "0x7a8fa50715a5cdf367279cbf9fbafcb27a75b774830acbcf0bf89e431bb17f32",
+      "block": "12264643",
+      "status": "success",
+      "explorer": "https://sepolia.etherscan.io/tx/0x7a8fa50715a5cdf367279cbf9fbafcb27a75b774830acbcf0bf89e431bb17f32"
+    },
+    "phaseB:grant": {
+      "hash": "0xff637d921a4a8f97534505a08405f59a6dc6e1fc049f30c92c45bd9dea8ae40e",
+      "block": "12264647",
+      "status": "success",
+      "explorer": "https://sepolia.etherscan.io/tx/0xff637d921a4a8f97534505a08405f59a6dc6e1fc049f30c92c45bd9dea8ae40e"
+    },
+    "phaseB:revert": {
+      "hash": "0x9f87e2a9f9fcc288eede9eed9fcc02534076c8f2920d3e2547eb4a0fff24b2e2",
+      "block": "12264648",
+      "status": "reverted",
+      "explorer": "https://sepolia.etherscan.io/tx/0x9f87e2a9f9fcc288eede9eed9fcc02534076c8f2920d3e2547eb4a0fff24b2e2"
+    }
+  }
+}
