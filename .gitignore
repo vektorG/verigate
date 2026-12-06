@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+data/
+
+# Generated UI provenance data is committed for the public deployment.
+!ui/src/data/
+!ui/src/data/captured.json
+
+*.export
+.env
+.env.*

@@ -1,0 +1,2535 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-04T10:51:39.504Z",
+  "chain": {
+    "chainId": 11155111,
+    "name": "Ethereum Sepolia"
+  },
+  "sources": {
+    "ens": {
+      "sourceFile": "data/ens-evidence.json",
+      "capturedAt": "2026-12-03T18:32:28.616Z"
+    },
+    "uniswap": {
+      "sourceFile": "data/uniswap-evidence.json",
+      "capturedAt": "2026-12-04T03:45:07.745Z"
+    }
+  },
+  "verifyNow": "1796357566",
+  "mandate": {
+    "owner": "0xeB33465E53b824770Ccb428750edfB405776636B",
+    "agent": "0x55e6b3638fF4191dC5824120103Ebe90aA2388f6",
+    "tokenIn": "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238",
+    "tokenOut": "0xfff9976782d46cc05630d1f6ebab18b2324d6b14",
+    "maxAmountIn": "5000000",
+    "minAmountOut": "21094405407212",
+    "allowedRouter": "0x7E4f6c5e954Da5c61B3423D81E2277431Ac043f3",
+    "recipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f",
+    "deadline": "1796357666",
+    "nonce": "1796355866",
+    "signature": "0x2ccee15e73988216cfe4544fb158b1388ca6461c84826caf57014b86801910fb1b2459ac908e48c132de0ad30e559bbd3ea030a94f5915889940bcafafab26c81b",
+    "provenance": {
+      "sourceFile": "data/uniswap-evidence.json",
+      "capturedAt": "2026-12-04T03:45:07.745Z"
+    }
+  },
+  "quotes": {
+    "api": {
+      "tokenIn": "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238",
+      "tokenOut": "0xfff9976782d46cc05630d1f6ebab18b2324d6b14",
+      "amountIn": "1000000",
+      "amountOut": "21200407444435",
+      "source": "uniswap-trading-api"
+    },
+    "onchain": {
+      "tokenIn": "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238",
+      "tokenOut": "0xfff9976782d46cc05630d1f6ebab18b2324d6b14",
+      "amountIn": "1000000",
+      "amountOut": "21200407444435",
+      "source": "quoter-v2-fee-100"
+    },
+    "divergenceBps": "0",
+    "toleranceBps": "50",
+    "routeFee": 100,
+    "quoterV2": {
+      "fee100": {
+        "fee": 100,
+        "amountOut": "21200407444435",
+        "sqrtPriceX96After": "364814647147360341234987940986326",
+        "initializedTicksCrossed": 0,
+        "gasEstimate": "94730"
+      },
+      "fee3000": {
+        "fee": 3000,
+        "amountOut": "21133407737542",
+        "sqrtPriceX96After": "364767937342458910408961741944341",
+        "initializedTicksCrossed": 1,
+        "gasEstimate": "95521"
+      }
+    },
+    "provenance": {
+      "sourceFile": "data/uniswap-evidence.json",
+      "capturedAt": "2026-12-04T03:45:07.745Z"
+    }
+  },
+  "raw": {
+    "label": "Raw API payload",
+    "calldata": "0x3593564c000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000006b123e21000000000000000000000000000000000000000000000000000000000000000200040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000001a0000000000000000000000000000000000000000000000000000000000000014000000000000000000000000027f1e5619aa4b7aa6106be1ea7d131cb918fa32f00000000000000000000000000000000000000000000000000000000000f42400000000000000000000000000000000000000000000000000000132f6c8a81ec00000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000120000000000000000000000000000000000000000000000000000000000000002b1c7d4b196cb0c7b01d743fbc6116a902379c7238000064fff9976782d46cc05630d1f6ebab18b2324d6b1400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000060000000000000000000000000000000000000000000000000000000000000000000000000000000000000000027f1e5619aa4b7aa6106be1ea7d131cb918fa32f0000000000000000000000000000000000000000000000000000000000000000756e6978000001a23f273a938000ba2d5ab81a210100",
+    "decoded": {
+      "deadline": "1796357665",
+      "commandTypes": [
+        0,
+        4
+      ],
+      "commands": [
+        "V3_SWAP_EXACT_IN",
+        "SWEEP"
+      ],
+      "amountIn": "1000000",
+      "amountOutMin": "21094405407212",
+      "recipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f",
+      "path": [
+        {
+          "tokenIn": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+          "tokenOut": "0xfff9976782d46cc05630d1f6ebab18b2324d6b14",
+          "fee": 100
+        }
+      ],
+      "minHopPriceX36": []
+    },
+    "verdict": {
+      "ok": false,
+      "code": "SLIPPAGE_FIELD_MISSING",
+      "details": "decoded V3_SWAP_EXACT_IN has no minHopPriceX36 per-hop floors",
+      "trace": [
+        {
+          "ts": 1796381499461,
+          "step": "mandate",
+          "verdict": "pass",
+          "details": {
+            "owner": "0xeB33465E53b824770Ccb428750edfB405776636B",
+            "agent": "0x55e6b3638fF4191dC5824120103Ebe90aA2388f6",
+            "deadline": "1796357666"
+          }
+        },
+        {
+          "ts": 1796381499461,
+          "step": "policy",
+          "verdict": "pass",
+          "details": {
+            "amountIn": "1000000",
+            "spentToday": "0",
+            "dailyCap": "10000000000000000000"
+          }
+        },
+        {
+          "ts": 1796381499461,
+          "step": "quote",
+          "verdict": "pass",
+          "details": {
+            "divergenceBps": "0",
+            "toleranceBps": "50"
+          }
+        },
+        {
+          "ts": 1796381499461,
+          "step": "envelope",
+          "verdict": "pass",
+          "details": {
+            "to": "0x7E4f6c5e954Da5c61B3423D81E2277431Ac043f3",
+            "value": "0",
+            "chainId": 11155111
+          }
+        },
+        {
+          "ts": 1796381499464,
+          "step": "decode",
+          "verdict": "pass",
+          "details": {
+            "commandTypes": [
+              0,
+              4
+            ],
+            "deadline": "1796357665"
+          }
+        },
+        {
+          "ts": 1796381499464,
+          "step": "commands",
+          "verdict": "pass",
+          "details": {
+            "commands": [
+              "V3_SWAP_EXACT_IN",
+              "SWEEP"
+            ],
+            "effectiveFinalRecipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f"
+          }
+        },
+        {
+          "ts": 1796381499464,
+          "step": "calldata",
+          "verdict": "fail",
+          "code": "SLIPPAGE_FIELD_MISSING",
+          "details": {
+            "details": "decoded V3_SWAP_EXACT_IN has no minHopPriceX36 per-hop floors"
+          }
+        },
+        {
+          "ts": 1796381499464,
+          "step": "slippage",
+          "verdict": "skip"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "SLIPPAGE_FIELD_MISSING",
+          "details": "V3_SWAP_EXACT_IN has no minHopPriceX36 per-hop floors"
+        },
+        {
+          "code": "SLIPPAGE_FIELD_MISSING",
+          "details": "decoded V3_SWAP_EXACT_IN has no minHopPriceX36 per-hop floors"
+        }
+      ],
+      "decoded": {
+        "deadline": "1796357665",
+        "commandTypes": [
+          0,
+          4
+        ],
+        "commands": [
+          {
+            "name": "V3_SWAP_EXACT_IN",
+            "type": 0,
+            "recipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f",
+            "amountIn": "1000000",
+            "amountOutMin": "21094405407212",
+            "path": [
+              {
+                "tokenIn": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+                "tokenOut": "0xfff9976782d46cc05630d1f6ebab18b2324d6b14",
+                "fee": 100
+              }
+            ],
+            "minHopPriceX36": []
+          },
+          {
+            "name": "SWEEP",
+            "type": 4,
+            "recipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f"
+          }
+        ],
+        "effectiveFinalRecipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f",
+        "swaps": [
+          {
+            "recipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f",
+            "effectiveRecipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f",
+            "amountIn": "1000000",
+            "amountOutMin": "21094405407212",
+            "tokenIn": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+            "tokenOut": "0xfff9976782d46cc05630d1f6ebab18b2324d6b14",
+            "path": [
+              {
+                "tokenIn": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+                "tokenOut": "0xfff9976782d46cc05630d1f6ebab18b2324d6b14",
+                "fee": 100
+              }
+            ],
+            "minHopPriceX36": []
+          }
+        ]
+      }
+    },
+    "recordedVerdict": "SLIPPAGE_FIELD_MISSING",
+    "chainCall": "ACCEPTS",
+    "broadcast": false,
+    "provenance": {
+      "sourceFile": "data/uniswap-evidence.json",
+      "capturedAt": "2026-12-04T03:45:07.745Z"
+    }
+  },
+  "hardened": {
+    "label": "Hardened payload",
+    "calldata": "0x3593564c000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000006b123e21000000000000000000000000000000000000000000000000000000000000000200040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000001c0000000000000000000000000000000000000000000000000000000000000016000000000000000000000000027f1e5619aa4b7aa6106be1ea7d131cb918fa32f00000000000000000000000000000000000000000000000000000000000f42400000000000000000000000000000000000000000000000000000132f6c8a81ec00000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000120000000000000000000000000000000000000000000000000000000000000002b1c7D4B196Cb0C7B01d743Fbc6116a902379C7238000064fFf9976782d46CC05630D1f6eBAb18b2324d6B1400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000f226e2cf47843b44e3aab2f4de33000000000000000000000000000000000000000000000000000000000000000000000060000000000000000000000000000000000000000000000000000000000000000000000000000000000000000027f1e5619aa4b7aa6106be1ea7d131cb918fa32f0000000000000000000000000000000000000000000000000000000000000000",
+    "decoded": {
+      "deadline": "1796357665",
+      "commandTypes": [
+        0,
+        4
+      ],
+      "commands": [
+        "V3_SWAP_EXACT_IN",
+        "SWEEP"
+      ],
+      "amountIn": "1000000",
+      "amountOutMin": "21094405407212",
+      "recipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f",
+      "path": [
+        {
+          "tokenIn": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+          "tokenOut": "0xfff9976782d46cc05630d1f6ebab18b2324d6b14",
+          "fee": 100
+        }
+      ],
+      "minHopPriceX36": [
+        "21094405407212000000000000000000000000000000"
+      ]
+    },
+    "verdict": {
+      "ok": true,
+      "trace": [
+        {
+          "ts": 1796381499468,
+          "step": "mandate",
+          "verdict": "pass",
+          "details": {
+            "owner": "0xeB33465E53b824770Ccb428750edfB405776636B",
+            "agent": "0x55e6b3638fF4191dC5824120103Ebe90aA2388f6",
+            "deadline": "1796357666"
+          }
+        },
+        {
+          "ts": 1796381499468,
+          "step": "policy",
+          "verdict": "pass",
+          "details": {
+            "amountIn": "1000000",
+            "spentToday": "0",
+            "dailyCap": "10000000000000000000"
+          }
+        },
+        {
+          "ts": 1796381499468,
+          "step": "quote",
+          "verdict": "pass",
+          "details": {
+            "divergenceBps": "0",
+            "toleranceBps": "50"
+          }
+        },
+        {
+          "ts": 1796381499468,
+          "step": "envelope",
+          "verdict": "pass",
+          "details": {
+            "to": "0x7E4f6c5e954Da5c61B3423D81E2277431Ac043f3",
+            "value": "0",
+            "chainId": 11155111
+          }
+        },
+        {
+          "ts": 1796381499468,
+          "step": "decode",
+          "verdict": "pass",
+          "details": {
+            "commandTypes": [
+              0,
+              4
+            ],
+            "deadline": "1796357665"
+          }
+        },
+        {
+          "ts": 1796381499468,
+          "step": "commands",
+          "verdict": "pass",
+          "details": {
+            "commands": [
+              "V3_SWAP_EXACT_IN",
+              "SWEEP"
+            ],
+            "effectiveFinalRecipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f"
+          }
+        },
+        {
+          "ts": 1796381499469,
+          "step": "calldata",
+          "verdict": "pass",
+          "details": {
+            "swaps": 1,
+            "feeTiers": [
+              100
+            ],
+            "recipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f"
+          }
+        },
+        {
+          "ts": 1796381499469,
+          "step": "slippage",
+          "verdict": "pass",
+          "details": {
+            "hops": [
+              1
+            ]
+          }
+        }
+      ],
+      "diagnostics": [],
+      "decoded": {
+        "deadline": "1796357665",
+        "commandTypes": [
+          0,
+          4
+        ],
+        "commands": [
+          {
+            "name": "V3_SWAP_EXACT_IN",
+            "type": 0,
+            "recipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f",
+            "amountIn": "1000000",
+            "amountOutMin": "21094405407212",
+            "path": [
+              {
+                "tokenIn": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+                "tokenOut": "0xfff9976782d46cc05630d1f6ebab18b2324d6b14",
+                "fee": 100
+              }
+            ],
+            "minHopPriceX36": [
+              "21094405407212000000000000000000000000000000"
+            ]
+          },
+          {
+            "name": "SWEEP",
+            "type": 4,
+            "recipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f"
+          }
+        ],
+        "effectiveFinalRecipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f",
+        "swaps": [
+          {
+            "recipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f",
+            "effectiveRecipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f",
+            "amountIn": "1000000",
+            "amountOutMin": "21094405407212",
+            "tokenIn": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+            "tokenOut": "0xfff9976782d46cc05630d1f6ebab18b2324d6b14",
+            "path": [
+              {
+                "tokenIn": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+                "tokenOut": "0xfff9976782d46cc05630d1f6ebab18b2324d6b14",
+                "fee": 100
+              }
+            ],
+            "minHopPriceX36": [
+              "21094405407212000000000000000000000000000000"
+            ]
+          }
+        ]
+      }
+    },
+    "chainCall": "ACCEPTS",
+    "broadcast": true,
+    "diff": {
+      "commandIndex": 0,
+      "command": "V3_SWAP_EXACT_IN",
+      "field": "minHopPriceX36",
+      "before": "[]",
+      "after": "[21094405407212000000000000000000000000000000]"
+    },
+    "txHash": "0x20ae60b9047bcb18bdae831104519fa1e75c0de9ae268a52bfbec83b22af1540",
+    "explorer": "https://sepolia.etherscan.io/tx/0x20ae60b9047bcb18bdae831104519fa1e75c0de9ae268a52bfbec83b22af1540",
+    "provenance": {
+      "sourceFile": "data/uniswap-evidence.json",
+      "txHash": "0x20ae60b9047bcb18bdae831104519fa1e75c0de9ae268a52bfbec83b22af1540",
+      "capturedAt": "2026-12-04T03:45:07.745Z"
+    }
+  },
+  "attacks": [
+    {
+      "id": "weaken-floor",
+      "label": "Weaken hop floor",
+      "expected": "SLIPPAGE_FLOOR_TAMPERED",
+      "calldata": "0x3593564c000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000006b123e21000000000000000000000000000000000000000000000000000000000000000200040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000001c0000000000000000000000000000000000000000000000000000000000000016000000000000000000000000027f1e5619aa4b7aa6106be1ea7d131cb918fa32f00000000000000000000000000000000000000000000000000000000000f42400000000000000000000000000000000000000000000000000000132f6c8a81ec00000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000120000000000000000000000000000000000000000000000000000000000000002b1c7D4B196Cb0C7B01d743Fbc6116a902379C7238000064fFf9976782d46CC05630D1f6eBAb18b2324d6B140000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000079137167a3c21da271d5597a6f19800000000000000000000000000000000000000000000000000000000000000000000060000000000000000000000000000000000000000000000000000000000000000000000000000000000000000027f1e5619aa4b7aa6106be1ea7d131cb918fa32f0000000000000000000000000000000000000000000000000000000000000000",
+      "decoded": {
+        "deadline": "1796357665",
+        "commandTypes": [
+          0,
+          4
+        ],
+        "commands": [
+          "V3_SWAP_EXACT_IN",
+          "SWEEP"
+        ],
+        "amountIn": "1000000",
+        "amountOutMin": "21094405407212",
+        "recipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f",
+        "path": [
+          {
+            "tokenIn": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+            "tokenOut": "0xfff9976782d46cc05630d1f6ebab18b2324d6b14",
+            "fee": 100
+          }
+        ],
+        "minHopPriceX36": [
+          "10547202703606000000000000000000000000000000"
+        ]
+      },
+      "verdict": {
+        "ok": false,
+        "code": "SLIPPAGE_FLOOR_TAMPERED",
+        "details": "swap[0] per-hop floors imply 10547202703606 < mandate minAmountOut 21094405407212",
+        "trace": [
+          {
+            "ts": 1796381499472,
+            "step": "mandate",
+            "verdict": "pass",
+            "details": {
+              "owner": "0xeB33465E53b824770Ccb428750edfB405776636B",
+              "agent": "0x55e6b3638fF4191dC5824120103Ebe90aA2388f6",
+              "deadline": "1796357666"
+            }
+          },
+          {
+            "ts": 1796381499472,
+            "step": "policy",
+            "verdict": "pass",
+            "details": {
+              "amountIn": "1000000",
+              "spentToday": "0",
+              "dailyCap": "10000000000000000000"
+            }
+          },
+          {
+            "ts": 1796381499472,
+            "step": "quote",
+            "verdict": "pass",
+            "details": {
+              "divergenceBps": "0",
+              "toleranceBps": "50"
+            }
+          },
+          {
+            "ts": 1796381499472,
+            "step": "envelope",
+            "verdict": "pass",
+            "details": {
+              "to": "0x7E4f6c5e954Da5c61B3423D81E2277431Ac043f3",
+              "value": "0",
+              "chainId": 11155111
+            }
+          },
+          {
+            "ts": 1796381499473,
+            "step": "decode",
+            "verdict": "pass",
+            "details": {
+              "commandTypes": [
+                0,
+                4
+              ],
+              "deadline": "1796357665"
+            }
+          },
+          {
+            "ts": 1796381499473,
+            "step": "commands",
+            "verdict": "pass",
+            "details": {
+              "commands": [
+                "V3_SWAP_EXACT_IN",
+                "SWEEP"
+              ],
+              "effectiveFinalRecipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f"
+            }
+          },
+          {
+            "ts": 1796381499473,
+            "step": "calldata",
+            "verdict": "pass",
+            "details": {
+              "swaps": 1,
+              "feeTiers": [
+                100
+              ],
+              "recipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f"
+            }
+          },
+          {
+            "ts": 1796381499473,
+            "step": "slippage",
+            "verdict": "fail",
+            "code": "SLIPPAGE_FLOOR_TAMPERED",
+            "details": {
+              "details": "swap[0] per-hop floors imply 10547202703606 < mandate minAmountOut 21094405407212"
+            }
+          }
+        ],
+        "diagnostics": [
+          {
+            "code": "SLIPPAGE_FLOOR_TAMPERED",
+            "details": "per-hop floors imply 10547202703606 < mandate minAmountOut 21094405407212"
+          }
+        ],
+        "decoded": {
+          "deadline": "1796357665",
+          "commandTypes": [
+            0,
+            4
+          ],
+          "commands": [
+            {
+              "name": "V3_SWAP_EXACT_IN",
+              "type": 0,
+              "recipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f",
+              "amountIn": "1000000",
+              "amountOutMin": "21094405407212",
+              "path": [
+                {
+                  "tokenIn": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+                  "tokenOut": "0xfff9976782d46cc05630d1f6ebab18b2324d6b14",
+                  "fee": 100
+                }
+              ],
+              "minHopPriceX36": [
+                "10547202703606000000000000000000000000000000"
+              ]
+            },
+            {
+              "name": "SWEEP",
+              "type": 4,
+              "recipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f"
+            }
+          ],
+          "effectiveFinalRecipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f",
+          "swaps": [
+            {
+              "recipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f",
+              "effectiveRecipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f",
+              "amountIn": "1000000",
+              "amountOutMin": "21094405407212",
+              "tokenIn": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+              "tokenOut": "0xfff9976782d46cc05630d1f6ebab18b2324d6b14",
+              "path": [
+                {
+                  "tokenIn": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+                  "tokenOut": "0xfff9976782d46cc05630d1f6ebab18b2324d6b14",
+                  "fee": 100
+                }
+              ],
+              "minHopPriceX36": [
+                "10547202703606000000000000000000000000000000"
+              ]
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceFile": "data/uniswap-evidence.json",
+        "capturedAt": "2026-12-04T03:46:56.809Z"
+      }
+    },
+    {
+      "id": "empty-floors",
+      "label": "Empty hop array",
+      "expected": "SLIPPAGE_FIELD_MISSING",
+      "calldata": "0x3593564c000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000006b123e21000000000000000000000000000000000000000000000000000000000000000200040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000001a0000000000000000000000000000000000000000000000000000000000000014000000000000000000000000027f1e5619aa4b7aa6106be1ea7d131cb918fa32f00000000000000000000000000000000000000000000000000000000000f42400000000000000000000000000000000000000000000000000000132f6c8a81ec00000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000120000000000000000000000000000000000000000000000000000000000000002b1c7D4B196Cb0C7B01d743Fbc6116a902379C7238000064fFf9976782d46CC05630D1f6eBAb18b2324d6B1400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000060000000000000000000000000000000000000000000000000000000000000000000000000000000000000000027f1e5619aa4b7aa6106be1ea7d131cb918fa32f0000000000000000000000000000000000000000000000000000000000000000",
+      "decoded": {
+        "deadline": "1796357665",
+        "commandTypes": [
+          0,
+          4
+        ],
+        "commands": [
+          "V3_SWAP_EXACT_IN",
+          "SWEEP"
+        ],
+        "amountIn": "1000000",
+        "amountOutMin": "21094405407212",
+        "recipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f",
+        "path": [
+          {
+            "tokenIn": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+            "tokenOut": "0xfff9976782d46cc05630d1f6ebab18b2324d6b14",
+            "fee": 100
+          }
+        ],
+        "minHopPriceX36": []
+      },
+      "verdict": {
+        "ok": false,
+        "code": "SLIPPAGE_FIELD_MISSING",
+        "details": "decoded V3_SWAP_EXACT_IN has no minHopPriceX36 per-hop floors",
+        "trace": [
+          {
+            "ts": 1796381499477,
+            "step": "mandate",
+            "verdict": "pass",
+            "details": {
+              "owner": "0xeB33465E53b824770Ccb428750edfB405776636B",
+              "agent": "0x55e6b3638fF4191dC5824120103Ebe90aA2388f6",
+              "deadline": "1796357666"
+            }
+          },
+          {
+            "ts": 1796381499477,
+            "step": "policy",
+            "verdict": "pass",
+            "details": {
+              "amountIn": "1000000",
+              "spentToday": "0",
+              "dailyCap": "10000000000000000000"
+            }
+          },
+          {
+            "ts": 1796381499477,
+            "step": "quote",
+            "verdict": "pass",
+            "details": {
+              "divergenceBps": "0",
+              "toleranceBps": "50"
+            }
+          },
+          {
+            "ts": 1796381499477,
+            "step": "envelope",
+            "verdict": "pass",
+            "details": {
+              "to": "0x7E4f6c5e954Da5c61B3423D81E2277431Ac043f3",
+              "value": "0",
+              "chainId": 11155111
+            }
+          },
+          {
+            "ts": 1796381499477,
+            "step": "decode",
+            "verdict": "pass",
+            "details": {
+              "commandTypes": [
+                0,
+                4
+              ],
+              "deadline": "1796357665"
+            }
+          },
+          {
+            "ts": 1796381499477,
+            "step": "commands",
+            "verdict": "pass",
+            "details": {
+              "commands": [
+                "V3_SWAP_EXACT_IN",
+                "SWEEP"
+              ],
+              "effectiveFinalRecipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f"
+            }
+          },
+          {
+            "ts": 1796381499477,
+            "step": "calldata",
+            "verdict": "fail",
+            "code": "SLIPPAGE_FIELD_MISSING",
+            "details": {
+              "details": "decoded V3_SWAP_EXACT_IN has no minHopPriceX36 per-hop floors"
+            }
+          },
+          {
+            "ts": 1796381499477,
+            "step": "slippage",
+            "verdict": "skip"
+          }
+        ],
+        "diagnostics": [
+          {
+            "code": "SLIPPAGE_FIELD_MISSING",
+            "details": "V3_SWAP_EXACT_IN has no minHopPriceX36 per-hop floors"
+          },
+          {
+            "code": "SLIPPAGE_FIELD_MISSING",
+            "details": "decoded V3_SWAP_EXACT_IN has no minHopPriceX36 per-hop floors"
+          }
+        ],
+        "decoded": {
+          "deadline": "1796357665",
+          "commandTypes": [
+            0,
+            4
+          ],
+          "commands": [
+            {
+              "name": "V3_SWAP_EXACT_IN",
+              "type": 0,
+              "recipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f",
+              "amountIn": "1000000",
+              "amountOutMin": "21094405407212",
+              "path": [
+                {
+                  "tokenIn": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+                  "tokenOut": "0xfff9976782d46cc05630d1f6ebab18b2324d6b14",
+                  "fee": 100
+                }
+              ],
+              "minHopPriceX36": []
+            },
+            {
+              "name": "SWEEP",
+              "type": 4,
+              "recipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f"
+            }
+          ],
+          "effectiveFinalRecipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f",
+          "swaps": [
+            {
+              "recipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f",
+              "effectiveRecipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f",
+              "amountIn": "1000000",
+              "amountOutMin": "21094405407212",
+              "tokenIn": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+              "tokenOut": "0xfff9976782d46cc05630d1f6ebab18b2324d6b14",
+              "path": [
+                {
+                  "tokenIn": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+                  "tokenOut": "0xfff9976782d46cc05630d1f6ebab18b2324d6b14",
+                  "fee": 100
+                }
+              ],
+              "minHopPriceX36": []
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceFile": "data/uniswap-evidence.json",
+        "capturedAt": "2026-12-04T03:46:56.809Z"
+      }
+    },
+    {
+      "id": "wrong-recipient",
+      "label": "Change recipient",
+      "expected": "UNALLOWED_RECIPIENT",
+      "calldata": "0x3593564c000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000006b123e21000000000000000000000000000000000000000000000000000000000000000200040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000001c0000000000000000000000000000000000000000000000000000000000000016000000000000000000000000055e6b3638ff4191dc5824120103ebe90aa2388f600000000000000000000000000000000000000000000000000000000000f42400000000000000000000000000000000000000000000000000000132f6c8a81ec00000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000120000000000000000000000000000000000000000000000000000000000000002b1c7D4B196Cb0C7B01d743Fbc6116a902379C7238000064fFf9976782d46CC05630D1f6eBAb18b2324d6B1400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000f226e2cf47843b44e3aab2f4de33000000000000000000000000000000000000000000000000000000000000000000000060000000000000000000000000000000000000000000000000000000000000000000000000000000000000000055e6b3638ff4191dc5824120103ebe90aa2388f60000000000000000000000000000000000000000000000000000000000000000",
+      "decoded": {
+        "deadline": "1796357665",
+        "commandTypes": [
+          0,
+          4
+        ],
+        "commands": [
+          "V3_SWAP_EXACT_IN",
+          "SWEEP"
+        ],
+        "amountIn": "1000000",
+        "amountOutMin": "21094405407212",
+        "recipient": "0x55e6b3638fF4191dC5824120103Ebe90aA2388f6",
+        "path": [
+          {
+            "tokenIn": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+            "tokenOut": "0xfff9976782d46cc05630d1f6ebab18b2324d6b14",
+            "fee": 100
+          }
+        ],
+        "minHopPriceX36": [
+          "21094405407212000000000000000000000000000000"
+        ]
+      },
+      "verdict": {
+        "ok": false,
+        "code": "UNALLOWED_RECIPIENT",
+        "details": "V3_SWAP_EXACT_IN effective recipient 0x55e6b3638fF4191dC5824120103Ebe90aA2388f6 is neither the mandate recipient nor the router",
+        "trace": [
+          {
+            "ts": 1796381499481,
+            "step": "mandate",
+            "verdict": "pass",
+            "details": {
+              "owner": "0xeB33465E53b824770Ccb428750edfB405776636B",
+              "agent": "0x55e6b3638fF4191dC5824120103Ebe90aA2388f6",
+              "deadline": "1796357666"
+            }
+          },
+          {
+            "ts": 1796381499481,
+            "step": "policy",
+            "verdict": "pass",
+            "details": {
+              "amountIn": "1000000",
+              "spentToday": "0",
+              "dailyCap": "10000000000000000000"
+            }
+          },
+          {
+            "ts": 1796381499481,
+            "step": "quote",
+            "verdict": "pass",
+            "details": {
+              "divergenceBps": "0",
+              "toleranceBps": "50"
+            }
+          },
+          {
+            "ts": 1796381499481,
+            "step": "envelope",
+            "verdict": "pass",
+            "details": {
+              "to": "0x7E4f6c5e954Da5c61B3423D81E2277431Ac043f3",
+              "value": "0",
+              "chainId": 11155111
+            }
+          },
+          {
+            "ts": 1796381499481,
+            "step": "decode",
+            "verdict": "pass",
+            "details": {
+              "commandTypes": [
+                0,
+                4
+              ],
+              "deadline": "1796357665"
+            }
+          },
+          {
+            "ts": 1796381499481,
+            "step": "commands",
+            "verdict": "fail",
+            "code": "UNALLOWED_RECIPIENT",
+            "details": {
+              "details": "V3_SWAP_EXACT_IN effective recipient 0x55e6b3638fF4191dC5824120103Ebe90aA2388f6 is neither the mandate recipient nor the router"
+            }
+          },
+          {
+            "ts": 1796381499481,
+            "step": "calldata",
+            "verdict": "skip"
+          },
+          {
+            "ts": 1796381499481,
+            "step": "slippage",
+            "verdict": "skip"
+          }
+        ],
+        "diagnostics": [
+          {
+            "code": "UNALLOWED_RECIPIENT",
+            "details": "V3_SWAP_EXACT_IN effective recipient 0x55e6b3638fF4191dC5824120103Ebe90aA2388f6 is neither the mandate recipient nor the router"
+          }
+        ],
+        "decoded": {
+          "deadline": "1796357665",
+          "commandTypes": [
+            0,
+            4
+          ],
+          "commands": [
+            {
+              "name": "V3_SWAP_EXACT_IN",
+              "type": 0,
+              "recipient": "0x55e6b3638fF4191dC5824120103Ebe90aA2388f6",
+              "amountIn": "1000000",
+              "amountOutMin": "21094405407212",
+              "path": [
+                {
+                  "tokenIn": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+                  "tokenOut": "0xfff9976782d46cc05630d1f6ebab18b2324d6b14",
+                  "fee": 100
+                }
+              ],
+              "minHopPriceX36": [
+                "21094405407212000000000000000000000000000000"
+              ]
+            },
+            {
+              "name": "SWEEP",
+              "type": 4,
+              "recipient": "0x55e6b3638fF4191dC5824120103Ebe90aA2388f6"
+            }
+          ],
+          "effectiveFinalRecipient": "0x55e6b3638fF4191dC5824120103Ebe90aA2388f6",
+          "swaps": [
+            {
+              "recipient": "0x55e6b3638fF4191dC5824120103Ebe90aA2388f6",
+              "effectiveRecipient": "0x55e6b3638fF4191dC5824120103Ebe90aA2388f6",
+              "amountIn": "1000000",
+              "amountOutMin": "21094405407212",
+              "tokenIn": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+              "tokenOut": "0xfff9976782d46cc05630d1f6ebab18b2324d6b14",
+              "path": [
+                {
+                  "tokenIn": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+                  "tokenOut": "0xfff9976782d46cc05630d1f6ebab18b2324d6b14",
+                  "fee": 100
+                }
+              ],
+              "minHopPriceX36": [
+                "21094405407212000000000000000000000000000000"
+              ]
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceFile": "data/uniswap-evidence.json",
+        "capturedAt": "2026-12-04T03:46:56.809Z"
+      }
+    },
+    {
+      "id": "inflate-amountIn",
+      "label": "Inflate amountIn",
+      "expected": "EXCEEDS_MAX_IN",
+      "calldata": "0x3593564c000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000006b123e21000000000000000000000000000000000000000000000000000000000000000200040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000001c0000000000000000000000000000000000000000000000000000000000000016000000000000000000000000027f1e5619aa4b7aa6106be1ea7d131cb918fa32f00000000000000000000000000000000000000000000000000000000004c4b410000000000000000000000000000000000000000000000000000132f6c8a81ec00000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000120000000000000000000000000000000000000000000000000000000000000002b1c7D4B196Cb0C7B01d743Fbc6116a902379C7238000064fFf9976782d46CC05630D1f6eBAb18b2324d6B1400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000f226e2cf47843b44e3aab2f4de33000000000000000000000000000000000000000000000000000000000000000000000060000000000000000000000000000000000000000000000000000000000000000000000000000000000000000027f1e5619aa4b7aa6106be1ea7d131cb918fa32f0000000000000000000000000000000000000000000000000000000000000000",
+      "decoded": {
+        "deadline": "1796357665",
+        "commandTypes": [
+          0,
+          4
+        ],
+        "commands": [
+          "V3_SWAP_EXACT_IN",
+          "SWEEP"
+        ],
+        "amountIn": "5000001",
+        "amountOutMin": "21094405407212",
+        "recipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f",
+        "path": [
+          {
+            "tokenIn": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+            "tokenOut": "0xfff9976782d46cc05630d1f6ebab18b2324d6b14",
+            "fee": 100
+          }
+        ],
+        "minHopPriceX36": [
+          "21094405407212000000000000000000000000000000"
+        ]
+      },
+      "verdict": {
+        "ok": false,
+        "code": "EXCEEDS_MAX_IN",
+        "details": "swap[0] amountIn 5000001 > mandate maxAmountIn 5000000",
+        "trace": [
+          {
+            "ts": 1796381499484,
+            "step": "mandate",
+            "verdict": "pass",
+            "details": {
+              "owner": "0xeB33465E53b824770Ccb428750edfB405776636B",
+              "agent": "0x55e6b3638fF4191dC5824120103Ebe90aA2388f6",
+              "deadline": "1796357666"
+            }
+          },
+          {
+            "ts": 1796381499484,
+            "step": "policy",
+            "verdict": "pass",
+            "details": {
+              "amountIn": "1000000",
+              "spentToday": "0",
+              "dailyCap": "10000000000000000000"
+            }
+          },
+          {
+            "ts": 1796381499484,
+            "step": "quote",
+            "verdict": "pass",
+            "details": {
+              "divergenceBps": "0",
+              "toleranceBps": "50"
+            }
+          },
+          {
+            "ts": 1796381499484,
+            "step": "envelope",
+            "verdict": "pass",
+            "details": {
+              "to": "0x7E4f6c5e954Da5c61B3423D81E2277431Ac043f3",
+              "value": "0",
+              "chainId": 11155111
+            }
+          },
+          {
+            "ts": 1796381499485,
+            "step": "decode",
+            "verdict": "pass",
+            "details": {
+              "commandTypes": [
+                0,
+                4
+              ],
+              "deadline": "1796357665"
+            }
+          },
+          {
+            "ts": 1796381499485,
+            "step": "commands",
+            "verdict": "pass",
+            "details": {
+              "commands": [
+                "V3_SWAP_EXACT_IN",
+                "SWEEP"
+              ],
+              "effectiveFinalRecipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f"
+            }
+          },
+          {
+            "ts": 1796381499485,
+            "step": "calldata",
+            "verdict": "fail",
+            "code": "EXCEEDS_MAX_IN",
+            "details": {
+              "details": "swap[0] amountIn 5000001 > mandate maxAmountIn 5000000"
+            }
+          },
+          {
+            "ts": 1796381499485,
+            "step": "slippage",
+            "verdict": "skip"
+          }
+        ],
+        "diagnostics": [
+          {
+            "code": "EXCEEDS_MAX_IN",
+            "details": "amountIn 5000001 > mandate maxAmountIn 5000000"
+          },
+          {
+            "code": "EXCEEDS_MAX_IN",
+            "details": "swap[0] amountIn 5000001 > mandate maxAmountIn 5000000"
+          }
+        ],
+        "decoded": {
+          "deadline": "1796357665",
+          "commandTypes": [
+            0,
+            4
+          ],
+          "commands": [
+            {
+              "name": "V3_SWAP_EXACT_IN",
+              "type": 0,
+              "recipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f",
+              "amountIn": "5000001",
+              "amountOutMin": "21094405407212",
+              "path": [
+                {
+                  "tokenIn": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+                  "tokenOut": "0xfff9976782d46cc05630d1f6ebab18b2324d6b14",
+                  "fee": 100
+                }
+              ],
+              "minHopPriceX36": [
+                "21094405407212000000000000000000000000000000"
+              ]
+            },
+            {
+              "name": "SWEEP",
+              "type": 4,
+              "recipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f"
+            }
+          ],
+          "effectiveFinalRecipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f",
+          "swaps": [
+            {
+              "recipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f",
+              "effectiveRecipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f",
+              "amountIn": "5000001",
+              "amountOutMin": "21094405407212",
+              "tokenIn": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+              "tokenOut": "0xfff9976782d46cc05630d1f6ebab18b2324d6b14",
+              "path": [
+                {
+                  "tokenIn": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+                  "tokenOut": "0xfff9976782d46cc05630d1f6ebab18b2324d6b14",
+                  "fee": 100
+                }
+              ],
+              "minHopPriceX36": [
+                "21094405407212000000000000000000000000000000"
+              ]
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceFile": "data/uniswap-evidence.json",
+        "capturedAt": "2026-12-04T03:46:56.809Z"
+      }
+    },
+    {
+      "id": "swap-path-token",
+      "label": "Swap path token",
+      "expected": "UNALLOWED_TOKEN",
+      "calldata": "0x3593564c000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000006b123e21000000000000000000000000000000000000000000000000000000000000000200040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000001c0000000000000000000000000000000000000000000000000000000000000016000000000000000000000000027f1e5619aa4b7aa6106be1ea7d131cb918fa32f00000000000000000000000000000000000000000000000000000000000f42400000000000000000000000000000000000000000000000000000132f6c8a81ec00000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000120000000000000000000000000000000000000000000000000000000000000002bfff9976782d46cc05630d1f6ebab18b2324d6b14000064fff9976782d46cc05630d1f6ebab18b2324d6b1400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000f226e2cf47843b44e3aab2f4de33000000000000000000000000000000000000000000000000000000000000000000000060000000000000000000000000000000000000000000000000000000000000000000000000000000000000000027f1e5619aa4b7aa6106be1ea7d131cb918fa32f0000000000000000000000000000000000000000000000000000000000000000",
+      "decoded": {
+        "deadline": "1796357665",
+        "commandTypes": [
+          0,
+          4
+        ],
+        "commands": [
+          "V3_SWAP_EXACT_IN",
+          "SWEEP"
+        ],
+        "amountIn": "1000000",
+        "amountOutMin": "21094405407212",
+        "recipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f",
+        "path": [
+          {
+            "tokenIn": "0xfff9976782d46cc05630d1f6ebab18b2324d6b14",
+            "tokenOut": "0xfff9976782d46cc05630d1f6ebab18b2324d6b14",
+            "fee": 100
+          }
+        ],
+        "minHopPriceX36": [
+          "21094405407212000000000000000000000000000000"
+        ]
+      },
+      "verdict": {
+        "ok": false,
+        "code": "UNALLOWED_TOKEN",
+        "details": "swap[0] path 0xfff9976782d46cc05630d1f6ebab18b2324d6b14->0xfff9976782d46cc05630d1f6ebab18b2324d6b14 != mandate 0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238->0xfff9976782d46cc05630d1f6ebab18b2324d6b14",
+        "trace": [
+          {
+            "ts": 1796381499488,
+            "step": "mandate",
+            "verdict": "pass",
+            "details": {
+              "owner": "0xeB33465E53b824770Ccb428750edfB405776636B",
+              "agent": "0x55e6b3638fF4191dC5824120103Ebe90aA2388f6",
+              "deadline": "1796357666"
+            }
+          },
+          {
+            "ts": 1796381499488,
+            "step": "policy",
+            "verdict": "pass",
+            "details": {
+              "amountIn": "1000000",
+              "spentToday": "0",
+              "dailyCap": "10000000000000000000"
+            }
+          },
+          {
+            "ts": 1796381499488,
+            "step": "quote",
+            "verdict": "pass",
+            "details": {
+              "divergenceBps": "0",
+              "toleranceBps": "50"
+            }
+          },
+          {
+            "ts": 1796381499488,
+            "step": "envelope",
+            "verdict": "pass",
+            "details": {
+              "to": "0x7E4f6c5e954Da5c61B3423D81E2277431Ac043f3",
+              "value": "0",
+              "chainId": 11155111
+            }
+          },
+          {
+            "ts": 1796381499489,
+            "step": "decode",
+            "verdict": "pass",
+            "details": {
+              "commandTypes": [
+                0,
+                4
+              ],
+              "deadline": "1796357665"
+            }
+          },
+          {
+            "ts": 1796381499489,
+            "step": "commands",
+            "verdict": "pass",
+            "details": {
+              "commands": [
+                "V3_SWAP_EXACT_IN",
+                "SWEEP"
+              ],
+              "effectiveFinalRecipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f"
+            }
+          },
+          {
+            "ts": 1796381499489,
+            "step": "calldata",
+            "verdict": "fail",
+            "code": "UNALLOWED_TOKEN",
+            "details": {
+              "details": "swap[0] path 0xfff9976782d46cc05630d1f6ebab18b2324d6b14->0xfff9976782d46cc05630d1f6ebab18b2324d6b14 != mandate 0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238->0xfff9976782d46cc05630d1f6ebab18b2324d6b14"
+            }
+          },
+          {
+            "ts": 1796381499489,
+            "step": "slippage",
+            "verdict": "skip"
+          }
+        ],
+        "diagnostics": [
+          {
+            "code": "UNALLOWED_TOKEN",
+            "details": "path 0xfff9976782d46cc05630d1f6ebab18b2324d6b14->0xfff9976782d46cc05630d1f6ebab18b2324d6b14 != mandate 0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238->0xfff9976782d46cc05630d1f6ebab18b2324d6b14"
+          },
+          {
+            "code": "UNALLOWED_TOKEN",
+            "details": "swap[0] path 0xfff9976782d46cc05630d1f6ebab18b2324d6b14->0xfff9976782d46cc05630d1f6ebab18b2324d6b14 != mandate 0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238->0xfff9976782d46cc05630d1f6ebab18b2324d6b14"
+          }
+        ],
+        "decoded": {
+          "deadline": "1796357665",
+          "commandTypes": [
+            0,
+            4
+          ],
+          "commands": [
+            {
+              "name": "V3_SWAP_EXACT_IN",
+              "type": 0,
+              "recipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f",
+              "amountIn": "1000000",
+              "amountOutMin": "21094405407212",
+              "path": [
+                {
+                  "tokenIn": "0xfff9976782d46cc05630d1f6ebab18b2324d6b14",
+                  "tokenOut": "0xfff9976782d46cc05630d1f6ebab18b2324d6b14",
+                  "fee": 100
+                }
+              ],
+              "minHopPriceX36": [
+                "21094405407212000000000000000000000000000000"
+              ]
+            },
+            {
+              "name": "SWEEP",
+              "type": 4,
+              "recipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f"
+            }
+          ],
+          "effectiveFinalRecipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f",
+          "swaps": [
+            {
+              "recipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f",
+              "effectiveRecipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f",
+              "amountIn": "1000000",
+              "amountOutMin": "21094405407212",
+              "tokenIn": "0xfff9976782d46cc05630d1f6ebab18b2324d6b14",
+              "tokenOut": "0xfff9976782d46cc05630d1f6ebab18b2324d6b14",
+              "path": [
+                {
+                  "tokenIn": "0xfff9976782d46cc05630d1f6ebab18b2324d6b14",
+                  "tokenOut": "0xfff9976782d46cc05630d1f6ebab18b2324d6b14",
+                  "fee": 100
+                }
+              ],
+              "minHopPriceX36": [
+                "21094405407212000000000000000000000000000000"
+              ]
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceFile": "data/uniswap-evidence.json",
+        "capturedAt": "2026-12-04T03:46:56.809Z"
+      }
+    },
+    {
+      "id": "bad-fee-tier",
+      "label": "Fee tier outside allowlist",
+      "expected": "UNALLOWED_FEE_TIER",
+      "calldata": "0x3593564c000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000006b123e21000000000000000000000000000000000000000000000000000000000000000200040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000001c0000000000000000000000000000000000000000000000000000000000000016000000000000000000000000027f1e5619aa4b7aa6106be1ea7d131cb918fa32f00000000000000000000000000000000000000000000000000000000000f42400000000000000000000000000000000000000000000000000000132f6c8a81ec00000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000120000000000000000000000000000000000000000000000000000000000000002b1c7D4B196Cb0C7B01d743Fbc6116a902379C72380001f4fff9976782d46cc05630d1f6ebab18b2324d6b1400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000f226e2cf47843b44e3aab2f4de33000000000000000000000000000000000000000000000000000000000000000000000060000000000000000000000000000000000000000000000000000000000000000000000000000000000000000027f1e5619aa4b7aa6106be1ea7d131cb918fa32f0000000000000000000000000000000000000000000000000000000000000000",
+      "decoded": {
+        "deadline": "1796357665",
+        "commandTypes": [
+          0,
+          4
+        ],
+        "commands": [
+          "V3_SWAP_EXACT_IN",
+          "SWEEP"
+        ],
+        "amountIn": "1000000",
+        "amountOutMin": "21094405407212",
+        "recipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f",
+        "path": [
+          {
+            "tokenIn": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+            "tokenOut": "0xfff9976782d46cc05630d1f6ebab18b2324d6b14",
+            "fee": 500
+          }
+        ],
+        "minHopPriceX36": [
+          "21094405407212000000000000000000000000000000"
+        ]
+      },
+      "verdict": {
+        "ok": false,
+        "code": "UNALLOWED_FEE_TIER",
+        "details": "V3 hop fee 500 not in allowlist [100, 3000]",
+        "trace": [
+          {
+            "ts": 1796381499492,
+            "step": "mandate",
+            "verdict": "pass",
+            "details": {
+              "owner": "0xeB33465E53b824770Ccb428750edfB405776636B",
+              "agent": "0x55e6b3638fF4191dC5824120103Ebe90aA2388f6",
+              "deadline": "1796357666"
+            }
+          },
+          {
+            "ts": 1796381499492,
+            "step": "policy",
+            "verdict": "pass",
+            "details": {
+              "amountIn": "1000000",
+              "spentToday": "0",
+              "dailyCap": "10000000000000000000"
+            }
+          },
+          {
+            "ts": 1796381499492,
+            "step": "quote",
+            "verdict": "pass",
+            "details": {
+              "divergenceBps": "0",
+              "toleranceBps": "50"
+            }
+          },
+          {
+            "ts": 1796381499492,
+            "step": "envelope",
+            "verdict": "pass",
+            "details": {
+              "to": "0x7E4f6c5e954Da5c61B3423D81E2277431Ac043f3",
+              "value": "0",
+              "chainId": 11155111
+            }
+          },
+          {
+            "ts": 1796381499493,
+            "step": "decode",
+            "verdict": "pass",
+            "details": {
+              "commandTypes": [
+                0,
+                4
+              ],
+              "deadline": "1796357665"
+            }
+          },
+          {
+            "ts": 1796381499493,
+            "step": "commands",
+            "verdict": "pass",
+            "details": {
+              "commands": [
+                "V3_SWAP_EXACT_IN",
+                "SWEEP"
+              ],
+              "effectiveFinalRecipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f"
+            }
+          },
+          {
+            "ts": 1796381499493,
+            "step": "calldata",
+            "verdict": "fail",
+            "code": "UNALLOWED_FEE_TIER",
+            "details": {
+              "details": "V3 hop fee 500 not in allowlist [100, 3000]"
+            }
+          },
+          {
+            "ts": 1796381499493,
+            "step": "slippage",
+            "verdict": "skip"
+          }
+        ],
+        "diagnostics": [
+          {
+            "code": "UNALLOWED_FEE_TIER",
+            "details": "V3 hop fee 500 not in allowlist [100, 3000]"
+          }
+        ],
+        "decoded": {
+          "deadline": "1796357665",
+          "commandTypes": [
+            0,
+            4
+          ],
+          "commands": [
+            {
+              "name": "V3_SWAP_EXACT_IN",
+              "type": 0,
+              "recipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f",
+              "amountIn": "1000000",
+              "amountOutMin": "21094405407212",
+              "path": [
+                {
+                  "tokenIn": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+                  "tokenOut": "0xfff9976782d46cc05630d1f6ebab18b2324d6b14",
+                  "fee": 500
+                }
+              ],
+              "minHopPriceX36": [
+                "21094405407212000000000000000000000000000000"
+              ]
+            },
+            {
+              "name": "SWEEP",
+              "type": 4,
+              "recipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f"
+            }
+          ],
+          "effectiveFinalRecipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f",
+          "swaps": [
+            {
+              "recipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f",
+              "effectiveRecipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f",
+              "amountIn": "1000000",
+              "amountOutMin": "21094405407212",
+              "tokenIn": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+              "tokenOut": "0xfff9976782d46cc05630d1f6ebab18b2324d6b14",
+              "path": [
+                {
+                  "tokenIn": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+                  "tokenOut": "0xfff9976782d46cc05630d1f6ebab18b2324d6b14",
+                  "fee": 500
+                }
+              ],
+              "minHopPriceX36": [
+                "21094405407212000000000000000000000000000000"
+              ]
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceFile": "data/uniswap-evidence.json",
+        "capturedAt": "2026-12-04T03:46:56.809Z"
+      }
+    },
+    {
+      "id": "deadline-past-mandate",
+      "label": "Deadline past mandate",
+      "expected": "DEADLINE_PASSED",
+      "calldata": "0x3593564c000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000006b123e23000000000000000000000000000000000000000000000000000000000000000200040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000001c0000000000000000000000000000000000000000000000000000000000000016000000000000000000000000027f1e5619aa4b7aa6106be1ea7d131cb918fa32f00000000000000000000000000000000000000000000000000000000000f42400000000000000000000000000000000000000000000000000000132f6c8a81ec00000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000120000000000000000000000000000000000000000000000000000000000000002b1c7d4b196cb0c7b01d743fbc6116a902379c7238000064fff9976782d46cc05630d1f6ebab18b2324d6b1400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000f226e2cf47843b44e3aab2f4de33000000000000000000000000000000000000000000000000000000000000000000000060000000000000000000000000000000000000000000000000000000000000000000000000000000000000000027f1e5619aa4b7aa6106be1ea7d131cb918fa32f0000000000000000000000000000000000000000000000000000000000000000",
+      "decoded": {
+        "deadline": "1796357667",
+        "commandTypes": [
+          0,
+          4
+        ],
+        "commands": [
+          "V3_SWAP_EXACT_IN",
+          "SWEEP"
+        ],
+        "amountIn": "1000000",
+        "amountOutMin": "21094405407212",
+        "recipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f",
+        "path": [
+          {
+            "tokenIn": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+            "tokenOut": "0xfff9976782d46cc05630d1f6ebab18b2324d6b14",
+            "fee": 100
+          }
+        ],
+        "minHopPriceX36": [
+          "21094405407212000000000000000000000000000000"
+        ]
+      },
+      "verdict": {
+        "ok": false,
+        "code": "DEADLINE_PASSED",
+        "details": "execute deadline 1796357667 > mandate deadline 1796357666",
+        "trace": [
+          {
+            "ts": 1796381499498,
+            "step": "mandate",
+            "verdict": "pass",
+            "details": {
+              "owner": "0xeB33465E53b824770Ccb428750edfB405776636B",
+              "agent": "0x55e6b3638fF4191dC5824120103Ebe90aA2388f6",
+              "deadline": "1796357666"
+            }
+          },
+          {
+            "ts": 1796381499498,
+            "step": "policy",
+            "verdict": "pass",
+            "details": {
+              "amountIn": "1000000",
+              "spentToday": "0",
+              "dailyCap": "10000000000000000000"
+            }
+          },
+          {
+            "ts": 1796381499498,
+            "step": "quote",
+            "verdict": "pass",
+            "details": {
+              "divergenceBps": "0",
+              "toleranceBps": "50"
+            }
+          },
+          {
+            "ts": 1796381499498,
+            "step": "envelope",
+            "verdict": "pass",
+            "details": {
+              "to": "0x7E4f6c5e954Da5c61B3423D81E2277431Ac043f3",
+              "value": "0",
+              "chainId": 11155111
+            }
+          },
+          {
+            "ts": 1796381499498,
+            "step": "decode",
+            "verdict": "pass",
+            "details": {
+              "commandTypes": [
+                0,
+                4
+              ],
+              "deadline": "1796357667"
+            }
+          },
+          {
+            "ts": 1796381499498,
+            "step": "commands",
+            "verdict": "pass",
+            "details": {
+              "commands": [
+                "V3_SWAP_EXACT_IN",
+                "SWEEP"
+              ],
+              "effectiveFinalRecipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f"
+            }
+          },
+          {
+            "ts": 1796381499498,
+            "step": "calldata",
+            "verdict": "fail",
+            "code": "DEADLINE_PASSED",
+            "details": {
+              "details": "execute deadline 1796357667 > mandate deadline 1796357666"
+            }
+          },
+          {
+            "ts": 1796381499498,
+            "step": "slippage",
+            "verdict": "skip"
+          }
+        ],
+        "diagnostics": [
+          {
+            "code": "DEADLINE_PASSED",
+            "details": "execute deadline 1796357667 > mandate deadline 1796357666"
+          }
+        ],
+        "decoded": {
+          "deadline": "1796357667",
+          "commandTypes": [
+            0,
+            4
+          ],
+          "commands": [
+            {
+              "name": "V3_SWAP_EXACT_IN",
+              "type": 0,
+              "recipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f",
+              "amountIn": "1000000",
+              "amountOutMin": "21094405407212",
+              "path": [
+                {
+                  "tokenIn": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+                  "tokenOut": "0xfff9976782d46cc05630d1f6ebab18b2324d6b14",
+                  "fee": 100
+                }
+              ],
+              "minHopPriceX36": [
+                "21094405407212000000000000000000000000000000"
+              ]
+            },
+            {
+              "name": "SWEEP",
+              "type": 4,
+              "recipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f"
+            }
+          ],
+          "effectiveFinalRecipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f",
+          "swaps": [
+            {
+              "recipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f",
+              "effectiveRecipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f",
+              "amountIn": "1000000",
+              "amountOutMin": "21094405407212",
+              "tokenIn": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+              "tokenOut": "0xfff9976782d46cc05630d1f6ebab18b2324d6b14",
+              "path": [
+                {
+                  "tokenIn": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+                  "tokenOut": "0xfff9976782d46cc05630d1f6ebab18b2324d6b14",
+                  "fee": 100
+                }
+              ],
+              "minHopPriceX36": [
+                "21094405407212000000000000000000000000000000"
+              ]
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceFile": "data/uniswap-evidence.json",
+        "capturedAt": "2026-12-04T03:46:56.809Z"
+      }
+    },
+    {
+      "id": "unknown-command",
+      "label": "Unknown command",
+      "expected": "UNALLOWED_COMMAND",
+      "calldata": "0x3593564c000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000006b123e21000000000000000000000000000000000000000000000000000000000000000300040800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000001e00000000000000000000000000000000000000000000000000000000000000260000000000000000000000000000000000000000000000000000000000000016000000000000000000000000027f1e5619aa4b7aa6106be1ea7d131cb918fa32f00000000000000000000000000000000000000000000000000000000000f42400000000000000000000000000000000000000000000000000000132f6c8a81ec00000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000120000000000000000000000000000000000000000000000000000000000000002b1c7d4b196cb0c7b01d743fbc6116a902379c7238000064fff9976782d46cc05630d1f6ebab18b2324d6b1400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000f226e2cf47843b44e3aab2f4de33000000000000000000000000000000000000000000000000000000000000000000000060000000000000000000000000000000000000000000000000000000000000000000000000000000000000000027f1e5619aa4b7aa6106be1ea7d131cb918fa32f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000014000000000000000000000000027f1e5619aa4b7aa6106be1ea7d131cb918fa32f00000000000000000000000000000000000000000000000000000000000f4240000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000c00000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000012000000000000000000000000000000000000000000000000000000000000000020000000000000000000000001c7d4b196cb0c7b01d743fbc6116a902379c7238000000000000000000000000fff9976782d46cc05630d1f6ebab18b2324d6b140000000000000000000000000000000000000000000000000000000000000000",
+      "decoded": {
+        "deadline": "1796357665",
+        "commandTypes": [
+          0,
+          4,
+          8
+        ],
+        "commands": [
+          "V3_SWAP_EXACT_IN",
+          "SWEEP",
+          "V2_SWAP_EXACT_IN"
+        ],
+        "amountIn": "1000000",
+        "amountOutMin": "21094405407212",
+        "recipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f",
+        "path": [
+          {
+            "tokenIn": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+            "tokenOut": "0xfff9976782d46cc05630d1f6ebab18b2324d6b14",
+            "fee": 100
+          }
+        ],
+        "minHopPriceX36": [
+          "21094405407212000000000000000000000000000000"
+        ]
+      },
+      "verdict": {
+        "ok": false,
+        "code": "UNALLOWED_COMMAND",
+        "details": "command V2_SWAP_EXACT_IN (0x8) is not allowlisted",
+        "trace": [
+          {
+            "ts": 1796381499501,
+            "step": "mandate",
+            "verdict": "pass",
+            "details": {
+              "owner": "0xeB33465E53b824770Ccb428750edfB405776636B",
+              "agent": "0x55e6b3638fF4191dC5824120103Ebe90aA2388f6",
+              "deadline": "1796357666"
+            }
+          },
+          {
+            "ts": 1796381499501,
+            "step": "policy",
+            "verdict": "pass",
+            "details": {
+              "amountIn": "1000000",
+              "spentToday": "0",
+              "dailyCap": "10000000000000000000"
+            }
+          },
+          {
+            "ts": 1796381499501,
+            "step": "quote",
+            "verdict": "pass",
+            "details": {
+              "divergenceBps": "0",
+              "toleranceBps": "50"
+            }
+          },
+          {
+            "ts": 1796381499501,
+            "step": "envelope",
+            "verdict": "pass",
+            "details": {
+              "to": "0x7E4f6c5e954Da5c61B3423D81E2277431Ac043f3",
+              "value": "0",
+              "chainId": 11155111
+            }
+          },
+          {
+            "ts": 1796381499501,
+            "step": "decode",
+            "verdict": "pass",
+            "details": {
+              "commandTypes": [
+                0,
+                4,
+                8
+              ],
+              "deadline": "1796357665"
+            }
+          },
+          {
+            "ts": 1796381499501,
+            "step": "commands",
+            "verdict": "fail",
+            "code": "UNALLOWED_COMMAND",
+            "details": {
+              "details": "command V2_SWAP_EXACT_IN (0x8) is not allowlisted"
+            }
+          },
+          {
+            "ts": 1796381499501,
+            "step": "calldata",
+            "verdict": "skip"
+          },
+          {
+            "ts": 1796381499501,
+            "step": "slippage",
+            "verdict": "skip"
+          }
+        ],
+        "diagnostics": [
+          {
+            "code": "UNALLOWED_COMMAND",
+            "details": "command V2_SWAP_EXACT_IN (0x8) is not allowlisted"
+          },
+          {
+            "code": "UNALLOWED_COMMAND",
+            "details": "command V2_SWAP_EXACT_IN (type 0x8) is not allowlisted"
+          }
+        ],
+        "decoded": {
+          "deadline": "1796357665",
+          "commandTypes": [
+            0,
+            4,
+            8
+          ],
+          "commands": [
+            {
+              "name": "V3_SWAP_EXACT_IN",
+              "type": 0,
+              "recipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f",
+              "amountIn": "1000000",
+              "amountOutMin": "21094405407212",
+              "path": [
+                {
+                  "tokenIn": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+                  "tokenOut": "0xfff9976782d46cc05630d1f6ebab18b2324d6b14",
+                  "fee": 100
+                }
+              ],
+              "minHopPriceX36": [
+                "21094405407212000000000000000000000000000000"
+              ]
+            },
+            {
+              "name": "SWEEP",
+              "type": 4,
+              "recipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f"
+            },
+            {
+              "name": "V2_SWAP_EXACT_IN",
+              "type": 8,
+              "recipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f",
+              "amountIn": "1000000",
+              "amountOutMin": "1",
+              "minHopPriceX36": []
+            }
+          ],
+          "effectiveFinalRecipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f",
+          "swaps": [
+            {
+              "recipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f",
+              "effectiveRecipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f",
+              "amountIn": "1000000",
+              "amountOutMin": "21094405407212",
+              "tokenIn": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+              "tokenOut": "0xfff9976782d46cc05630d1f6ebab18b2324d6b14",
+              "path": [
+                {
+                  "tokenIn": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+                  "tokenOut": "0xfff9976782d46cc05630d1f6ebab18b2324d6b14",
+                  "fee": 100
+                }
+              ],
+              "minHopPriceX36": [
+                "21094405407212000000000000000000000000000000"
+              ]
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceFile": "data/uniswap-evidence.json",
+        "capturedAt": "2026-12-04T03:46:56.809Z"
+      }
+    },
+    {
+      "id": "quote-divergence",
+      "label": "Quote divergence > 50 bps",
+      "expected": "QUOTE_DIVERGENCE",
+      "calldata": "0x3593564c000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000006b123e21000000000000000000000000000000000000000000000000000000000000000200040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000001c0000000000000000000000000000000000000000000000000000000000000016000000000000000000000000027f1e5619aa4b7aa6106be1ea7d131cb918fa32f00000000000000000000000000000000000000000000000000000000000f42400000000000000000000000000000000000000000000000000000132f6c8a81ec00000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000120000000000000000000000000000000000000000000000000000000000000002b1c7D4B196Cb0C7B01d743Fbc6116a902379C7238000064fFf9976782d46CC05630D1f6eBAb18b2324d6B1400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000f226e2cf47843b44e3aab2f4de33000000000000000000000000000000000000000000000000000000000000000000000060000000000000000000000000000000000000000000000000000000000000000000000000000000000000000027f1e5619aa4b7aa6106be1ea7d131cb918fa32f0000000000000000000000000000000000000000000000000000000000000000",
+      "decoded": {
+        "deadline": "1796357665",
+        "commandTypes": [
+          0,
+          4
+        ],
+        "commands": [
+          "V3_SWAP_EXACT_IN",
+          "SWEEP"
+        ],
+        "amountIn": "1000000",
+        "amountOutMin": "21094405407212",
+        "recipient": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f",
+        "path": [
+          {
+            "tokenIn": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+            "tokenOut": "0xfff9976782d46cc05630d1f6ebab18b2324d6b14",
+            "fee": 100
+          }
+        ],
+        "minHopPriceX36": [
+          "21094405407212000000000000000000000000000000"
+        ]
+      },
+      "verdict": {
+        "ok": false,
+        "code": "QUOTE_DIVERGENCE",
+        "details": "quote divergence 100 bps > tolerance 50 bps",
+        "trace": [
+          {
+            "ts": 1796381499504,
+            "step": "mandate",
+            "verdict": "pass",
+            "details": {
+              "owner": "0xeB33465E53b824770Ccb428750edfB405776636B",
+              "agent": "0x55e6b3638fF4191dC5824120103Ebe90aA2388f6",
+              "deadline": "1796357666"
+            }
+          },
+          {
+            "ts": 1796381499504,
+            "step": "policy",
+            "verdict": "pass",
+            "details": {
+              "amountIn": "1000000",
+              "spentToday": "0",
+              "dailyCap": "10000000000000000000"
+            }
+          },
+          {
+            "ts": 1796381499504,
+            "step": "quote",
+            "verdict": "fail",
+            "code": "QUOTE_DIVERGENCE",
+            "details": {
+              "details": "quote divergence 100 bps > tolerance 50 bps"
+            }
+          },
+          {
+            "ts": 1796381499504,
+            "step": "envelope",
+            "verdict": "skip"
+          },
+          {
+            "ts": 1796381499504,
+            "step": "decode",
+            "verdict": "skip"
+          },
+          {
+            "ts": 1796381499504,
+            "step": "commands",
+            "verdict": "skip"
+          },
+          {
+            "ts": 1796381499504,
+            "step": "calldata",
+            "verdict": "skip"
+          },
+          {
+            "ts": 1796381499504,
+            "step": "slippage",
+            "verdict": "skip"
+          }
+        ],
+        "diagnostics": []
+      },
+      "apiQuote": {
+        "tokenIn": "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238",
+        "tokenOut": "0xfff9976782d46cc05630d1f6ebab18b2324d6b14",
+        "amountIn": "1000000",
+        "amountOut": "20988403369990",
+        "source": "uniswap-trading-api"
+      },
+      "provenance": {
+        "sourceFile": "data/uniswap-evidence.json",
+        "capturedAt": "2026-12-04T03:46:56.809Z"
+      }
+    }
+  ],
+  "swap": {
+    "hash": "0x20ae60b9047bcb18bdae831104519fa1e75c0de9ae268a52bfbec83b22af1540",
+    "block": "12267139",
+    "status": "success",
+    "gasUsed": "281943",
+    "effectiveGasPrice": "964",
+    "explorer": "https://sepolia.etherscan.io/tx/0x20ae60b9047bcb18bdae831104519fa1e75c0de9ae268a52bfbec83b22af1540",
+    "agentBWethBefore": "0",
+    "agentBWethAfter": "21200407444435",
+    "agentBWethDelta": "21200407444435",
+    "minAmountOut": "21094405407212",
+    "poolBefore": {
+      "address": "0xFeEd501c2B21D315F04946F85fC6416B640240b5",
+      "liquidity": "879618228743490",
+      "sqrtPriceX96": "364816556690923093173592328499188",
+      "tick": 168704,
+      "observationIndex": 285,
+      "observationCardinality": 720,
+      "observationCardinalityNext": 720,
+      "feeProtocol": 0,
+      "unlocked": true
+    },
+    "poolAfter": {
+      "address": "0xFeEd501c2B21D315F04946F85fC6416B640240b5",
+      "liquidity": "879618228743490",
+      "sqrtPriceX96": "364814647147360341234987940986326",
+      "tick": 168704,
+      "observationIndex": 285,
+      "observationCardinality": 720,
+      "observationCardinalityNext": 720,
+      "feeProtocol": 0,
+      "unlocked": true
+    },
+    "ledger": {
+      "path": "/home/gerald/mandate-fleet/data/spend-ledger.json",
+      "spentBefore": "0",
+      "added": "1000000",
+      "spentAfter": "1000000"
+    },
+    "provenance": {
+      "sourceFile": "data/uniswap-evidence.json",
+      "txHash": "0x20ae60b9047bcb18bdae831104519fa1e75c0de9ae268a52bfbec83b22af1540",
+      "capturedAt": "2026-12-04T03:45:07.745Z"
+    }
+  },
+  "permits": [
+    {
+      "key": "USDC.approve(Permit2)",
+      "hash": "0x1931d7f1f4880145f0695511724e7e07da1a94cfc18e1a791b4dc8e6587af6d0",
+      "block": "12267137",
+      "status": "success",
+      "explorer": "https://sepolia.etherscan.io/tx/0x1931d7f1f4880145f0695511724e7e07da1a94cfc18e1a791b4dc8e6587af6d0",
+      "provenance": {
+        "sourceFile": "data/uniswap-evidence.json",
+        "txHash": "0x1931d7f1f4880145f0695511724e7e07da1a94cfc18e1a791b4dc8e6587af6d0",
+        "capturedAt": "2026-12-04T03:45:07.745Z"
+      }
+    },
+    {
+      "key": "Permit2.approve(USDC, UR)",
+      "hash": "0xf3a08da2cad67b012bd21eedb0fa31ac6afde17e1842c8fa7526709f446ee9ae",
+      "block": "12267138",
+      "status": "success",
+      "explorer": "https://sepolia.etherscan.io/tx/0xf3a08da2cad67b012bd21eedb0fa31ac6afde17e1842c8fa7526709f446ee9ae",
+      "provenance": {
+        "sourceFile": "data/uniswap-evidence.json",
+        "txHash": "0xf3a08da2cad67b012bd21eedb0fa31ac6afde17e1842c8fa7526709f446ee9ae",
+        "capturedAt": "2026-12-04T03:45:07.745Z"
+      }
+    }
+  ],
+  "ens": {
+    "contracts": {
+      "agentRegistry": "0x447610b911ab245ff55b91b79c84a4c9dc5dab82",
+      "ethRegistry": "0xd4ebcbbdf463c9c45784603db0ddd499bc44a8b4",
+      "ethRegistrar": "0xf633e7fc17e2bbe0d0965d18ec1821dcb754a3d3",
+      "universalResolverV2": "0x24e1d8e068620b647ca097f961a61055f4f42d72",
+      "permissionedResolverImpl": "0x115eb53f0c60696633855f90b138178fb40b2b2c",
+      "verifiableFactory": "0xda70306c98e97ece36f997a21368e53298572991",
+      "mockUsdc": "0x240b0316df57887dbbe58b586508b19e633a14aa",
+      "sharedResolver": "0x78b3A52D1256b47141320a2705490D2C32338Def",
+      "resolverA": "0xE6F50565F6631e4F1D11a4aB788e97F6187BC17e",
+      "resolverB": "0xAE3b6A35F35CEBB1A12932d416bE5DEe12767Ad0"
+    },
+    "names": [
+      {
+        "name": "mfleet-alpha.eth",
+        "label": "mfleet-alpha",
+        "labelhash": "0xa0abe74e7448da577b49810872c844aa8bcf1271727e674fd6c8e83c71f6aa84",
+        "namehash": "0xaea2219fbf9e60286be9ac7dfcd91b7993384f8111d1f00a55fe05bde5339d57",
+        "owner": "0xeB33465E53b824770Ccb428750edfB405776636B",
+        "resolver": "0xE6F50565F6631e4F1D11a4aB788e97F6187BC17e",
+        "address": "0x55e6b3638ff4191dc5824120103ebe90aa2388f6",
+        "records": {
+          "resolver": "0xE6F50565F6631e4F1D11a4aB788e97F6187BC17e",
+          "address": "0x55e6b3638ff4191dc5824120103ebe90aa2388f6",
+          "text": {
+            "agent-context": "{\n  \"version\": \"1\",\n  \"role\": \"MandateFleet policy-bound trading agent\",\n  \"ens\": \"mfleet-alpha.eth\",\n  \"agentId\": \"1\",\n  \"registry\": \"0x447610b911ab245ff55b91b79c84a4c9dc5dab82\",\n  \"card\": \"https://github.com/vektorG/mandate-fleet\",\n  \"policy\": \"Executes only within a signed Mandate; verification is fail-closed; no self-escalation.\"\n}",
+            "agent-endpoint[web]": "https://github.com/vektorG/mandate-fleet",
+            "agent-registration[0x0001000003aa36a714447610b911ab245ff55b91b79c84a4c9dc5dab82][1]": "1"
+          },
+          "data": {
+            "accounts[11155111]": "0x00000000000000000000000055e6b3638ff4191dc5824120103ebe90aa2388f6",
+            "accounts[11155111][0x55e6b3638ff4191dc5824120103ebe90aa2388f6]": "0x000000000000000000000000000000000000000000000000000000006cf2e8b40000000000000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000000004118cd07e157d065f9fc4333928e049e5482cf6bb8ebe6bdbe09556adb8549ebf80974a8be989942ec3c7b2c14b1bad7047a4d23c9298e53b3bb69a9c2803358f21c00000000000000000000000000000000000000000000000000000000000000",
+            "payment-preference": "0x0001000003aa36a7141c7d4b196cb0c7b01d743fbc6116a902379c72380001000003aa36a714fff9976782d46cc05630d1f6ebab18b2324d6b14"
+          }
+        },
+        "registrationTx": {
+          "hash": "0x18aad89457246e0fef6e7ef0321bf4ece188ff741384461643b7f2a531dd52d3",
+          "block": "12264622",
+          "status": "success",
+          "explorer": "https://sepolia.etherscan.io/tx/0x18aad89457246e0fef6e7ef0321bf4ece188ff741384461643b7f2a531dd52d3"
+        },
+        "provenance": {
+          "sourceFile": "data/ens-evidence.json",
+          "txHash": "0x18aad89457246e0fef6e7ef0321bf4ece188ff741384461643b7f2a531dd52d3",
+          "capturedAt": "2026-12-03T18:32:28.616Z"
+        }
+      },
+      {
+        "name": "mfleet-beta.eth",
+        "label": "mfleet-beta",
+        "labelhash": "0x05aec051bd2befcd2dc7fad502f8439184e2e91e45694ffa9107af9a1f008f83",
+        "namehash": "0xb8538bb5f58c1b483682639bab20aaec9270deec23e96a1ad215c5566fffefac",
+        "owner": "0xeB33465E53b824770Ccb428750edfB405776636B",
+        "resolver": "0xAE3b6A35F35CEBB1A12932d416bE5DEe12767Ad0",
+        "address": "0x27f1e5619aa4b7aa6106be1ea7d131cb918fa32f",
+        "records": {
+          "resolver": "0xAE3b6A35F35CEBB1A12932d416bE5DEe12767Ad0",
+          "address": "0x27f1e5619aa4b7aa6106be1ea7d131cb918fa32f",
+          "text": {
+            "agent-context": "{\n  \"version\": \"1\",\n  \"role\": \"MandateFleet policy-bound trading agent\",\n  \"ens\": \"mfleet-beta.eth\",\n  \"agentId\": \"2\",\n  \"registry\": \"0x447610b911ab245ff55b91b79c84a4c9dc5dab82\",\n  \"card\": \"https://github.com/vektorG/mandate-fleet\",\n  \"policy\": \"Executes only within a signed Mandate; verification is fail-closed; no self-escalation.\"\n}",
+            "agent-endpoint[web]": "https://github.com/vektorG/mandate-fleet",
+            "agent-registration[0x0001000003aa36a714447610b911ab245ff55b91b79c84a4c9dc5dab82][2]": "1"
+          },
+          "data": {
+            "accounts[11155111]": "0x00000000000000000000000027f1e5619aa4b7aa6106be1ea7d131cb918fa32f",
+            "accounts[11155111][0x27f1e5619aa4b7aa6106be1ea7d131cb918fa32f]": "0x000000000000000000000000000000000000000000000000000000006cf2e8b4000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000419c93ef9d83235a53c40e82d182b70f04fbb568ab130a8a4db5ba1da71e66c3ad085e870e768d763320e187ae1f3a834989319bb03aa188855c33e4ed3898269d1c00000000000000000000000000000000000000000000000000000000000000",
+            "payment-preference": "0x0001000003aa36a7141c7d4b196cb0c7b01d743fbc6116a902379c72380001000003aa36a714fff9976782d46cc05630d1f6ebab18b2324d6b14"
+          }
+        },
+        "registrationTx": {
+          "hash": "0x687b016462de7b165399c33c1ed88973dc10e4457aba02b8dd00b0f2a8ca7af7",
+          "block": "12264623",
+          "status": "success",
+          "explorer": "https://sepolia.etherscan.io/tx/0x687b016462de7b165399c33c1ed88973dc10e4457aba02b8dd00b0f2a8ca7af7"
+        },
+        "provenance": {
+          "sourceFile": "data/ens-evidence.json",
+          "txHash": "0x687b016462de7b165399c33c1ed88973dc10e4457aba02b8dd00b0f2a8ca7af7",
+          "capturedAt": "2026-12-03T18:32:28.616Z"
+        }
+      }
+    ],
+    "agentRegistry": {
+      "address": "0x447610b911ab245ff55b91b79c84a4c9dc5dab82",
+      "owner": "0xeB33465E53b824770Ccb428750edfB405776636B",
+      "agents": {
+        "alpha": {
+          "address": "0x55e6b3638fF4191dC5824120103Ebe90aA2388f6",
+          "agentId": "1"
+        },
+        "beta": {
+          "address": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f",
+          "agentId": "2"
+        }
+      },
+      "agentIds": {
+        "alpha": "1",
+        "beta": "2"
+      },
+      "provenance": {
+        "sourceFile": "data/ens-evidence.json",
+        "txHash": "0xb106c842111898b01746d0ad8ff12a537ceac59b2648b7e8fe731ca1f69818c4",
+        "capturedAt": "2026-12-03T18:32:28.616Z"
+      }
+    },
+    "phaseA": {
+      "description": "shared resolver: AGENT_A key-scoped setter role allows writing BETA",
+      "succeedTx": {
+        "hash": "0xb41cdcfe287b07e7a50c69a919696ee29b54f474f58d7974048131c38e5fc141",
+        "block": "12264634",
+        "status": "success",
+        "explorer": "https://sepolia.etherscan.io/tx/0xb41cdcfe287b07e7a50c69a919696ee29b54f474f58d7974048131c38e5fc141"
+      },
+      "grantTx": {
+        "hash": "0x3e3f094d0c01dfeed756eaa00a90929b1808da141d8ad0bb1b5e5a003d111d01",
+        "block": "12264633",
+        "status": "success",
+        "explorer": "https://sepolia.etherscan.io/tx/0x3e3f094d0c01dfeed756eaa00a90929b1808da141d8ad0bb1b5e5a003d111d01"
+      },
+      "value": "phase-a-shared-resolver-write",
+      "provenance": {
+        "sourceFile": "data/ens-evidence.json",
+        "txHash": "0xb41cdcfe287b07e7a50c69a919696ee29b54f474f58d7974048131c38e5fc141",
+        "capturedAt": "2026-12-03T18:32:28.616Z"
+      }
+    },
+    "phaseB": {
+      "description": "per-name resolvers: AGENT_A has no role on BETA's resolver",
+      "revertTx": {
+        "hash": "0x9f87e2a9f9fcc288eede9eed9fcc02534076c8f2920d3e2547eb4a0fff24b2e2",
+        "block": "12264648",
+        "status": "reverted",
+        "explorer": "https://sepolia.etherscan.io/tx/0x9f87e2a9f9fcc288eede9eed9fcc02534076c8f2920d3e2547eb4a0fff24b2e2"
+      },
+      "revertData": "0x4b27a1330eb67ac3d846c66620149339afafba0bea3690807b6bd24abcbfc47b8919f398000000000000000000000000000000000000000000000000000000000000001000000000000000000000000055e6b3638ff4191dc5824120103ebe90aa2388f6",
+      "revertError": "EACUnauthorizedAccountRoles(6654793338975874073312747529972591099847889057846901160559539720112987304856, 16, 0x55e6b3638fF4191dC5824120103Ebe90aA2388f6)",
+      "betaValueAfter": "https://github.com/vektorG/mandate-fleet",
+      "resolverA": "0xE6F50565F6631e4F1D11a4aB788e97F6187BC17e",
+      "resolverB": "0xAE3b6A35F35CEBB1A12932d416bE5DEe12767Ad0",
+      "provenance": {
+        "sourceFile": "data/ens-evidence.json",
+        "txHash": "0x9f87e2a9f9fcc288eede9eed9fcc02534076c8f2920d3e2547eb4a0fff24b2e2",
+        "capturedAt": "2026-12-03T18:32:28.616Z"
+      }
+    }
+  },
+  "pools": [
+    {
+      "fee": 100,
+      "address": "0xFeEd501c2B21D315F04946F85fC6416B640240b5",
+      "liquidity": "879618228743490",
+      "sqrtPriceX96": "364816556690923093173592328499188",
+      "tick": 168704,
+      "observationIndex": 285,
+      "observationCardinality": 720,
+      "observationCardinalityNext": 720,
+      "feeProtocol": 0,
+      "unlocked": true,
+      "provenance": {
+        "sourceFile": "data/uniswap-evidence.json",
+        "capturedAt": "2026-12-04T03:45:07.745Z"
+      }
+    },
+    {
+      "fee": 3000,
+      "address": "0x6Ce0896eAE6D4BD668fDe41BB784548fb8F59b50",
+      "liquidity": "8797499961305152",
+      "sqrtPriceX96": "364424922243909353139694061425986",
+      "tick": 168683,
+      "observationIndex": 69,
+      "observationCardinality": 128,
+      "observationCardinalityNext": 128,
+      "feeProtocol": 0,
+      "unlocked": true,
+      "provenance": {
+        "sourceFile": "data/uniswap-evidence.json",
+        "capturedAt": "2026-12-04T03:45:07.745Z"
+      }
+    }
+  ],
+  "ledger": {
+    "path": "data/spend-ledger.json",
+    "spentBefore": "0",
+    "added": "1000000",
+    "spentAfter": "1000000",
+    "date": "2026-12-04",
+    "provenance": {
+      "sourceFile": "data/uniswap-evidence.json",
+      "txHash": "0x20ae60b9047bcb18bdae831104519fa1e75c0de9ae268a52bfbec83b22af1540",
+      "capturedAt": "2026-12-04T03:45:07.745Z"
+    }
+  },
+  "transactions": [
+    {
+      "key": "mint:MockUSDC",
+      "kind": "ENSv2",
+      "hash": "0xb9046a21554dc6bca4f5277fc26aebd09eae23d22df637061fae770b0130d7a4",
+      "block": "12264610",
+      "status": "success",
+      "explorer": "https://sepolia.etherscan.io/tx/0xb9046a21554dc6bca4f5277fc26aebd09eae23d22df637061fae770b0130d7a4",
+      "provenance": {
+        "sourceFile": "data/ens-evidence.json",
+        "txHash": "0xb9046a21554dc6bca4f5277fc26aebd09eae23d22df637061fae770b0130d7a4",
+        "capturedAt": "2026-12-03T18:32:28.616Z"
+      }
+    },
+    {
+      "key": "approve:ETHRegistrar",
+      "kind": "ENSv2",
+      "hash": "0x598385bad721ca0157ec7690c8bef7bf76c0fc73a1a802713d9d3186362f848b",
+      "block": "12264611",
+      "status": "success",
+      "explorer": "https://sepolia.etherscan.io/tx/0x598385bad721ca0157ec7690c8bef7bf76c0fc73a1a802713d9d3186362f848b",
+      "provenance": {
+        "sourceFile": "data/ens-evidence.json",
+        "txHash": "0x598385bad721ca0157ec7690c8bef7bf76c0fc73a1a802713d9d3186362f848b",
+        "capturedAt": "2026-12-03T18:32:28.616Z"
+      }
+    },
+    {
+      "key": "deploy:shared",
+      "kind": "ENSv2",
+      "hash": "0xd177fe633bbd300101926939b2a2037e913b8c4749d0b1d4d99a0fc432ab1b21",
+      "block": "12264613",
+      "status": "success",
+      "explorer": "https://sepolia.etherscan.io/tx/0xd177fe633bbd300101926939b2a2037e913b8c4749d0b1d4d99a0fc432ab1b21",
+      "provenance": {
+        "sourceFile": "data/ens-evidence.json",
+        "txHash": "0xd177fe633bbd300101926939b2a2037e913b8c4749d0b1d4d99a0fc432ab1b21",
+        "capturedAt": "2026-12-03T18:32:28.616Z"
+      }
+    },
+    {
+      "key": "register:mfleet-alpha",
+      "kind": "ENS registration",
+      "hash": "0x18aad89457246e0fef6e7ef0321bf4ece188ff741384461643b7f2a531dd52d3",
+      "block": "12264622",
+      "status": "success",
+      "explorer": "https://sepolia.etherscan.io/tx/0x18aad89457246e0fef6e7ef0321bf4ece188ff741384461643b7f2a531dd52d3",
+      "provenance": {
+        "sourceFile": "data/ens-evidence.json",
+        "txHash": "0x18aad89457246e0fef6e7ef0321bf4ece188ff741384461643b7f2a531dd52d3",
+        "capturedAt": "2026-12-03T18:32:28.616Z"
+      }
+    },
+    {
+      "key": "register:mfleet-beta",
+      "kind": "ENS registration",
+      "hash": "0x687b016462de7b165399c33c1ed88973dc10e4457aba02b8dd00b0f2a8ca7af7",
+      "block": "12264623",
+      "status": "success",
+      "explorer": "https://sepolia.etherscan.io/tx/0x687b016462de7b165399c33c1ed88973dc10e4457aba02b8dd00b0f2a8ca7af7",
+      "provenance": {
+        "sourceFile": "data/ens-evidence.json",
+        "txHash": "0x687b016462de7b165399c33c1ed88973dc10e4457aba02b8dd00b0f2a8ca7af7",
+        "capturedAt": "2026-12-03T18:32:28.616Z"
+      }
+    },
+    {
+      "key": "phaseA:records:alpha:first",
+      "kind": "ENSv2",
+      "hash": "0x0bd717f7528075aaef15ca2f9d4f0600c90cb1c75ceb56dfc8050e68519bac67",
+      "block": "12264625",
+      "status": "success",
+      "explorer": "https://sepolia.etherscan.io/tx/0x0bd717f7528075aaef15ca2f9d4f0600c90cb1c75ceb56dfc8050e68519bac67",
+      "provenance": {
+        "sourceFile": "data/ens-evidence.json",
+        "txHash": "0x0bd717f7528075aaef15ca2f9d4f0600c90cb1c75ceb56dfc8050e68519bac67",
+        "capturedAt": "2026-12-03T18:32:28.616Z"
+      }
+    },
+    {
+      "key": "phaseA:records:alpha",
+      "kind": "ENSv2",
+      "hash": "0xc0db593c316470276b2c08d5bb5ab82e7febbead3777d58a0d9ae7db477d529c",
+      "block": "12264631",
+      "status": "success",
+      "explorer": "https://sepolia.etherscan.io/tx/0xc0db593c316470276b2c08d5bb5ab82e7febbead3777d58a0d9ae7db477d529c",
+      "provenance": {
+        "sourceFile": "data/ens-evidence.json",
+        "txHash": "0xc0db593c316470276b2c08d5bb5ab82e7febbead3777d58a0d9ae7db477d529c",
+        "capturedAt": "2026-12-03T18:32:28.616Z"
+      }
+    },
+    {
+      "key": "phaseA:records:beta",
+      "kind": "ENSv2",
+      "hash": "0xa4a0a7d2495509c6ae581111548f7c9accaf0bf6e14b6463310183db7d8cfb2e",
+      "block": "12264632",
+      "status": "success",
+      "explorer": "https://sepolia.etherscan.io/tx/0xa4a0a7d2495509c6ae581111548f7c9accaf0bf6e14b6463310183db7d8cfb2e",
+      "provenance": {
+        "sourceFile": "data/ens-evidence.json",
+        "txHash": "0xa4a0a7d2495509c6ae581111548f7c9accaf0bf6e14b6463310183db7d8cfb2e",
+        "capturedAt": "2026-12-03T18:32:28.616Z"
+      }
+    },
+    {
+      "key": "phaseA:grant",
+      "kind": "ENSv2",
+      "hash": "0x3e3f094d0c01dfeed756eaa00a90929b1808da141d8ad0bb1b5e5a003d111d01",
+      "block": "12264633",
+      "status": "success",
+      "explorer": "https://sepolia.etherscan.io/tx/0x3e3f094d0c01dfeed756eaa00a90929b1808da141d8ad0bb1b5e5a003d111d01",
+      "provenance": {
+        "sourceFile": "data/ens-evidence.json",
+        "txHash": "0x3e3f094d0c01dfeed756eaa00a90929b1808da141d8ad0bb1b5e5a003d111d01",
+        "capturedAt": "2026-12-03T18:32:28.616Z"
+      }
+    },
+    {
+      "key": "phaseA:write:beta",
+      "kind": "ENSv2",
+      "hash": "0xb41cdcfe287b07e7a50c69a919696ee29b54f474f58d7974048131c38e5fc141",
+      "block": "12264634",
+      "status": "success",
+      "explorer": "https://sepolia.etherscan.io/tx/0xb41cdcfe287b07e7a50c69a919696ee29b54f474f58d7974048131c38e5fc141",
+      "provenance": {
+        "sourceFile": "data/ens-evidence.json",
+        "txHash": "0xb41cdcfe287b07e7a50c69a919696ee29b54f474f58d7974048131c38e5fc141",
+        "capturedAt": "2026-12-03T18:32:28.616Z"
+      }
+    },
+    {
+      "key": "deploy:resolverA",
+      "kind": "ENSv2",
+      "hash": "0xff6abd2bc972cd9be9d72ba1298bc4c741a1f4c3c0dbf311e00e0cde52185e50",
+      "block": "12264636",
+      "status": "success",
+      "explorer": "https://sepolia.etherscan.io/tx/0xff6abd2bc972cd9be9d72ba1298bc4c741a1f4c3c0dbf311e00e0cde52185e50",
+      "provenance": {
+        "sourceFile": "data/ens-evidence.json",
+        "txHash": "0xff6abd2bc972cd9be9d72ba1298bc4c741a1f4c3c0dbf311e00e0cde52185e50",
+        "capturedAt": "2026-12-03T18:32:28.616Z"
+      }
+    },
+    {
+      "key": "deploy:resolverB",
+      "kind": "ENSv2",
+      "hash": "0xbbf09b956d795cfee40ef547075e3277e0f8099ff66d048565fdee4874fb84fc",
+      "block": "12264640",
+      "status": "success",
+      "explorer": "https://sepolia.etherscan.io/tx/0xbbf09b956d795cfee40ef547075e3277e0f8099ff66d048565fdee4874fb84fc",
+      "provenance": {
+        "sourceFile": "data/ens-evidence.json",
+        "txHash": "0xbbf09b956d795cfee40ef547075e3277e0f8099ff66d048565fdee4874fb84fc",
+        "capturedAt": "2026-12-03T18:32:28.616Z"
+      }
+    },
+    {
+      "key": "phaseB:records:alpha",
+      "kind": "ENSv2",
+      "hash": "0xca82d934694dd2d6fe86eea9abbd045dfc223c2561f66f583faca70e00ec4159",
+      "block": "12264644",
+      "status": "success",
+      "explorer": "https://sepolia.etherscan.io/tx/0xca82d934694dd2d6fe86eea9abbd045dfc223c2561f66f583faca70e00ec4159",
+      "provenance": {
+        "sourceFile": "data/ens-evidence.json",
+        "txHash": "0xca82d934694dd2d6fe86eea9abbd045dfc223c2561f66f583faca70e00ec4159",
+        "capturedAt": "2026-12-03T18:32:28.616Z"
+      }
+    },
+    {
+      "key": "phaseB:records:beta",
+      "kind": "ENSv2",
+      "hash": "0x9c686abc9b051a40385d886a3356656775e0bbceda970b390c57782914855fec",
+      "block": "12264645",
+      "status": "success",
+      "explorer": "https://sepolia.etherscan.io/tx/0x9c686abc9b051a40385d886a3356656775e0bbceda970b390c57782914855fec",
+      "provenance": {
+        "sourceFile": "data/ens-evidence.json",
+        "txHash": "0x9c686abc9b051a40385d886a3356656775e0bbceda970b390c57782914855fec",
+        "capturedAt": "2026-12-03T18:32:28.616Z"
+      }
+    },
+    {
+      "key": "phaseB:repoint:alpha",
+      "kind": "ENSv2",
+      "hash": "0xaa244fe4cb3e32d7f3516bc16919cd336ec33667dbca532c03fd98015860f89d",
+      "block": "12264642",
+      "status": "success",
+      "explorer": "https://sepolia.etherscan.io/tx/0xaa244fe4cb3e32d7f3516bc16919cd336ec33667dbca532c03fd98015860f89d",
+      "provenance": {
+        "sourceFile": "data/ens-evidence.json",
+        "txHash": "0xaa244fe4cb3e32d7f3516bc16919cd336ec33667dbca532c03fd98015860f89d",
+        "capturedAt": "2026-12-03T18:32:28.616Z"
+      }
+    },
+    {
+      "key": "phaseB:repoint:beta",
+      "kind": "ENSv2",
+      "hash": "0x7a8fa50715a5cdf367279cbf9fbafcb27a75b774830acbcf0bf89e431bb17f32",
+      "block": "12264643",
+      "status": "success",
+      "explorer": "https://sepolia.etherscan.io/tx/0x7a8fa50715a5cdf367279cbf9fbafcb27a75b774830acbcf0bf89e431bb17f32",
+      "provenance": {
+        "sourceFile": "data/ens-evidence.json",
+        "txHash": "0x7a8fa50715a5cdf367279cbf9fbafcb27a75b774830acbcf0bf89e431bb17f32",
+        "capturedAt": "2026-12-03T18:32:28.616Z"
+      }
+    },
+    {
+      "key": "phaseB:grant",
+      "kind": "ENSv2",
+      "hash": "0xff637d921a4a8f97534505a08405f59a6dc6e1fc049f30c92c45bd9dea8ae40e",
+      "block": "12264647",
+      "status": "success",
+      "explorer": "https://sepolia.etherscan.io/tx/0xff637d921a4a8f97534505a08405f59a6dc6e1fc049f30c92c45bd9dea8ae40e",
+      "provenance": {
+        "sourceFile": "data/ens-evidence.json",
+        "txHash": "0xff637d921a4a8f97534505a08405f59a6dc6e1fc049f30c92c45bd9dea8ae40e",
+        "capturedAt": "2026-12-03T18:32:28.616Z"
+      }
+    },
+    {
+      "key": "phaseB:revert",
+      "kind": "ENSv2",
+      "hash": "0x9f87e2a9f9fcc288eede9eed9fcc02534076c8f2920d3e2547eb4a0fff24b2e2",
+      "block": "12264648",
+      "status": "reverted",
+      "explorer": "https://sepolia.etherscan.io/tx/0x9f87e2a9f9fcc288eede9eed9fcc02534076c8f2920d3e2547eb4a0fff24b2e2",
+      "provenance": {
+        "sourceFile": "data/ens-evidence.json",
+        "txHash": "0x9f87e2a9f9fcc288eede9eed9fcc02534076c8f2920d3e2547eb4a0fff24b2e2",
+        "capturedAt": "2026-12-03T18:32:28.616Z"
+      }
+    },
+    {
+      "key": "USDC.approve(Permit2)",
+      "hash": "0x1931d7f1f4880145f0695511724e7e07da1a94cfc18e1a791b4dc8e6587af6d0",
+      "block": "12267137",
+      "status": "success",
+      "explorer": "https://sepolia.etherscan.io/tx/0x1931d7f1f4880145f0695511724e7e07da1a94cfc18e1a791b4dc8e6587af6d0",
+      "provenance": {
+        "sourceFile": "data/uniswap-evidence.json",
+        "txHash": "0x1931d7f1f4880145f0695511724e7e07da1a94cfc18e1a791b4dc8e6587af6d0",
+        "capturedAt": "2026-12-04T03:45:07.745Z"
+      }
+    },
+    {
+      "key": "Permit2.approve(USDC, UR)",
+      "hash": "0xf3a08da2cad67b012bd21eedb0fa31ac6afde17e1842c8fa7526709f446ee9ae",
+      "block": "12267138",
+      "status": "success",
+      "explorer": "https://sepolia.etherscan.io/tx/0xf3a08da2cad67b012bd21eedb0fa31ac6afde17e1842c8fa7526709f446ee9ae",
+      "provenance": {
+        "sourceFile": "data/uniswap-evidence.json",
+        "txHash": "0xf3a08da2cad67b012bd21eedb0fa31ac6afde17e1842c8fa7526709f446ee9ae",
+        "capturedAt": "2026-12-04T03:45:07.745Z"
+      }
+    }
+  ],
+  "agentTxs": [
+    {
+      "key": "deploy:AgentRegistry",
+      "kind": "AgentRegistry",
+      "hash": "0xb106c842111898b01746d0ad8ff12a537ceac59b2648b7e8fe731ca1f69818c4",
+      "block": "12264599",
+      "status": "success",
+      "explorer": "https://sepolia.etherscan.io/tx/0xb106c842111898b01746d0ad8ff12a537ceac59b2648b7e8fe731ca1f69818c4",
+      "provenance": {
+        "sourceFile": "data/ens-evidence.json",
+        "txHash": "0xb106c842111898b01746d0ad8ff12a537ceac59b2648b7e8fe731ca1f69818c4",
+        "capturedAt": "2026-12-03T18:32:28.616Z"
+      }
+    },
+    {
+      "key": "registerAgent:alpha",
+      "kind": "AgentRegistry",
+      "hash": "0xff1a87dd8737f39dcf27cff0b725feccb48b8021fef57b4bffd629f4f96202a6",
+      "block": "12264600",
+      "status": "success",
+      "explorer": "https://sepolia.etherscan.io/tx/0xff1a87dd8737f39dcf27cff0b725feccb48b8021fef57b4bffd629f4f96202a6",
+      "provenance": {
+        "sourceFile": "data/ens-evidence.json",
+        "txHash": "0xff1a87dd8737f39dcf27cff0b725feccb48b8021fef57b4bffd629f4f96202a6",
+        "capturedAt": "2026-12-03T18:32:28.616Z"
+      }
+    },
+    {
+      "key": "registerAgent:beta",
+      "kind": "AgentRegistry",
+      "hash": "0x7576a2cc3c8f182923dacfa28b8a9a4c15a2ff226a18c6cd832a9040579c3b9f",
+      "block": "12264606",
+      "status": "success",
+      "explorer": "https://sepolia.etherscan.io/tx/0x7576a2cc3c8f182923dacfa28b8a9a4c15a2ff226a18c6cd832a9040579c3b9f",
+      "provenance": {
+        "sourceFile": "data/ens-evidence.json",
+        "txHash": "0x7576a2cc3c8f182923dacfa28b8a9a4c15a2ff226a18c6cd832a9040579c3b9f",
+        "capturedAt": "2026-12-03T18:32:28.616Z"
+      }
+    }
+  ],
+  "links": {
+    "github": "https://github.com/vektorG/mandate-fleet",
+    "explorerTx": "https://sepolia.etherscan.io/tx/",
+    "explorerAddress": "https://sepolia.etherscan.io/address/"
+  }
+}

@@ -1,0 +1,222 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --bg: #0a0a0b;
+  --surface: #131316;
+  --surface-2: #1a1a1e;
+  --line: rgba(255, 255, 255, 0.08);
+  --text-primary: #e4e4e7;
+  --text-secondary: #a9a9b2;
+  --text-muted: #7d7d87;
+  --accent: #2dd4bf;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: Geist, Inter, system-ui, sans-serif;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+::selection {
+  background: rgba(45, 212, 191, 0.22);
+}
+
+*:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Quiet, code-like scrollbars. */
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: #2a2a30 transparent;
+}
+.scroll-thin::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: #2a2a30;
+  border-radius: 999px;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes trace-in {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dot-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes verdict-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes reason-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 300ms var(--ease-out) both;
+}
+
+.animate-verdict {
+  animation: verdict-in 200ms ease-out both;
+}
+
+.reason-fade {
+  animation: reason-in 150ms ease-out both;
+}
+
+/* Trace append: 120ms fade + 2px rise. Never jumps. */
+.trace-row {
+  animation: trace-in 120ms ease-out both;
+}
+
+.pipeline-token {
+  position: absolute;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px rgba(45, 212, 191, 0.12);
+  transition: transform 500ms ease-in-out;
+  will-change: transform;
+}
+
+.dot-live {
+  animation: dot-pulse 2.4s ease-in-out infinite;
+}
+
+/* Diff rows: field-level highlight with a 60ms stagger (delay set inline). */
+.diff-row {
+  animation: fade-up 120ms ease-out both;
+}
+
+/* Raw → hardened: the empty array is struck through, the floor types in. */
+@keyframes strike-line {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes type-line {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.strike-line {
+  position: relative;
+}
+
+.strike-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+  transform-origin: left;
+  animation: strike-line 200ms ease-out both;
+}
+
+.type-line {
+  animation: type-line 200ms steps(16, end) both;
+}
+
+/* Diagonal hatch: blocked / untrusted regions only. Kept below 7% alpha. */
+.hatch-blocked {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(248, 113, 113, 0.06) 0 4px,
+    transparent 4px 10px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+  }
+  .pipeline-token {
+    transition-duration: 0.001ms !important;
+  }
+}

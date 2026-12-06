@@ -1,0 +1,33 @@
+{
+  "chainId": 11155111,
+  "agentRegistry": "0x447610b911ab245ff55b91b79c84a4c9dc5dab82",
+  "agentIds": {
+    "alpha": "1",
+    "beta": "2"
+  },
+  "agents": {
+    "alpha": "0x55e6b3638fF4191dC5824120103Ebe90aA2388f6",
+    "beta": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f"
+  },
+  "owner": "0xeB33465E53b824770Ccb428750edfB405776636B",
+  "transactions": {
+    "deploy:AgentRegistry": {
+      "hash": "0xb106c842111898b01746d0ad8ff12a537ceac59b2648b7e8fe731ca1f69818c4",
+      "block": "12264599",
+      "status": "success",
+      "explorer": "https://sepolia.etherscan.io/tx/0xb106c842111898b01746d0ad8ff12a537ceac59b2648b7e8fe731ca1f69818c4"
+    },
+    "registerAgent:alpha": {
+      "hash": "0xff1a87dd8737f39dcf27cff0b725feccb48b8021fef57b4bffd629f4f96202a6",
+      "block": "12264600",
+      "status": "success",
+      "explorer": "https://sepolia.etherscan.io/tx/0xff1a87dd8737f39dcf27cff0b725feccb48b8021fef57b4bffd629f4f96202a6"
+    },
+    "registerAgent:beta": {
+      "hash": "0x7576a2cc3c8f182923dacfa28b8a9a4c15a2ff226a18c6cd832a9040579c3b9f",
+      "block": "12264606",
+      "status": "success",
+      "explorer": "https://sepolia.etherscan.io/tx/0x7576a2cc3c8f182923dacfa28b8a9a4c15a2ff226a18c6cd832a9040579c3b9f"
+    }
+  }
+}

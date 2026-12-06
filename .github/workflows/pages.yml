@@ -1,0 +1,51 @@
+name: Deploy UI
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Regenerate provenance data from committed evidence
+        run: npm run export:ui
+      - name: Typecheck backend and UI
+        run: |
+          npx tsc --noEmit
+          npm run typecheck -w ui
+      - name: Test (includes parity and provenance)
+        run: npm test
+      - name: Build UI and run the security scan
+        run: npm run build:ui
+        env:
+          VITE_BASE: /mandate-fleet/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ui/dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
