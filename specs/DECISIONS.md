@@ -1087,3 +1087,135 @@ The indexer URL is a server-local address, not a publicly reachable endpoint.
 - `unavailable_tools` is empty.
 - No tool returned a literal contract address, so none is recorded.
 - Nothing was written to chain. No wallet or broadcast code was added.
+
+## 2026-12-06T16:30:52Z — VeriGate PATCH #0b G0 + G1 (read-only)
+
+`scripts/ccd-preflight.ts` ran against Concordium testnet with **no transaction broadcast**.
+It printed no private key material.
+
+### G0
+
+- `@concordium/web-sdk` installed: `12.1.0`.
+- `.env` supplied `CONCORDIUM_NETWORK=testnet`, `CONCORDIUM_ACCOUNT`,
+  `CONCORDIUM_SIGNING_KEY`, `GRPC_ENDPOINT`, `MCP_BASE`, and `AGENT_PRIVATE_KEY`.
+  Presence was checked; values were not printed.
+- MCP endpoint: `https://agent-registry-mcp.concordium.com/mcp`.
+- gRPC endpoint: `https://grpc.testnet.concordium.com:20000`.
+
+### G1 — account
+
+| Field | Value |
+| --- | --- |
+| Account | `3zPcrWdCByHSw2CS2DGHco4LTkgNvw4jtdNtit4Sk6sKXjev1E` |
+| Balance | `20000` CCD (`20000000000` microCCD) |
+| Available balance | `20000` CCD |
+| Nonce | `1` |
+| Credential threshold | `1` |
+| Credentials | index `0`, version `0`, type `normal`, identity provider `0`, threshold `1`, key count `1` |
+| TESTNET ID credential present | `true` |
+
+### G1 — genesis and CAIP prefix
+
+```text
+genesis_hash        = 4221332d34e1694168c2a0c0b3fd0f273809612cb13d000d5c2e00e85f50f796
+first32_hex         = 4221332d34e1694168c2a0c0b3fd0f27
+caipPrefix          = ccd:4221332d34e1694168c2a0c0b3fd0f27
+mainnet (forbidden) = 9dd9ca4d19e9393877d2c44b70f89acb
+last_finalized_block_height = 51757736
+```
+
+The derived `caipPrefix` is **not** the mainnet prefix. The card builder returned the same
+genesis hash and `ccd:4221332d34e1694168c2a0c0b3fd0f27` prefix.
+
+### G1 — fee estimate
+
+With `30,000` execution NRG and the live chain parameters,
+`estimateFeeMicroCcd` returned `318735260` microCCD.
+
+### G1 — idempotency
+
+`agents_by_owner` for the configured account returned:
+
+```json
+{
+  "network": "testnet",
+  "count": 0,
+  "total": 0,
+  "agents": []
+}
+```
+
+No existing agent is owned by this account; registration is not a duplicate.
+
+### G1 — exact target contracts and receive names
+
+All values below came from live MCP builder output, not guesses:
+
+| Builder | Contract | Receive name |
+| --- | --- | --- |
+| `build_register` | `12802,0` | `CIS-8004.register` |
+| `build_set_agent_uri` | `12802,0` | `CIS-8004.setAgentURI` |
+| `build_set_agent_wallet` | `12802,0` | `CIS-8004.setAgentWallet` |
+| `build_set_external_reference` | `12802,0` | `CIS-8004.setExternalReference` |
+| `build_cis8_canonical_bytes` | `12801,0` | (off-chain canonical bytes) |
+| `build_cis8_register` | `12801,0` | `CIS-8.registerExternalKey` |
+
+Builder notes:
+
+- CIS-8004 `token_id` is wire-encoded as CIS-2 `TokenIdU64`:
+  `[0x08][8 little-endian bytes]` (9 bytes).
+- `build_register` with no optional fields encodes
+  `parameter_hex = 00000000000000`.
+- `build_cis8_canonical_bytes` returned `byte_length = 257`, prefix
+  `CIS-8/v1/canonical`, and the testnet genesis hash above. The external key is
+  `eip155:11155111` / `secp256k1-uncompressed` / AGENT_A's 65-byte raw uncompressed key
+  (`04...`, 130 hex chars), proof scheme `ethereum-personal-sign`.
+- `build_set_agent_wallet` expects the 162-byte canonical message from
+  `set_agent_wallet_canonical_bytes`, signed with plain ed25519 by the new wallet's account
+  key. The script's zero-byte placeholder was only used to print the payload shape.
+
+### How `external_reference` attaches to CIS-8004
+
+`CIS-8004` stores an `ExternalReference` enum. The `Cis8` variant is:
+
+```text
+{
+  contract_address: { index: 12801, subindex: 0 },
+  kind: "Cis8",
+  key: { namespace, key_type, public_key_hex }
+}
+```
+
+It can be set atomically at registration via `build_register.external_reference` (receive
+`CIS-8004.register`) or afterwards via `build_set_external_reference` (receive
+`CIS-8004.setExternalReference`). Lookup is `agent_by_external_reference`. The MCP tool
+description warns that the `Cis10` variant currently rejects on live DevNet/TestNet.
+
+### G0/G1 result
+
+**PASS.** Read-only only; no transaction was broadcast.
+
+## 2026-12-06T16:31Z — VeriGate PATCH #0b Step C (card pass 1, pre-mint)
+
+`scripts/ccd-card-v1.ts` called `build_agent_card` on testnet and wrote the first-pass card
+to `ui/public/cards/v1.json`. No transaction was built or broadcast.
+
+- `agent_uri`: `https://vektorg.github.io/verigate/cards/v1.json`
+- Card bytes: `3300`
+- `x402Support`: `false`
+- `active`: `true`
+- Badge `params.tokenAddress`: `null`
+- MCP builder's hash of its own returned card JSON:
+  `81856daeec73370e8a91980571a3bc3e6be42bc4fe0fc5e3737ef9ade43dbb3f`
+- **SHA-256 of the exact served bytes in `ui/public/cards/v1.json`:
+  `896300c1d2c5740e66c13de807ae138f86bd76b4ca2313b9113c62b9a8bfb48f`**
+
+Why the hashes differ: the MCP `build_agent_card` schema does not expose
+`x402Support`/`active`, so VeriGate adds those two required first-pass fields and writes a
+deterministic, key-sorted canonical JSON document. The hash that must be pinned on-chain is
+the hash of the **served bytes** (`8963…b48f`), not the builder's pre-augmentation hash.
+The same rule applies to `v2.json`: host the exact bytes, hash the exact response, then pin
+that hash with `setAgentURI`.
+
+The operator must push `v1.json` and confirm the live URL returns these exact bytes before
+Step D broadcast.
