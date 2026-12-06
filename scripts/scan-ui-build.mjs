@@ -23,6 +23,7 @@ const FORBIDDEN = [
   "OWNER_PRIVATE_KEY",
   "AGENT_PRIVATE_KEY",
   "AGENT_B_PRIVATE_KEY",
+  "CONCORDIUM_SIGNING_KEY",
   "node:fs",
   "node:module",
   "createRequire",
