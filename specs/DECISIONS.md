@@ -1271,3 +1271,98 @@ recorded hash.
 
 **Paused before Step F.** No `setAgentURI`, `setAgentWallet`, CIS-8, revoke, or other
 transaction was broadcast.
+
+## 2026-12-06T18:02Z — VeriGate PATCH #0b Phase 2B Steps F–K
+
+### Pre-flight fetch-back (Step F gate)
+
+`https://vektorg.github.io/verigate/cards/v2.json` returned HTTP `200` with `3300` bytes.
+SHA-256 of the exact raw response body was
+`02a05ed1121de36d713b448b404bcd955bcb83371caf66e44df03e2d4ec3d741`, exactly the
+recorded v2 hash. The local `ui/public/cards/v2.json` bytes hash to the same value.
+
+### Step F — `CIS-8004.setAgentURI`
+
+- Contract / receive: `12802,0` / `CIS-8004.setAgentURI`.
+- `agent_uri`: `https://vektorg.github.io/verigate/cards/v2.json`.
+- `metadata_hash_hex`: `02a05ed1121de36d713b448b404bcd955bcb83371caf66e44df03e2d4ec3d741`.
+- Nonce `2`; expiry `now + 300 s`; suggested execution NRG `30000`; estimated fee
+  `320700040` microCCD.
+- Tx: `6489d69178bcdc522fd51573faf1cac2443aa92c52682ef03a28b9fd012a0aac`
+  <https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=6489d69178bcdc522fd51573faf1cac2443aa92c52682ef03a28b9fd012a0aac>
+- Finalised block `40c227af0e795b5aa69698e3fa00fa55af92da3e3dc503199c4f9df9334e5135`;
+  finalised cost `19863846` microCCD.
+- Read-back: `agent_of(1834)` returns the v2 URI and the exact v2 metadata hash.
+- The first submission's finalisation print hit a BigInt serialisation bug after the
+  transaction was already sent. No retry was made; the existing tx was resumed by hash.
+  The helper now serialises finalisation safely.
+
+### Step G — card and badge verification
+
+- `verify_agent_card(1834, fetch=true)` returned `match: true`; served hash equals the
+  on-chain hash.
+- `check_badge(JyP9UgQ9qgJz4j5ahR1gb)` returned `badge_valid: true`,
+  `checks.extension_conformant: true`, `checks.verification_present: true`,
+  `issues: []`, and all other `checks` fields `true`.
+
+### Step H — `CIS-8004.setAgentWallet` (blocked; operator decision: skip)
+
+The deployed contract only accepts a Base58 Concordium `AccountAddress` as `new_wallet`
+and verifies a plain ed25519 proof from that account. AGENT_A is an Ethereum address
+(`0x55e6b3638fF4191dC5824120103Ebe90aA2388f6`) with a secp256k1 key, so the requested
+operation is not representable:
+
+```text
+set_agent_wallet_canonical_bytes(new_wallet=0x55e6...88f6)
+=> config error: new_wallet `0x55e6...88f6` not a valid Base58
+```
+
+The operator chose to skip Step H rather than fabricate an unsupported encoding.
+`get_agent_wallet(1834)` remains the owner account
+`3zPcrWdCByHSw2CS2DGHco4LTkgNvw4jtdNtit4Sk6sKXjev1E` (the registration default).
+No `setAgentWallet` transaction was broadcast. The EVM wallet is proven instead through
+the CIS-8 external-key binding below.
+
+### Step I — `CIS-8.registerExternalKey`
+
+- Contract / receive: `12801,0` / `CIS-8.registerExternalKey`.
+- External key: `eip155:11155111` / `secp256k1-uncompressed` / AGENT_A public key
+  `0498cfe970a70b264a31627e86a077409cc6078da8ec5f1db50e53850f1aa75bbd40d0f2dbaca4de928115609ed00dace9893f3a43e382a456d2b7f026d059a761`
+  (130 hex chars, starts `04`).
+- Canonical bytes: `257` bytes, SHA-256
+  `769f5eac7eab4738d2b423235cd52c5dd28e1dc6e385e0d0305889443e4c6462`.
+- Proof: `ethereum-personal-sign` over the raw canonical bytes with `AGENT_PRIVATE_KEY`;
+  signature hex length `130`. No key material was printed or persisted.
+- Nonce `3`; suggested execution NRG `30000`; estimated fee `322001720` microCCD.
+- Tx: `c0ae18cdfbe4fd0c2454e01b7583abe58a9beb3985ec031e23ebd363e9c117f0`
+  <https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=c0ae18cdfbe4fd0c2454e01b7583abe58a9beb3985ec031e23ebd363e9c117f0>
+- Finalised block `0c06572ae18697e3a818253799197c79c9f8a73b221d5989a267483f26c89fd7`;
+  finalised cost `23927627` microCCD.
+- Read-back: `owner_of_key` returns owner `3zPcrWdCByHSw2CS2DGHco4LTkgNvw4jtdNtit4Sk6sKXjev1E`,
+  `proof_scheme: ethereum-personal-sign`, `status: Active`. The registry normalises the
+  external key to the compressed secp256k1 form (`0398...a75bbd`).
+
+### Step J — `CIS-8004.setExternalReference`
+
+- Reference: CIS-8 contract `12801,0`, `kind: Cis8`, key namespace
+  `eip155:11155111`, type `secp256k1-uncompressed`, AGENT_A public key above.
+- Nonce `4`; suggested execution NRG `30000`; estimated fee `320318875` microCCD.
+- Tx: `c35cce2d54135359f964f5517c4a3e37c2db81c8d39fcb14748024f861c896c3`
+  <https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=c35cce2d54135359f964f5517c4a3e37c2db81c8d39fcb14748024f861c896c3>
+- Finalised block `f2050b027339cf53c1cfd2c01d9aed915dabb9870a58690b0ef7acb830913c1e`;
+  finalised cost `32950883` microCCD.
+- Read-back: `agent_by_external_reference` resolves to token `1834`
+  (`JyP9UgQ9qgJz4j5ahR1gb`), status `Active`.
+
+### Step K — verification summary
+
+- `caipPrefix`: `ccd:4221332d34e1694168c2a0c0b3fd0f27` (not mainnet).
+- Agent `1834`: `Active`; card match `true`; badge valid `true`, conformant `true`,
+  verification present `true`, `issues: []`.
+- `agentWallet`: `3zPcrWdCByHSw2CS2DGHco4LTkgNvw4jtdNtit4Sk6sKXjev1E` (Step H skipped).
+- CIS-8 owner: configured account; `owner_of_key` status `Active`;
+  `agent_by_external_reference` token `1834`.
+- Remaining balance after all transactions: `19897.275833` CCD
+  (`19897275833` microCCD), nonce `5`.
+- Transaction links are recorded in `data/ccd-evidence.json` under `register`,
+  `set_agent_uri`, `cis8_register`, and `set_external_reference`.

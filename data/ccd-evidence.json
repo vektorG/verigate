@@ -270,5 +270,44 @@
         ]
       }
     }
+  },
+  "verification": {
+    "checked_at_utc": "2026-12-06T18:02:22.351Z",
+    "token_id": "1834",
+    "token_address": "JyP9UgQ9qgJz4j5ahR1gb",
+    "status": "Active",
+    "card_match": true,
+    "card_sha256": "02a05ed1121de36d713b448b404bcd955bcb83371caf66e44df03e2d4ec3d741",
+    "badge_valid": true,
+    "extension_conformant": true,
+    "verification_present": true,
+    "issues": [],
+    "agent_wallet": "3zPcrWdCByHSw2CS2DGHco4LTkgNvw4jtdNtit4Sk6sKXjev1E",
+    "agent_wallet_note": "Step H skipped: CIS-8004 setAgentWallet requires a Concordium AccountAddress and ed25519 proof; AGENT_A is an EVM address.",
+    "cis8_owner": "3zPcrWdCByHSw2CS2DGHco4LTkgNvw4jtdNtit4Sk6sKXjev1E",
+    "cis8_status": "Active",
+    "external_reference_token_id": "1834",
+    "caip_prefix": "ccd:4221332d34e1694168c2a0c0b3fd0f27",
+    "remaining_ccd": "19897.275833",
+    "remaining_micro_ccd": "19897275833",
+    "nonce": "5"
+  },
+  "fetch_back": {
+    "url": "https://vektorg.github.io/verigate/cards/v2.json",
+    "http_status": 200,
+    "bytes": 3300,
+    "sha256": "02a05ed1121de36d713b448b404bcd955bcb83371caf66e44df03e2d4ec3d741"
+  },
+  "step_g": {
+    "verify_agent_card_match": true,
+    "badge_valid": true,
+    "extension_conformant": true,
+    "verification_present": true,
+    "issues": []
+  },
+  "step_h": {
+    "status": "skipped",
+    "reason": "CIS-8004 setAgentWallet requires a Base58 Concordium AccountAddress and ed25519 proof; AGENT_A is an EVM address",
+    "agent_wallet": "3zPcrWdCByHSw2CS2DGHco4LTkgNvw4jtdNtit4Sk6sKXjev1E"
   }
 }
