@@ -61,6 +61,17 @@ export function readUtf8(path: string): string {
   return readFileSync(path, "utf8");
 }
 
+/** JSON-safe view for console/evidence output: no BigInt or raw byte leaks. */
+export function jsonSafe(value: unknown): unknown {
+  return JSON.parse(
+    JSON.stringify(value, (_key, entry) => {
+      if (typeof entry === "bigint") return entry.toString();
+      if (entry instanceof Uint8Array) return Buffer.from(entry).toString("hex");
+      return entry;
+    }),
+  ) as unknown;
+}
+
 export interface SubmitSummary {
   broadcast: boolean;
   contract: string;
@@ -115,7 +126,7 @@ export async function submitBuiltPayload(
     summary.transaction_hash = await submitPreparedTransaction(runtime.client, prepared);
     console.log(`submitted: ${summary.transaction_hash}`);
     summary.finalization = await awaitFinalization(runtime.client, summary.transaction_hash);
-    console.log(JSON.stringify({ finalized: summary.finalization }, null, 2));
+    console.log(JSON.stringify({ finalized: jsonSafe(summary.finalization) }, null, 2));
   } else {
     console.log("dry run: no transaction broadcast (pass --broadcast to send)");
   }

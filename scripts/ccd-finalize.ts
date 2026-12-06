@@ -11,6 +11,7 @@ import {
   signCanonicalBytes,
 } from "../src/ccd/cis8.js";
 import { fetchCardBytes, sha256Hex } from "../src/ccd/card.js";
+import { awaitFinalization } from "../src/ccd/wallet.js";
 import {
   buildCis8RegisterExternalKey,
   buildSetAgentUri,
@@ -188,29 +189,57 @@ async function main(): Promise<void> {
     }
     console.log(`served v2: HTTP ${served.status}, bytes ${served.bytes.byteLength}, sha256 ${served.sha256}`);
 
-    const payload = await buildSetAgentUri(runtime.mcp, {
-      sender: runtime.account,
-      tokenId,
-      agent_uri: v2Uri,
-      metadata_hash_hex: v2Hash,
-    });
-    const summary = await submitBuiltPayload(runtime, payload, broadcast);
-    if (!broadcast) return;
+    const resumeTx = argValue("--tx")?.replace(/^0x/i, "");
+    let txHash: string;
+    if (resumeTx) {
+      if (!/^[0-9a-f]{64}$/.test(resumeTx)) {
+        throw new Error("--tx must be a 32-byte transaction hash");
+      }
+      txHash = resumeTx;
+      console.log(`idempotency: resuming submitted setAgentURI tx ${txHash}; no new transaction`);
+    } else {
+      const payload = await buildSetAgentUri(runtime.mcp, {
+        sender: runtime.account,
+        tokenId,
+        agent_uri: v2Uri,
+        metadata_hash_hex: v2Hash,
+      });
+      const summary = await submitBuiltPayload(runtime, payload, broadcast);
+      if (!broadcast) return;
 
-    const txHash = summary.transaction_hash;
-    if (!txHash) throw new Error("setAgentURI submission returned no transaction hash");
-    recordTransaction("set_agent_uri", {
-      transaction_hash: txHash,
-      agent_uri: v2Uri,
-      metadata_hash_hex: v2Hash,
-      nonce: summary.nonce,
-      expires_at_unix: summary.expires_at_unix,
-      suggested_energy: summary.suggested_energy,
-      estimated_fee_micro_ccd: summary.estimated_fee_micro_ccd,
-      broadcast: true,
-    });
-    console.log(`setAgentURI tx: ${txHash}`);
-    updateTransaction("set_agent_uri", { finalization: summary.finalization });
+      const submitted = summary.transaction_hash;
+      if (!submitted) throw new Error("setAgentURI submission returned no transaction hash");
+      txHash = submitted;
+      recordTransaction("set_agent_uri", {
+        transaction_hash: txHash,
+        agent_uri: v2Uri,
+        metadata_hash_hex: v2Hash,
+        nonce: summary.nonce,
+        expires_at_unix: summary.expires_at_unix,
+        suggested_energy: summary.suggested_energy,
+        estimated_fee_micro_ccd: summary.estimated_fee_micro_ccd,
+        broadcast: true,
+      });
+      console.log(`setAgentURI tx: ${txHash}`);
+      updateTransaction("set_agent_uri", { finalization: summary.finalization });
+    }
+
+    if (resumeTx) {
+      recordTransaction("set_agent_uri", {
+        transaction_hash: txHash,
+        agent_uri: v2Uri,
+        metadata_hash_hex: v2Hash,
+        resumed: true,
+      });
+      const finalization = await awaitFinalization(runtime.client, txHash);
+      updateTransaction("set_agent_uri", {
+        finalization: JSON.parse(
+          JSON.stringify(finalization, (_key, entry) =>
+            typeof entry === "bigint" ? entry.toString() : entry,
+          ),
+        ),
+      });
+    }
 
     const agent = await runtime.mcp.callReadTool<Record<string, unknown> | null>("agent_of", {
       network: runtime.network,
