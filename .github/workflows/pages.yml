@@ -2,7 +2,7 @@ name: Deploy UI
 
 on:
   push:
-    branches: [master]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -35,7 +35,7 @@ jobs:
       - name: Build UI and run the security scan
         run: npm run build:ui
         env:
-          VITE_BASE: /mandate-fleet/
+          VITE_BASE: /verigate/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
