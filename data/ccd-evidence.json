@@ -79,5 +79,48 @@
       "cis8004": "12802.0",
       "cis8": "12801.0"
     }
+  },
+  "set_agent_uri": {
+    "transaction_hash": "6489d69178bcdc522fd51573faf1cac2443aa92c52682ef03a28b9fd012a0aac",
+    "agent_uri": "https://vektorg.github.io/verigate/cards/v2.json",
+    "metadata_hash_hex": "02a05ed1121de36d713b448b404bcd955bcb83371caf66e44df03e2d4ec3d741",
+    "resumed": true,
+    "ccdscan_url": "https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=6489d69178bcdc522fd51573faf1cac2443aa92c52682ef03a28b9fd012a0aac",
+    "finalization": {
+      "blockHash": "40c227af0e795b5aa69698e3fa00fa55af92da3e3dc503199c4f9df9334e5135",
+      "summary": {
+        "index": "0",
+        "energyCost": {
+          "value": "1877",
+          "__type": "ccd_energy"
+        },
+        "hash": "6489d69178bcdc522fd51573faf1cac2443aa92c52682ef03a28b9fd012a0aac",
+        "type": "accountTransaction",
+        "cost": "19863846",
+        "sender": "3zPcrWdCByHSw2CS2DGHco4LTkgNvw4jtdNtit4Sk6sKXjev1E",
+        "transactionType": "update",
+        "events": [
+          {
+            "tag": "Updated",
+            "contractVersion": 1,
+            "address": {
+              "index": "12802",
+              "subindex": "0",
+              "__type": "ccd_contract_address"
+            },
+            "instigator": {
+              "type": "AddressAccount",
+              "address": "3zPcrWdCByHSw2CS2DGHco4LTkgNvw4jtdNtit4Sk6sKXjev1E"
+            },
+            "amount": "0",
+            "message": "082a07000000000000013000000068747470733a2f2f76656b746f72672e6769746875622e696f2f76657269676174652f63617264732f76322e6a736f6e0102a05ed1121de36d713b448b404bcd955bcb83371caf66e44df03e2d4ec3d741",
+            "receiveName": "CIS-8004.setAgentURI",
+            "events": [
+              "f1082a07000000000000013000000068747470733a2f2f76656b746f72672e6769746875622e696f2f76657269676174652f63617264732f76322e6a736f6e0102a05ed1121de36d713b448b404bcd955bcb83371caf66e44df03e2d4ec3d741d91d764ca2010000"
+            ]
+          }
+        ]
+      }
+    }
   }
 }
