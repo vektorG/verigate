@@ -3,7 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "workspaces": ["ui"],
+  "workspaces": [
+    "ui"
+  ],
   "engines": {
     "node": ">=20"
   },
@@ -16,8 +18,11 @@
     "typecheck:ui": "npm run typecheck -w ui && tsc --noEmit"
   },
   "dependencies": {
+    "@concordium/web-sdk": "^12.1.0",
     "@ensdomains/ensjs": "^5.2.5",
+    "@protobuf-ts/runtime-rpc": "^2.11.1",
     "@uniswap/universal-router-sdk": "^5.12.0",
+    "cbor2": "^1.12.0",
     "dotenv": "^16.4.7",
     "viem": "^2.35.0",
     "zod": "^3.24.1"
