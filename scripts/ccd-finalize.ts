@@ -3,19 +3,23 @@ import { getSignature } from "@concordium/web-sdk";
 
 import { normaliseHex } from "../src/ccd/config.js";
 import {
+  CIS8_EXTERNAL_NAMESPACE,
+  CIS8_KEY_TYPE,
   CIS8_PROOF_SCHEME,
   buildCis8CanonicalBytes,
   externalKeyForAgentA,
   signCanonicalBytes,
 } from "../src/ccd/cis8.js";
-import { sha256Hex } from "../src/ccd/card.js";
+import { fetchCardBytes, sha256Hex } from "../src/ccd/card.js";
 import {
   buildCis8RegisterExternalKey,
   buildSetAgentUri,
   buildSetAgentWallet,
+  buildSetExternalReference,
   buildSetMetadata,
 } from "../src/ccd/registry.js";
 import { argValue, hasFlag, loadRuntime, readUtf8, submitBuiltPayload } from "./ccd-common.js";
+import { recordTransaction, updateTransaction } from "./ccd-evidence.js";
 
 async function ownedTokenId(runtime: ReturnType<typeof loadRuntime>): Promise<string> {
   const explicit = argValue("--token-id");
@@ -46,9 +50,10 @@ async function main(): Promise<void> {
       JSON.stringify(
         {
           next_steps: [
-            "cis8: sign canonical bytes with AGENT_A and register the external key",
             "set-uri: pin ui/public/cards/v2.json hash with setAgentURI",
-            "set-wallet: optional agent payment wallet proof",
+            "cis8: sign canonical bytes with AGENT_A and register the external key",
+            "external-reference: attach the CIS-8 key to CIS-8004 (12801,0)",
+            "set-wallet: Concordium-account payment wallet proof (not an EVM address)",
             "metadata: optional on-chain metadata",
           ],
           note: "No transaction is sent without --step <name> --broadcast",
@@ -62,6 +67,14 @@ async function main(): Promise<void> {
 
   if (step === "cis8") {
     const publicKey = externalKeyForAgentA(runtime.agentPrivateKey);
+    if (
+      publicKey.namespace !== CIS8_EXTERNAL_NAMESPACE ||
+      publicKey.key_type !== CIS8_KEY_TYPE ||
+      publicKey.public_key_hex.length !== 130 ||
+      !publicKey.public_key_hex.startsWith("04")
+    ) {
+      throw new Error("AGENT_A external key is not the expected eip155/secp256k1-uncompressed key");
+    }
     const canonical = await buildCis8CanonicalBytes(runtime.mcp, {
       concordiumAccount: runtime.account,
       externalPublicKeyHex: publicKey.public_key_hex,
@@ -76,9 +89,7 @@ async function main(): Promise<void> {
       JSON.stringify(
         {
           canonical_byte_length: canonical.byte_length,
-          canonical_sha256: sha256Hex(
-            Buffer.from(canonical.bytes_hex, "hex"),
-          ),
+          canonical_sha256: sha256Hex(Buffer.from(canonical.bytes_hex, "hex")),
           signature_length_hex_chars: signature.length,
           external_key: publicKey,
         },
@@ -86,7 +97,78 @@ async function main(): Promise<void> {
         2,
       ),
     );
-    await submitBuiltPayload(runtime, payload, broadcast);
+    const summary = await submitBuiltPayload(runtime, payload, broadcast);
+    if (!broadcast) return;
+
+    const txHash = summary.transaction_hash;
+    if (!txHash) throw new Error("CIS-8 register submission returned no transaction hash");
+    recordTransaction("cis8_register", {
+      transaction_hash: txHash,
+      external_key: publicKey,
+      canonical_byte_length: canonical.byte_length,
+      canonical_sha256: sha256Hex(Buffer.from(canonical.bytes_hex, "hex")),
+      nonce: summary.nonce,
+      expires_at_unix: summary.expires_at_unix,
+      suggested_energy: summary.suggested_energy,
+      estimated_fee_micro_ccd: summary.estimated_fee_micro_ccd,
+      broadcast: true,
+    });
+    console.log(`CIS-8 registerExternalKey tx: ${txHash}`);
+    updateTransaction("cis8_register", { finalization: summary.finalization });
+
+    const registration = await runtime.mcp.callReadTool<unknown>("owner_of_key", {
+      network: runtime.network,
+      external_key: publicKey,
+    });
+    if (registration === null || !JSON.stringify(registration).includes(runtime.account)) {
+      throw new Error(
+        `owner_of_key did not resolve to ${runtime.account}: ${JSON.stringify(registration)}`,
+      );
+    }
+    console.log("owner_of_key read-back: MATCH");
+    return;
+  }
+
+  if (step === "external-reference") {
+    const publicKey = externalKeyForAgentA(runtime.agentPrivateKey);
+    const externalReference = {
+      contract_address: { index: 12801, subindex: 0 },
+      kind: "Cis8" as const,
+      key: publicKey,
+    };
+    const payload = await buildSetExternalReference(runtime.mcp, {
+      sender: runtime.account,
+      tokenId,
+      externalReference,
+    });
+    console.log(JSON.stringify({ external_reference: externalReference }, null, 2));
+    const summary = await submitBuiltPayload(runtime, payload, broadcast);
+    if (!broadcast) return;
+
+    const txHash = summary.transaction_hash;
+    if (!txHash) throw new Error("setExternalReference submission returned no transaction hash");
+    recordTransaction("set_external_reference", {
+      transaction_hash: txHash,
+      external_reference: externalReference,
+      nonce: summary.nonce,
+      expires_at_unix: summary.expires_at_unix,
+      suggested_energy: summary.suggested_energy,
+      estimated_fee_micro_ccd: summary.estimated_fee_micro_ccd,
+      broadcast: true,
+    });
+    console.log(`setExternalReference tx: ${txHash}`);
+    updateTransaction("set_external_reference", { finalization: summary.finalization });
+
+    const resolved = await runtime.mcp.callReadTool<Record<string, unknown> | null>(
+      "agent_by_external_reference",
+      { network: runtime.network, external_reference: externalReference },
+    );
+    if (String(resolved?.token_id) !== tokenId) {
+      throw new Error(
+        `agent_by_external_reference token_id ${String(resolved?.token_id)} != ${tokenId}`,
+      );
+    }
+    console.log("agent_by_external_reference read-back: MATCH");
     return;
   }
 
@@ -97,13 +179,52 @@ async function main(): Promise<void> {
     const v2Uri = argValue("--uri") ?? "https://vektorg.github.io/verigate/cards/v2.json";
     console.log(`v2 file: ${v2Path}`);
     console.log(`v2 sha256: ${v2Hash}`);
+
+    const served = await fetchCardBytes(v2Uri);
+    if (served.status !== 200 || served.sha256 !== v2Hash) {
+      throw new Error(
+        `served v2 hash mismatch: HTTP ${served.status}, served ${served.sha256}, local ${v2Hash}`,
+      );
+    }
+    console.log(`served v2: HTTP ${served.status}, bytes ${served.bytes.byteLength}, sha256 ${served.sha256}`);
+
     const payload = await buildSetAgentUri(runtime.mcp, {
       sender: runtime.account,
       tokenId,
       agent_uri: v2Uri,
       metadata_hash_hex: v2Hash,
     });
-    await submitBuiltPayload(runtime, payload, broadcast);
+    const summary = await submitBuiltPayload(runtime, payload, broadcast);
+    if (!broadcast) return;
+
+    const txHash = summary.transaction_hash;
+    if (!txHash) throw new Error("setAgentURI submission returned no transaction hash");
+    recordTransaction("set_agent_uri", {
+      transaction_hash: txHash,
+      agent_uri: v2Uri,
+      metadata_hash_hex: v2Hash,
+      nonce: summary.nonce,
+      expires_at_unix: summary.expires_at_unix,
+      suggested_energy: summary.suggested_energy,
+      estimated_fee_micro_ccd: summary.estimated_fee_micro_ccd,
+      broadcast: true,
+    });
+    console.log(`setAgentURI tx: ${txHash}`);
+    updateTransaction("set_agent_uri", { finalization: summary.finalization });
+
+    const agent = await runtime.mcp.callReadTool<Record<string, unknown> | null>("agent_of", {
+      network: runtime.network,
+      token_id: tokenId,
+    });
+    if (agent?.agent_uri !== v2Uri) {
+      throw new Error(`agent_of agent_uri ${String(agent?.agent_uri)} != ${v2Uri}`);
+    }
+    if (agent?.metadata_hash_hex !== v2Hash) {
+      throw new Error(
+        `agent_of metadata_hash_hex ${String(agent?.metadata_hash_hex)} != ${v2Hash}`,
+      );
+    }
+    console.log("setAgentURI read-back: agent_uri and metadata_hash_hex MATCH v2");
     return;
   }
 
@@ -157,7 +278,9 @@ async function main(): Promise<void> {
     return;
   }
 
-  throw new Error(`unknown --step ${step}; use plan|cis8|set-uri|set-wallet|metadata`);
+  throw new Error(
+    `unknown --step ${step}; use plan|set-uri|cis8|external-reference|set-wallet|metadata`,
+  );
 }
 
 main().catch((error) => {
