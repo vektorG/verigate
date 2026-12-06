@@ -1,0 +1,92 @@
+{
+  "active": true,
+  "authentication": {
+    "schemes": []
+  },
+  "capabilities": {
+    "extensions": [
+      {
+        "description": "Verified by Concordium badge — on-chain agent identity in a CIS-8004 registry",
+        "params": {
+          "agentWallet": "ccd:4221332d34e1694168c2a0c0b3fd0f27:3zPcrWdCByHSw2CS2DGHco4LTkgNvw4jtdNtit4Sk6sKXjev1E",
+          "contracts": {
+            "cis8": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12801.0",
+            "cis8004": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0"
+          },
+          "owner": {
+            "account": "ccd:4221332d34e1694168c2a0c0b3fd0f27:3zPcrWdCByHSw2CS2DGHco4LTkgNvw4jtdNtit4Sk6sKXjev1E"
+          },
+          "tokenAddress": "ccd:4221332d34e1694168c2a0c0b3fd0f27/cis-2:JyP9UgQ9qgJz4j5ahR1gb",
+          "verification": {
+            "docs": "https://docs.concordium.com/en/mainnet/technical-reference/agent-registry/concordium-badge.html",
+            "mcp": "https://agent-registry-mcp.concordium.com/mcp",
+            "service": "Concordium Agent Registry",
+            "verifyUrl": "https://agent-registry-mcp.concordium.com/v1/badge-check/JyP9UgQ9qgJz4j5ahR1gb"
+          },
+          "verify": "Resolve tokenAddress via CIS-8004 agent_of; confirm owner + status=Active + card SHA-256 == metadata_hash."
+        },
+        "required": false,
+        "uri": "https://docs.concordium.com/a2a-extensions/concordium-badge/v1"
+      }
+    ],
+    "pushNotifications": false,
+    "streaming": false
+  },
+  "defaultInputModes": [
+    "text/markdown",
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "text/markdown",
+    "application/json"
+  ],
+  "description": "Fail-closed pre-sign verification for autonomous agent transactions. VeriGate checks executable calldata against a signed mandate before anything is signed or broadcast. Concordium is the identity and accountability plane; Sepolia is the execution plane.",
+  "documentationUrl": "https://github.com/vektorG/verigate",
+  "name": "VeriGate",
+  "provider": {
+    "organization": "VeriGate",
+    "url": "https://github.com/vektorG/verigate"
+  },
+  "registrations": [
+    {
+      "agentId": 1834,
+      "agentRegistry": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0"
+    }
+  ],
+  "skills": [
+    {
+      "description": "Decode Universal Router calldata and verify recipient, amount, path, deadline and per-hop slippage floors against a signed mandate.",
+      "id": "calldata-verification",
+      "name": "Pre-sign calldata verification",
+      "tags": [
+        "ethereum",
+        "sepolia",
+        "uniswap",
+        "calldata"
+      ]
+    },
+    {
+      "description": "Enforce token, router, recipient, amount, deadline, daily-cap and quote-divergence policy fail-closed.",
+      "id": "mandate-policy",
+      "name": "Mandate policy enforcement",
+      "tags": [
+        "eip-712",
+        "policy",
+        "security"
+      ]
+    },
+    {
+      "description": "Anchor the agent's off-chain card to a CIS-8004 identity and a CIS-8 external-key binding on Concordium testnet.",
+      "id": "agent-identity",
+      "name": "Concordium agent identity",
+      "tags": [
+        "concordium",
+        "cis-8004",
+        "cis-8"
+      ]
+    }
+  ],
+  "url": "https://vektorg.github.io/verigate/cards/v1.json",
+  "version": "1.0.0",
+  "x402Support": false
+}

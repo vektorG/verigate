@@ -1219,3 +1219,55 @@ that hash with `setAgentURI`.
 
 The operator must push `v1.json` and confirm the live URL returns these exact bytes before
 Step D broadcast.
+
+## 2026-12-06T17:29:48Z — VeriGate PATCH #0b Step D (register) + Step E (card pass 2)
+
+### Pre-flight fetch-back
+
+`https://vektorg.github.io/verigate/cards/v1.json` returned HTTP `200` with `3300` bytes.
+SHA-256 of the raw response body was
+`896300c1d2c5740e66c13de807ae138f86bd76b4ca2313b9113c62b9a8bfb48f`, matching the Step C
+recorded hash.
+
+### Step D — register on Concordium testnet
+
+- Idempotency pre-check: `agents_by_owner` returned `count: 0` before registration.
+- Contract / receive: `12802,0` / `CIS-8004.register`.
+- `agent_uri`: `https://vektorg.github.io/verigate/cards/v1.json`.
+- `metadata_hash_hex`: the served v1 hash `8963…b48f`.
+- Nonce: `1`; expiry: `now + 300 s`; suggested execution NRG: `30000`.
+- Fee estimate printed before signing: `321163165` microCCD.
+- Signing used `CONCORDIUM_SIGNING_KEY`; the key value was never printed or persisted.
+- Register tx: `ef7bb4004c0bba4e0ea6fbd71b53e3eb37e048bc4aba82346c26745858820056`
+- CCDScan: <https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=ef7bb4004c0bba4e0ea6fbd71b53e3eb37e048bc4aba82346c26745858820056>
+- Finalised block: `6a934236d439992c62ab4047982d5163c4c4baf6e9f863835094ecc71b2b0cc1`;
+  finalised cost `25981811` microCCD.
+- Minted `token_id`: `1834`.
+- `token_address` MCP `token_address` and `@concordium/web-sdk` `tokenAddressToBase58`
+  both returned `JyP9UgQ9qgJz4j5ahR1gb`; `agent_of(1834)` returned the same value.
+- Balance after: `19974.018189` CCD (`19974018189` microCCD), nonce `2`.
+- During execution the SDK helper `awaitFinalization` was found to pass a `0x`-prefixed
+  string to `TransactionHash.fromHexString`, which produced a zero-length buffer. The
+  helper now strips the prefix and validates 32-byte hex. The already-submitted tx was
+  resumed by hash; it was **not** re-sent.
+
+### Step E — post-mint card
+
+`get_badge_json` returned the Concordium badge `extension` and a
+`registrations_entry` of `{ agentId: 1834, agentRegistry: ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0 }`.
+
+- The pre-existing `concordium-badge/v1` extension was replaced with the returned
+  extension.
+- `registrations` now contains the returned entry.
+- `x402Support: false` and `active: true` were kept. No other v1 fields were changed
+  (including the card `url`; the task required changing nothing else).
+- Every `ccd:` string in the extension params and registrations entry was asserted to
+  start with `ccd:4221332d34e1694168c2a0c0b3fd0f27`; contract references were asserted
+  to be only `12801.0` / `12802.0`. The mainnet prefix `9dd9ca4d…` and indices
+  `10082`/`10081` are rejected.
+- `ui/public/cards/v2.json`: `3300` bytes, **SHA-256
+  `02a05ed1121de36d713b448b404bcd955bcb83371caf66e44df03e2d4ec3d741`**.
+- Evidence persisted to `data/ccd-evidence.json` (force-added because `data/` is ignored).
+
+**Paused before Step F.** No `setAgentURI`, `setAgentWallet`, CIS-8, revoke, or other
+transaction was broadcast.

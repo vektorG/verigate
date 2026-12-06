@@ -1,0 +1,83 @@
+{
+  "network": "testnet",
+  "account": "3zPcrWdCByHSw2CS2DGHco4LTkgNvw4jtdNtit4Sk6sKXjev1E",
+  "caip_prefix": "ccd:4221332d34e1694168c2a0c0b3fd0f27",
+  "genesis_hash": "4221332d34e1694168c2a0c0b3fd0f273809612cb13d000d5c2e00e85f50f796",
+  "contracts": {
+    "cis8004": "12802.0",
+    "cis8": "12801.0"
+  },
+  "card_v1": {
+    "path": "ui/public/cards/v1.json",
+    "sha256": "896300c1d2c5740e66c13de807ae138f86bd76b4ca2313b9113c62b9a8bfb48f"
+  },
+  "register": {
+    "transaction_hash": "ef7bb4004c0bba4e0ea6fbd71b53e3eb37e048bc4aba82346c26745858820056",
+    "ccdscan_url": "https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=ef7bb4004c0bba4e0ea6fbd71b53e3eb37e048bc4aba82346c26745858820056",
+    "resumed": true,
+    "finalization": {
+      "blockHash": "6a934236d439992c62ab4047982d5163c4c4baf6e9f863835094ecc71b2b0cc1",
+      "summary": {
+        "index": "0",
+        "energyCost": {
+          "value": "2451",
+          "__type": "ccd_energy"
+        },
+        "hash": "ef7bb4004c0bba4e0ea6fbd71b53e3eb37e048bc4aba82346c26745858820056",
+        "type": "accountTransaction",
+        "cost": "25981811",
+        "sender": "3zPcrWdCByHSw2CS2DGHco4LTkgNvw4jtdNtit4Sk6sKXjev1E",
+        "transactionType": "update",
+        "events": [
+          {
+            "tag": "Updated",
+            "contractVersion": 1,
+            "address": {
+              "index": "12802",
+              "subindex": "0",
+              "__type": "ccd_contract_address"
+            },
+            "instigator": {
+              "type": "AddressAccount",
+              "address": "3zPcrWdCByHSw2CS2DGHco4LTkgNvw4jtdNtit4Sk6sKXjev1E"
+            },
+            "amount": "0",
+            "message": "013000000068747470733a2f2f76656b746f72672e6769746875622e696f2f76657269676174652f63617264732f76312e6a736f6e01896300c1d2c5740e66c13de807ae138f86bd76b4ca2313b9113c62b9a8bfb48f0000000000",
+            "receiveName": "CIS-8004.register",
+            "events": [
+              "fe082a07000000000000010089b4009fe702a95587c5c3a9ae584983a23e03b2f0beab32556fa73a2506ff2c",
+              "f0082a0700000000000089b4009fe702a95587c5c3a9ae584983a23e03b2f0beab32556fa73a2506ff2c013000000068747470733a2f2f76656b746f72672e6769746875622e696f2f76657269676174652f63617264732f76312e6a736f6e01896300c1d2c5740e66c13de807ae138f86bd76b4ca2313b9113c62b9a8bfb48f00f9ef604ca2010000",
+              "f5082a070000000000000189b4009fe702a95587c5c3a9ae584983a23e03b2f0beab32556fa73a2506ff2cf9ef604ca2010000"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "agent": {
+    "token_id": "1834",
+    "token_address": "JyP9UgQ9qgJz4j5ahR1gb",
+    "token_address_sdk": "JyP9UgQ9qgJz4j5ahR1gb",
+    "token_address_cross_check": "match",
+    "token_address_chain": "JyP9UgQ9qgJz4j5ahR1gb",
+    "owner_account": "3zPcrWdCByHSw2CS2DGHco4LTkgNvw4jtdNtit4Sk6sKXjev1E"
+  },
+  "balance_after": {
+    "ccd": "19974.018189",
+    "micro_ccd": "19974018189",
+    "nonce": "2"
+  },
+  "card_v2": {
+    "path": "ui/public/cards/v2.json",
+    "sha256": "02a05ed1121de36d713b448b404bcd955bcb83371caf66e44df03e2d4ec3d741",
+    "bytes": 3300,
+    "x402Support": false,
+    "active": true,
+    "caip_prefix": "ccd:4221332d34e1694168c2a0c0b3fd0f27",
+    "caip_check": "pass",
+    "contracts": {
+      "cis8004": "12802.0",
+      "cis8": "12801.0"
+    }
+  }
+}

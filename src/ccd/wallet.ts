@@ -236,8 +236,10 @@ export async function awaitFinalization(
   transactionHashHex: string,
   timeoutMs = 180_000,
 ): Promise<unknown> {
-  const hash = TransactionHash.fromHexString(
-    transactionHashHex.startsWith("0x") ? transactionHashHex : `0x${transactionHashHex}`,
-  );
+  const normalised = transactionHashHex.replace(/^0x/i, "");
+  if (!/^[0-9a-f]{64}$/.test(normalised)) {
+    throw new Error("transaction hash must be 32 bytes of hex");
+  }
+  const hash = TransactionHash.fromHexString(normalised);
   return client.waitForTransactionFinalization(hash, timeoutMs);
 }
