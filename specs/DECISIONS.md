@@ -927,3 +927,163 @@ weakened to obtain parity.
 - Evidence rows are deduplicated by transaction hash, so the AgentRegistry entries
   have a single source and stable key. Fleet `agentId` text no longer breaks
   mid-token.
+
+## 2026-12-06T16:07Z — VeriGate TASK-00 STEP 0 discovery (Concordium testnet)
+
+Read-only discovery against `https://agent-registry-mcp.concordium.com/mcp` (JSON-RPC 2.0).
+No wallet, signing, or broadcast code was written. Existing `src/` and `tests/` were not
+modified. The previous MandateFleet TASK-00 spec was preserved at
+`specs/mandatefleet/TASK-00.md`; the new VeriGate spec is `specs/TASK-00.md`.
+
+### Endpoint handshake + tools/list
+
+- `initialize` returned protocol `2024-11-05`, server
+  `concordium-agent-registry-mcp` version `0.1.0`, capability `tools.listChanged=false`.
+- `tools/list` returned **41 tools**. Every tool and its `inputSchema` is stored verbatim
+  in `specs/concordium-tools.json`. Tool names:
+
+```text
+agent_by_external_reference, agent_by_token_address, agent_history, agent_of,
+agent_registry_capabilities, agents_by_owner, build_agent_badge, build_agent_card,
+build_cis8_canonical_bytes, build_cis8_register, build_cis8_revoke,
+build_cis8_update_metadata, build_register, build_revoke, build_set_agent_uri,
+build_set_agent_wallet, build_set_external_reference, build_set_external_registries,
+build_set_metadata, build_transfer, build_transfer_admin, build_update_operator,
+build_upgrade, check_account_badges, check_badge, contract_info, get_agent_wallet,
+get_agent_wallet_nonce, get_badge_json, get_metadata, is_active, list_agents,
+network_status, owner_of_key, parse_token_address, recent_registrations,
+recent_transfers, search_agents, set_agent_wallet_canonical_bytes, token_address,
+verify_agent_card
+```
+
+### Exact contract_info output (`{ "network": "testnet" }`)
+
+```json
+{
+  "network": "testnet",
+  "network_name": "Concordium TestNet",
+  "cis8004_contract": {
+    "index": 12802,
+    "subindex": 0
+  },
+  "cis8004_module_ref": "0e57473715d1c2a364fa626b8783688db32b7fac9d0e2fc97043da91e1a7d3eb",
+  "cis8004_admin": "3whdieGHx43KKRwQYbC5pAUdmWZ61B7yreNRU9i36MtdCvajR8",
+  "cis8_contract": {
+    "index": 12801,
+    "subindex": 0
+  },
+  "cis8_module_ref": "3236c12fade1b559935906df2e0e43a372234eac5d40599d6e6cb12cdd6b9afd",
+  "supported_standards": [
+    "CIS-0",
+    "CIS-2",
+    "CIS-8004"
+  ],
+  "explorer_base": "https://testnet.ccdscan.io"
+}
+```
+
+Confirmed values:
+
+| Field | Value |
+| --- | --- |
+| CIS-8004 contract | index `12802`, subindex `0` |
+| CIS-8004 module ref | `0e57473715d1c2a364fa626b8783688db32b7fac9d0e2fc97043da91e1a7d3eb` |
+| CIS-8 contract | index `12801`, subindex `0` |
+| CIS-8 module ref | `3236c12fade1b559935906df2e0e43a372234eac5d40599d6e6cb12cdd6b9afd` |
+| CIS-8004 admin account | `3whdieGHx43KKRwQYbC5pAUdmWZ61B7yreNRU9i36MtdCvajR8` |
+| Explorer base | `https://testnet.ccdscan.io` |
+
+The server did **not** return literal contract addresses; it returned index/subindex
+pairs. No address was inferred or guessed.
+
+### Exact network_status output (`{ "network": "testnet" }`)
+
+```json
+{
+  "network": "testnet",
+  "node_url": "https://grpc.testnet.concordium.com:20000",
+  "latest_block_height": 51757036,
+  "latest_block_hash": "f29feababb21b7bac5a374384695fcfd9b22263da78970a983824db6c83a93d6",
+  "indexer_url": "http://127.0.0.1:4400"
+}
+```
+
+`network_status`'s tool description states that `latest_block_height` / `latest_block_hash`
+are the **latest finalised block**. At discovery time that was:
+
+- finalised block height: `51757036`
+- finalised block hash: `f29feababb21b7bac5a374384695fcfd9b22263da78970a983824db6c83a93d6`
+- gRPC endpoint: `https://grpc.testnet.concordium.com:20000`
+- indexer URL as reported by the server: `http://127.0.0.1:4400`
+
+The indexer URL is a server-local address, not a publicly reachable endpoint.
+
+### Exact agent_registry_capabilities output (`{ "network": "testnet" }`)
+
+```json
+{
+  "network": "testnet",
+  "available_tools": [
+    "agent_by_external_reference",
+    "agent_by_token_address",
+    "agent_history",
+    "agent_of",
+    "agent_registry_capabilities",
+    "agents_by_owner",
+    "build_agent_badge",
+    "build_agent_card",
+    "build_cis8_canonical_bytes",
+    "build_cis8_register",
+    "build_cis8_revoke",
+    "build_cis8_update_metadata",
+    "build_register",
+    "build_revoke",
+    "build_set_agent_uri",
+    "build_set_agent_wallet",
+    "build_set_external_reference",
+    "build_set_external_registries",
+    "build_set_metadata",
+    "build_transfer",
+    "build_transfer_admin",
+    "build_update_operator",
+    "build_upgrade",
+    "check_account_badges",
+    "check_badge",
+    "contract_info",
+    "get_agent_wallet",
+    "get_agent_wallet_nonce",
+    "get_badge_json",
+    "get_metadata",
+    "is_active",
+    "list_agents",
+    "network_status",
+    "owner_of_key",
+    "parse_token_address",
+    "recent_registrations",
+    "recent_transfers",
+    "search_agents",
+    "set_agent_wallet_canonical_bytes",
+    "token_address",
+    "verify_agent_card"
+  ],
+  "unavailable_tools": [],
+  "backends": {
+    "chain": {
+      "grpc_endpoint": "https://grpc.testnet.concordium.com:20000",
+      "cis8004_contract": "12802,0",
+      "cis8_contract": "12801,0"
+    },
+    "indexer": {
+      "configured": true,
+      "url": "http://127.0.0.1:4400"
+    }
+  }
+}
+```
+
+### STEP 0 result
+
+- `contract_info` succeeded; testnet is configured.
+- `unavailable_tools` is empty.
+- No tool returned a literal contract address, so none is recorded.
+- Nothing was written to chain. No wallet or broadcast code was added.
