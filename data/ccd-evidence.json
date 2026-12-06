@@ -122,5 +122,57 @@
         ]
       }
     }
+  },
+  "cis8_register": {
+    "transaction_hash": "c0ae18cdfbe4fd0c2454e01b7583abe58a9beb3985ec031e23ebd363e9c117f0",
+    "external_key": {
+      "namespace": "eip155:11155111",
+      "key_type": "secp256k1-uncompressed",
+      "public_key_hex": "0498cfe970a70b264a31627e86a077409cc6078da8ec5f1db50e53850f1aa75bbd40d0f2dbaca4de928115609ed00dace9893f3a43e382a456d2b7f026d059a761"
+    },
+    "canonical_byte_length": 257,
+    "canonical_sha256": "769f5eac7eab4738d2b423235cd52c5dd28e1dc6e385e0d0305889443e4c6462",
+    "nonce": "3",
+    "expires_at_unix": "1796579941",
+    "suggested_energy": 30000,
+    "estimated_fee_micro_ccd": "322001720",
+    "broadcast": true,
+    "ccdscan_url": "https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=c0ae18cdfbe4fd0c2454e01b7583abe58a9beb3985ec031e23ebd363e9c117f0",
+    "finalization": {
+      "blockHash": "0c06572ae18697e3a818253799197c79c9f8a73b221d5989a267483f26c89fd7",
+      "summary": {
+        "index": "0",
+        "energyCost": {
+          "value": "2261",
+          "__type": "ccd_energy"
+        },
+        "hash": "c0ae18cdfbe4fd0c2454e01b7583abe58a9beb3985ec031e23ebd363e9c117f0",
+        "type": "accountTransaction",
+        "cost": "23927627",
+        "sender": "3zPcrWdCByHSw2CS2DGHco4LTkgNvw4jtdNtit4Sk6sKXjev1E",
+        "transactionType": "update",
+        "events": [
+          {
+            "tag": "Updated",
+            "contractVersion": 1,
+            "address": {
+              "index": "12801",
+              "subindex": "0",
+              "__type": "ccd_contract_address"
+            },
+            "instigator": {
+              "type": "AddressAccount",
+              "address": "3zPcrWdCByHSw2CS2DGHco4LTkgNvw4jtdNtit4Sk6sKXjev1E"
+            },
+            "amount": "0",
+            "message": "0f0000006569703135353a313131353531313116000000736563703235366b312d756e636f6d70726573736564410000000498cfe970a70b264a31627e86a077409cc6078da8ec5f1db50e53850f1aa75bbd40d0f2dbaca4de928115609ed00dace9893f3a43e382a456d2b7f026d059a76116000000657468657265756d2d706572736f6e616c2d7369676e410000003b52c27a48d0d746afae61a64a72dddb93fe5942e24d4e1cea4177758620ee743e7805b77923b8171ca30c69e2e9cff45771229cb460388810f709b388bb10121b00000000",
+            "receiveName": "CIS-8.registerExternalKey",
+            "events": [
+              "e789b4009fe702a95587c5c3a9ae584983a23e03b2f0beab32556fa73a2506ff2c0f0000006569703135353a313131353531313116000000736563703235366b312d756e636f6d70726573736564410000000498cfe970a70b264a31627e86a077409cc6078da8ec5f1db50e53850f1aa75bbd40d0f2dbaca4de928115609ed00dace9893f3a43e382a456d2b7f026d059a76116000000657468657265756d2d706572736f6e616c2d7369676e00000000"
+            ]
+          }
+        ]
+      }
+    }
   }
 }
