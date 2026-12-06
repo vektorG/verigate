@@ -174,5 +174,101 @@
         ]
       }
     }
+  },
+  "set_external_reference": {
+    "transaction_hash": "c35cce2d54135359f964f5517c4a3e37c2db81c8d39fcb14748024f861c896c3",
+    "external_reference": {
+      "contract_address": {
+        "index": 12801,
+        "subindex": 0
+      },
+      "kind": "Cis8",
+      "key": {
+        "namespace": "eip155:11155111",
+        "key_type": "secp256k1-uncompressed",
+        "public_key_hex": "0498cfe970a70b264a31627e86a077409cc6078da8ec5f1db50e53850f1aa75bbd40d0f2dbaca4de928115609ed00dace9893f3a43e382a456d2b7f026d059a761"
+      }
+    },
+    "nonce": "4",
+    "expires_at_unix": "1796580141",
+    "suggested_energy": 30000,
+    "estimated_fee_micro_ccd": "320318875",
+    "broadcast": true,
+    "ccdscan_url": "https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=c35cce2d54135359f964f5517c4a3e37c2db81c8d39fcb14748024f861c896c3",
+    "finalization": {
+      "blockHash": "f2050b027339cf53c1cfd2c01d9aed915dabb9870a58690b0ef7acb830913c1e",
+      "summary": {
+        "index": "0",
+        "energyCost": {
+          "value": "3123",
+          "__type": "ccd_energy"
+        },
+        "hash": "c35cce2d54135359f964f5517c4a3e37c2db81c8d39fcb14748024f861c896c3",
+        "type": "accountTransaction",
+        "cost": "32950883",
+        "sender": "3zPcrWdCByHSw2CS2DGHco4LTkgNvw4jtdNtit4Sk6sKXjev1E",
+        "transactionType": "update",
+        "events": [
+          {
+            "tag": "Interrupted",
+            "address": {
+              "index": "12802",
+              "subindex": "0",
+              "__type": "ccd_contract_address"
+            },
+            "events": []
+          },
+          {
+            "tag": "Updated",
+            "contractVersion": 1,
+            "address": {
+              "index": "12801",
+              "subindex": "0",
+              "__type": "ccd_contract_address"
+            },
+            "instigator": {
+              "type": "AddressContract",
+              "address": {
+                "index": "12802",
+                "subindex": "0",
+                "__type": "ccd_contract_address"
+              }
+            },
+            "amount": "0",
+            "message": "0f0000006569703135353a313131353531313116000000736563703235366b312d756e636f6d70726573736564410000000498cfe970a70b264a31627e86a077409cc6078da8ec5f1db50e53850f1aa75bbd40d0f2dbaca4de928115609ed00dace9893f3a43e382a456d2b7f026d059a761",
+            "receiveName": "CIS-8.ownerOfKey",
+            "events": []
+          },
+          {
+            "tag": "Resumed",
+            "address": {
+              "index": "12802",
+              "subindex": "0",
+              "__type": "ccd_contract_address"
+            },
+            "success": true
+          },
+          {
+            "tag": "Updated",
+            "contractVersion": 1,
+            "address": {
+              "index": "12802",
+              "subindex": "0",
+              "__type": "ccd_contract_address"
+            },
+            "instigator": {
+              "type": "AddressAccount",
+              "address": "3zPcrWdCByHSw2CS2DGHco4LTkgNvw4jtdNtit4Sk6sKXjev1E"
+            },
+            "amount": "0",
+            "message": "082a070000000000000101320000000000000000000000000000000f0000006569703135353a313131353531313116000000736563703235366b312d756e636f6d70726573736564410000000498cfe970a70b264a31627e86a077409cc6078da8ec5f1db50e53850f1aa75bbd40d0f2dbaca4de928115609ed00dace9893f3a43e382a456d2b7f026d059a761",
+            "receiveName": "CIS-8004.setExternalReference",
+            "events": [
+              "f2082a070000000000000101320000000000000000000000000000000f0000006569703135353a313131353531313116000000736563703235366b312d756e636f6d70726573736564410000000498cfe970a70b264a31627e86a077409cc6078da8ec5f1db50e53850f1aa75bbd40d0f2dbaca4de928115609ed00dace9893f3a43e382a456d2b7f026d059a761a9e3804ca2010000"
+            ]
+          }
+        ]
+      }
+    }
   }
 }
