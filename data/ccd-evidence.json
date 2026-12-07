@@ -309,5 +309,94 @@
     "status": "skipped",
     "reason": "CIS-8004 setAgentWallet requires a Base58 Concordium AccountAddress and ed25519 proof; AGENT_A is an EVM address",
     "agent_wallet": "3zPcrWdCByHSw2CS2DGHco4LTkgNvw4jtdNtit4Sk6sKXjev1E"
+  },
+  "identity_gate": {
+    "checked_at_utc": "2026-12-07T16:02:03.173Z",
+    "network": "testnet",
+    "agent_token_id": "1834",
+    "read_only": true,
+    "broadcast": false,
+    "private_key_output": false,
+    "expectations": {
+      "agent_a": "IDENTITY_VERIFIED",
+      "agent_b": "KEY_NOT_BOUND"
+    },
+    "agent_a": {
+      "signing_evm_address": "0x55e6b3638fF4191dC5824120103Ebe90aA2388f6",
+      "signing_calls": 0,
+      "verdict": {
+        "allowed": true,
+        "code": "IDENTITY_VERIFIED",
+        "reasons": [],
+        "snapshot": {
+          "network": "testnet",
+          "namespace": "eip155:11155111",
+          "agentTokenId": "1834",
+          "signingEvmAddress": "0x55e6b3638fF4191dC5824120103Ebe90aA2388f6",
+          "signingPublicKeyHex": "0498cfe970a70b264a31627e86a077409cc6078da8ec5f1db50e53850f1aa75bbd40d0f2dbaca4de928115609ed00dace9893f3a43e382a456d2b7f026d059a761",
+          "isActive": true,
+          "status": "Active",
+          "cardMatch": true,
+          "cardOnChainHash": "02a05ed1121de36d713b448b404bcd955bcb83371caf66e44df03e2d4ec3d741",
+          "cardFetchedHash": "02a05ed1121de36d713b448b404bcd955bcb83371caf66e44df03e2d4ec3d741",
+          "tokenAddress": "JyP9UgQ9qgJz4j5ahR1gb",
+          "agentOwnerAccount": "3zPcrWdCByHSw2CS2DGHco4LTkgNvw4jtdNtit4Sk6sKXjev1E",
+          "badgeValid": true,
+          "extensionConformant": true,
+          "verificationPresent": true,
+          "badgeIssues": [],
+          "keyOwner": "3zPcrWdCByHSw2CS2DGHco4LTkgNvw4jtdNtit4Sk6sKXjev1E",
+          "keyStatus": "Active",
+          "externalReferenceTokenId": "1834",
+          "checks": {
+            "active": true,
+            "card": true,
+            "badge": true,
+            "binding": true
+          }
+        }
+      }
+    },
+    "agent_b": {
+      "signing_evm_address": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f",
+      "signing_calls": 0,
+      "verdict": {
+        "allowed": false,
+        "code": "KEY_NOT_BOUND",
+        "reasons": [
+          "owner_of_key(eip155:11155111, secp256k1-uncompressed, 04de44238c...) returned null",
+          "agent_by_external_reference returned null"
+        ],
+        "snapshot": {
+          "network": "testnet",
+          "namespace": "eip155:11155111",
+          "agentTokenId": "1834",
+          "signingEvmAddress": "0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f",
+          "signingPublicKeyHex": "04de44238c6b8b4073f9bfdb68c2111fa2f6724a1e50c1b97f8e65fccccce5ec38bcfadd6d8116d9d288c18277647f4487505bf291ee93d6e186ab6e4b5c34157f",
+          "isActive": true,
+          "status": "Active",
+          "cardMatch": true,
+          "cardOnChainHash": "02a05ed1121de36d713b448b404bcd955bcb83371caf66e44df03e2d4ec3d741",
+          "cardFetchedHash": "02a05ed1121de36d713b448b404bcd955bcb83371caf66e44df03e2d4ec3d741",
+          "tokenAddress": "JyP9UgQ9qgJz4j5ahR1gb",
+          "agentOwnerAccount": "3zPcrWdCByHSw2CS2DGHco4LTkgNvw4jtdNtit4Sk6sKXjev1E",
+          "badgeValid": true,
+          "extensionConformant": true,
+          "verificationPresent": true,
+          "badgeIssues": [],
+          "keyOwner": null,
+          "keyStatus": null,
+          "externalReferenceTokenId": null,
+          "checks": {
+            "active": true,
+            "card": true,
+            "badge": true,
+            "binding": false
+          }
+        }
+      }
+    },
+    "agent_1834_status": "Active",
+    "revoke_broadcast": false
   }
 }

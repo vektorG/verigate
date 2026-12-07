@@ -102,3 +102,22 @@
 | `scripts/task02-stage-c.ts` | AI implemented all nine offline attacks with exact-code assertions and no broadcast. |
 | `FEEDBACK.md` | AI wrote the Uniswap prize feedback using the required non-critical framing. |
 | `data/uniswap-evidence.json` | AI merged the raw/hardened calldata, diffs, simulations, tx hashes, pools, balances, ledger, and attack verdicts. |
+
+## TASK-01 — VeriGate identity gate
+
+### Tools used
+
+- **OpenCode / DeepSeek V4.1 Flash** — identity-gate design, offline provider mocks,
+  pipeline wiring, tests, and the read-only live check script.
+
+### Per-file notes
+
+| File | AI contribution |
+| --- | --- |
+| `specs/TASK-01.md` | AI transcribed the human-provided identity-gate task; the inherited MandateFleet TASK-01 spec was preserved under `specs/mandatefleet/`. |
+| `src/ccd/gate.ts` | AI implemented the strict `is_active` → `verify_agent_card` → `check_badge` → CIS-8 binding gate and the MCP-backed read provider. |
+| `src/verigate/pipeline.ts` | AI made the identity gate mandatory before swap verification and counted EVM signing calls. |
+| `src/core/verifier.ts`, `src/uniswap/verify.ts` | AI added the gate as an opt-in parameter so legacy callers and tests remain valid. |
+| `tests/ccd/gate.test.ts` | AI wrote the offline happy-path and failure matrix, including 0-signing-call assertions. |
+| `scripts/ccd-gate-check.ts` | AI wrote the read-only live check for AGENT_A and AGENT_B against agent 1834. |
+| `data/ccd-evidence.json` | AI generated the live gate verdicts; no private key material is present. |

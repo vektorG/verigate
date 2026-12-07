@@ -72,7 +72,7 @@ On the recorded Sepolia route, the Uniswap Trading API returned `minHopPriceX36:
 
 ## Engineering
 
-`161 tests · 264 differential comparisons vs official @uniswap/universal-router-sdk (V2_1_2) · 0 mismatches`
+`192 tests · 264 differential comparisons vs official @uniswap/universal-router-sdk (V2_1_2) · 0 mismatches`
 
 The runtime uses one pure-viem decoder shared by the backend and the browser through [`src/browser.ts`](https://github.com/vektorG/mandate-fleet/blob/55b1eb27950f9544548ebc0b6424db39360e426b/src/browser.ts#L1-L50). The official `@uniswap/universal-router-sdk` is enforced only as a CI parity reference in [`tests/decoder-parity.node.test.ts`](https://github.com/vektorG/mandate-fleet/blob/55b1eb27950f9544548ebc0b6424db39360e426b/tests/decoder-parity.node.test.ts#L518-L577); it is never imported by `ui/` and never bundled into browser `dist`. `scripts/scan-ui-build.mjs` rejects the SDK module in the build and fails on any private key, API key, `node:fs`, `node:module`, or `createRequire` reference.
 
@@ -82,6 +82,7 @@ The runtime uses one pure-viem decoder shared by the backend and the browser thr
 npm test
 npx vitest run tests/decoder-parity.node.test.ts
 npx tsx scripts/ens-verify.ts
+npx tsx scripts/ccd-gate-check.ts
 npx tsx scripts/readiness.ts
 npm --prefix ui run build && node scripts/scan-ui-build.mjs
 ```

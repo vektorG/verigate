@@ -1366,3 +1366,70 @@ the CIS-8 external-key binding below.
   (`19897275833` microCCD), nonce `5`.
 - Transaction links are recorded in `data/ccd-evidence.json` under `register`,
   `set_agent_uri`, `cis8_register`, and `set_external_reference`.
+
+## 2026-12-07 — TASK-01 VeriGate identity gate
+
+### Repo identity
+
+- `package.json` and the root lockfile package name are now `verigate`; scripts and
+  dependencies are unchanged.
+- The inherited MandateFleet TASK-01 spec was preserved at
+  `specs/mandatefleet/TASK-01.md`; the new VeriGate TASK-01 spec is
+  `specs/TASK-01.md`.
+- README now separates what was inherited from MandateFleet (mandate, policy, calldata,
+  hardening, verifier, ledger, browser console) from what was built for VeriGate
+  (CIS-8004/CIS-8 identity, badge checks, MCP/gRPC clients, identity gate, pipeline).
+
+### Gate contract
+
+- `src/ccd/gate.ts` returns `{ allowed, code, reasons, snapshot }` over the fixed
+  `IdentityVerdictCode` set `IDENTITY_VERIFIED`, `IDENTITY_REVOKED`,
+  `CARD_HASH_MISMATCH`, `BADGE_INVALID`, `KEY_NOT_BOUND`.
+- Checks are sequential and first-failure-wins:
+  1. `is_active(agentTokenId)`;
+  2. `verify_agent_card(tokenId, fetch=true)`;
+  3. `agent_of` for the badge token address, then `check_badge(tokenAddress)` requiring
+     `badge_valid`, `extension_conformant`, `verification_present`, and empty `issues`;
+  4. `owner_of_key` (namespace `eip155:11155111`, type `secp256k1-uncompressed`) must be
+     `Active` and owned by the agent's Concordium owner, and
+     `agent_by_external_reference` must resolve to the same token id.
+- Provider errors fail the check in progress; they never become a pass.
+- The provider surface is read-only and maps one-to-one to MCP read tools. The live
+  adapter is `createMcpIdentityProvider(client)`.
+- The gate accepts and stores only public material: EVM address, uncompressed public key,
+  token id, and namespace. No private key enters the gate.
+- `IDENTITY_VERIFIED` returns `reasons: []`; failures return human-readable reasons plus
+  a `snapshot` of every read value and four boolean checks.
+
+### Verifier integration
+
+- `src/verigate/pipeline.ts` runs the identity gate first, then the inherited
+  `verifyUniswapSwap`, and only then may call the injected EVM signing callback.
+- On identity failure, `signingCalls === 0`; the pipeline does not even run swap
+  verification.
+- Legacy `verifySwap` / `verifyUniswapSwap` accept `identityGate` as an opt-in option
+  with `enabled?: boolean`. Omitting it preserves every MandateFleet call signature and
+  test.
+- Identity codes were added to the shared `ReasonCode` enum so existing trace handling
+  can carry them; existing code strings are unchanged.
+
+### Offline tests
+
+`tests/ccd/gate.test.ts` adds 13 tests: verified happy path, revoked agent, card mismatch,
+invalid badge, non-empty badge issues, unbound key, wrong key owner, non-Active key,
+mismatched external reference, strict-order short-circuit, legacy opt-in/opt-out, and
+malformed namespace rejection. Every rejection asserts `signingCalls === 0`.
+
+### Live read-only check
+
+`scripts/ccd-gate-check.ts` ran against Concordium testnet on 2026-12-07 with no
+transaction built, signed, or broadcast:
+
+- AGENT_A `0x55e6b3638fF4191dC5824120103Ebe90aA2388f6`, token `1834`:
+  `IDENTITY_VERIFIED`, status `Active`, card hash match `true`, badge valid, CIS-8
+  key owner `3zPcrWdCByHSw2CS2DGHco4LTkgNvw4jtdNtit4Sk6sKXjev1E`, external reference
+  token `1834`, 0 signing calls.
+- AGENT_B `0x27F1E5619AA4b7AA6106Be1eA7d131cB918fA32f`, token `1834`:
+  `KEY_NOT_BOUND`, 0 signing calls (`owner_of_key` and
+  `agent_by_external_reference` both returned null).
+- Agent `1834` remains `Active`. No `CIS-8004.revoke` was built or broadcast.
