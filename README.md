@@ -83,11 +83,13 @@ npm test
 npx vitest run tests/decoder-parity.node.test.ts
 npx tsx scripts/ens-verify.ts
 npx tsx scripts/ccd-gate-check.ts
+npx tsx scripts/ccd-revoke-demo.ts --broadcast
+npx tsx scripts/ccd-audit-anchor.ts --broadcast
 npx tsx scripts/readiness.ts
 npm --prefix ui run build && node scripts/scan-ui-build.mjs
 ```
 
-`npm test` runs all 161 tests, including the Node-only SDK parity gate. `scripts/ens-verify.ts` re-reads the live Sepolia records and isolation evidence. `scripts/readiness.ts` checks RPC, contract bytecode, ENS records, and balances without signing or broadcasting.
+`npm test` runs all 206 tests, including the Node-only SDK parity gate and the TASK-02 audit tests. `scripts/ens-verify.ts` re-reads the live Sepolia records and isolation evidence. `scripts/readiness.ts` checks RPC, contract bytecode, ENS records, and balances without signing or broadcasting.
 
 ## On-chain evidence
 

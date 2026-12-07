@@ -121,3 +121,24 @@
 | `tests/ccd/gate.test.ts` | AI wrote the offline happy-path and failure matrix, including 0-signing-call assertions. |
 | `scripts/ccd-gate-check.ts` | AI wrote the read-only live check for AGENT_A and AGENT_B against agent 1834. |
 | `data/ccd-evidence.json` | AI generated the live gate verdicts; no private key material is present. |
+
+## TASK-02 — Article 12 audit, Merkle anchor, live revoke proof
+
+### Tools used
+
+- **OpenCode / DeepSeek V4.1 Flash** — audit schema, canonical hashing, Merkle tree and
+  proofs, Article 12 exporters, counterparty badge helper, canary revoke and anchor
+  scripts, offline tests, live testnet execution, and evidence.
+
+### Per-file notes
+
+| File | AI contribution |
+| --- | --- |
+| `specs/TASK-02.md` | AI transcribed the human-provided TASK-02 spec; the inherited MandateFleet TASK-02 spec was preserved under `specs/mandatefleet/`. |
+| `src/ccd/audit.ts` | AI implemented deterministic key-sorted entry hashing, SHA-256 Merkle root/proof verification, Article 12 JSON, and RFC-4180 CSV. |
+| `src/ccd/counterparty.ts` | AI implemented read-only account/token badge verdict normalisation and the MCP-backed provider. |
+| `tests/ccd/audit.test.ts` | AI added canonical-hash, tamper, Merkle determinism/proof, exporter, and badge valid/missing tests. |
+| `scripts/ccd-revoke-demo.ts` | AI registered canary `1979`, asserted it Active, revoked only that token, proved `IDENTITY_REVOKED`, guarded `1834`, and persisted evidence. |
+| `scripts/ccd-audit-anchor.ts` | AI built the three-entry journal, anchored its root with `setMetadata`, confirmed `get_metadata`, and persisted the tx/readback. |
+| `src/ccd/wallet.ts` | AI made finalisation polling tolerate a transient `transaction not found` without re-submitting. |
+| `data/audit-article12.json`, `data/audit-article12.csv`, `data/ccd-evidence.json` | AI generated the committed artifacts; no private key material is present. |

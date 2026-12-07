@@ -1433,3 +1433,84 @@ transaction built, signed, or broadcast:
   `KEY_NOT_BOUND`, 0 signing calls (`owner_of_key` and
   `agent_by_external_reference` both returned null).
 - Agent `1834` remains `Active`. No `CIS-8004.revoke` was built or broadcast.
+
+## 2026-12-07 — TASK-02 Article 12 audit, Merkle anchor, and live revoke proof
+
+### Spec and safety
+
+- The inherited MandateFleet TASK-02 spec was preserved at
+  `specs/mandatefleet/TASK-02.md`; the new VeriGate spec is `specs/TASK-02.md` and was
+  committed before any source file.
+- Primary agent `1834` was never revoked. The live revoke target is disposable canary
+  `1979`. Both scripts assert `tokenId !== "1834"` before building a revoke payload.
+
+### Audit journal (`src/ccd/audit.ts`)
+
+- `AuditEntry.entryHash` is SHA-256 over compact, recursively key-sorted JSON of the
+  entry with `entryHash` removed. Object insertion order cannot change the hash.
+- The Merkle tree is binary SHA-256 over `entryHash[]`; an odd node at any level is
+  promoted unchanged. Empty input is rejected rather than given a synthetic root.
+- Proofs carry sibling `{ position, hash }` steps. Verification recomputes the root
+  from the caller-supplied leaf and rejects both a changed leaf and a changed sibling.
+- Article 12 JSON embeds `regulation`, `generatedAt`, `entryCount`, `merkleRoot`,
+  `anchor`, and the entries. CSV is RFC-4180 with CRLF, a header row, and quote
+  doubling.
+
+### Counterparty badges (`src/ccd/counterparty.ts`)
+
+- `checkCounterpartyAccount` treats an input as a badge token when MCP
+  `parse_token_address` resolves it, otherwise as an account. Accounts require at
+  least one owned agent and every agent `badge_valid === true` with no issues. Token
+  addresses require `badge_valid === true` and no issues. Provider errors propagate.
+- The live provider exposes only `parse_token_address`, `check_account_badges`, and
+  `check_badge`; there is no transaction surface.
+
+### Live canary revoke proof
+
+- Canary registration (`CIS-8004.register`, contract `12802,0`) used
+  `https://vektorg.github.io/verigate/cards/v1.json` and its served-bytes SHA-256
+  `896300c1d2c5740e66c13de807ae138f86bd76b4ca2313b9113c62b9a8bfb48f`.
+- Register tx: `3dcc48c67195acb9b36e44c9d3fc803d9b0ff53b490ae76a93eee3daf3602b9a`.
+  The indexer briefly returned no owned agents, so the canary token id was recovered
+  from the `Registered` event (`event_tag 240`) and confirmed with `agent_of`:
+  `canary_token_id = 1979`, token address `JyP9XR6yuRdZNpXqrUJpy`.
+- `is_active(1979)` was `true` before the revoke. `CIS-8004.revoke` tx:
+  `0271c3ebb1b189851e023584e5bf4321d7df4c3b9dea66cef28e1a3278c1f91b`.
+  `is_active(1979)` is now `false`/`Revoked`.
+- The live gate returned `allowed: false`, `code: "IDENTITY_REVOKED"`,
+  `signingCalls: 0`, failing at the first check as intended.
+- A just-submitted transaction can briefly return `transaction not found` from
+  `waitForTransactionFinalization`. `awaitFinalization` now re-polls that condition
+  until the original timeout; it never re-submits. The script also persists a
+  submitted revoke hash before waiting and supports `--revoke-tx` resume.
+- Agent `1834` remained `Active` before and after the proof.
+
+### On-chain audit anchor
+
+- `build_set_metadata` and `get_metadata` schemas were read from
+  `specs/concordium-tools.json` before building: `token_id`, `key`,
+  `value_hex` (arbitrary bytes hex), `sender`, `network`.
+- The anchored journal has three real entries: AGENT_A `IDENTITY_VERIFIED`, AGENT_B
+  `KEY_NOT_BOUND`, and canary `IDENTITY_REVOKED`. `mandateHash` is the SHA-256 of the
+  canonical public gate snapshot for that decision.
+- Merkle root:
+  `8ae3026ec58342371d41816263a514257fc3ad57ee235cc42757e4bb01fe3ffc`.
+- First attempt passed the 32 raw root bytes as `value_hex`; the live contract rejected
+  with `InvalidMetadata` `-7208`. Per the CIS-8004 spec, `-7208` is an
+  implementation-defined metadata encoding/value limit. Storing the 64-character hex
+  root as UTF-8 ASCII bytes was accepted. `get_metadata` returns those bytes as hex
+  plus `value_text` equal to the root, so the readback was decoded and compared.
+- `CIS-8004.setMetadata` tx:
+  `c1cf683406da24670fc252bee43f7414652a6dbbb02c66b842cd0c6f340e3b41`
+  (`nonce 8`, expiry now + 300 s, estimated fee `327993923` microCCD, finalised).
+  Metadata key `verigate.audit.merkle_root`; readback `MATCH`.
+- Remaining balance after all TASK-02 transactions:
+  `19815.85195` CCD (`19815851950` microCCD), nonce `9`.
+- Artifacts: `data/audit-article12.json`, `data/audit-article12.csv`,
+  `data/ccd-evidence.json` (`canary_agent`, `audit_anchor`).
+
+### Validation
+
+- `npm test`: 27 files, 206 tests passed (192 existing + 14 new offline audit tests).
+- `npx tsc --noEmit`: clean. `npm --prefix ui run build` and
+  `node scripts/scan-ui-build.mjs`: clean.
