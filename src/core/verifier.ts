@@ -13,6 +13,12 @@ import {
   type SwapIntent,
   type TraceEvent,
 } from "../types.js";
+import {
+  verifyIdentityGate,
+  type IdentityGateInput,
+  type IdentityGateResult,
+  type IdentityReadProvider,
+} from "../ccd/gate.js";
 import { decodeCalldata, checkCalldataAgainstMandate, checkSlippageFloors } from "./calldata.js";
 import { validateMandate } from "./mandate.js";
 import { evaluatePolicy } from "./policy.js";
@@ -35,10 +41,19 @@ export interface LedgerReader {
   getSpentToday(): bigint;
 }
 
+export interface IdentityGateOption {
+  input: IdentityGateInput;
+  provider: IdentityReadProvider;
+  /** Legacy callers default to off; the VeriGate pipeline always enforces it. */
+  enabled?: boolean;
+}
+
 export interface VerifyOptions {
   ledger?: LedgerReader;
   dailyCap?: bigint;
   quoteToleranceBps?: number | bigint;
+  /** Opt-in Concordium identity gate. Off when omitted. */
+  identityGate?: IdentityGateOption;
   /** Called only after every check passes (R5). */
   signTransaction?: (intent: SwapIntent, mandate: Mandate) => Promise<Hex>;
   /** Clock for TraceEvent timestamps only. */
@@ -46,8 +61,14 @@ export interface VerifyOptions {
 }
 
 export type VerifyResult =
-  | { ok: true; trace: TraceEvent[]; signature?: Hex }
-  | { ok: false; code: ReasonCode; details: string; trace: TraceEvent[] };
+  | { ok: true; trace: TraceEvent[]; signature?: Hex; identity?: IdentityGateResult }
+  | {
+      ok: false;
+      code: ReasonCode;
+      details: string;
+      trace: TraceEvent[];
+      identity?: IdentityGateResult;
+    };
 
 export type QuoteCheck =
   | { ok: true; divergenceBps: bigint }
@@ -119,6 +140,7 @@ export function checkQuoteDivergence(
 }
 
 const STEPS = [
+  "identity",
   "mandate",
   "policy",
   "quote",
@@ -143,6 +165,34 @@ export async function verifySwap(
   const trace = new TraceEmitter(options.clock);
   const tolerance = options.quoteToleranceBps ?? DEFAULT_QUOTE_TOLERANCE_BPS;
 
+  let identity: IdentityGateResult | undefined;
+  if (options.identityGate && options.identityGate.enabled !== false) {
+    identity = await verifyIdentityGate(
+      options.identityGate.input,
+      options.identityGate.provider,
+    );
+    if (!identity.allowed) {
+      trace.emit("identity", "fail", identity.code, {
+        reasons: identity.reasons,
+        snapshot: identity.snapshot,
+      });
+      for (let i = 1; i < STEPS.length; i += 1) {
+        trace.emit(STEPS[i]!, "skip");
+      }
+      return {
+        ok: false,
+        code: identity.code,
+        details: identity.reasons.join("; "),
+        trace: trace.list(),
+        identity,
+      };
+    }
+    trace.emit("identity", "pass", undefined, {
+      code: identity.code,
+      checks: identity.snapshot.checks,
+    });
+  }
+
   const fail = (
     step: string,
     code: ReasonCode,
@@ -153,7 +203,13 @@ export async function verifySwap(
     for (let i = stepIndex + 1; i < STEPS.length; i += 1) {
       trace.emit(STEPS[i]!, "skip");
     }
-    return { ok: false, code, details, trace: trace.list() };
+    return {
+      ok: false,
+      code,
+      details,
+      trace: trace.list(),
+      ...(identity !== undefined ? { identity } : {}),
+    };
   };
 
   // --- 1. Mandate: signature, expiry, agent binding -----------------------
@@ -258,5 +314,6 @@ export async function verifySwap(
     ok: true,
     trace: trace.list(),
     ...(signature !== undefined ? { signature } : {}),
+    ...(identity !== undefined ? { identity } : {}),
   };
 }

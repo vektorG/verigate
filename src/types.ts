@@ -42,6 +42,13 @@ export const REASON_CODES = [
   "UNALLOWED_FEE_TIER",
   "UNALLOWED_CHAIN",
   "UNALLOWED_VALUE",
+  // Concordium identity gate (TASK-01). Kept in sync with
+  // `IDENTITY_VERDICT_CODES` in src/ccd/gate.ts so traces can carry them.
+  "IDENTITY_VERIFIED",
+  "IDENTITY_REVOKED",
+  "CARD_HASH_MISMATCH",
+  "BADGE_INVALID",
+  "KEY_NOT_BOUND",
 ] as const;
 
 export const ReasonCodeSchema = z.enum(REASON_CODES);

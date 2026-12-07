@@ -7,6 +7,12 @@ import {
   V3_FEE_TIERS,
 } from "../config.js";
 import {
+  verifyIdentityGate,
+  type IdentityGateInput,
+  type IdentityGateResult,
+  type IdentityReadProvider,
+} from "../ccd/gate.js";
+import {
   MandateSchema,
   QuoteSchema,
   SwapIntentSchema,
@@ -60,11 +66,20 @@ export interface LedgerReader {
   getSpentToday(): bigint;
 }
 
+export interface IdentityGateOption {
+  input: IdentityGateInput;
+  provider: IdentityReadProvider;
+  /** Legacy callers default to off; the VeriGate pipeline always enforces it. */
+  enabled?: boolean;
+}
+
 export interface VerifyUniswapOptions {
   ledger?: LedgerReader;
   dailyCap?: bigint;
   quoteToleranceBps?: number | bigint;
   allowedFeeTiers?: readonly number[];
+  /** Opt-in Concordium identity gate. Off when omitted. */
+  identityGate?: IdentityGateOption;
   clock?: () => number;
 }
 
@@ -106,6 +121,7 @@ export type UniswapVerifyResult =
       trace: TraceEvent[];
       diagnostics: Diagnostic[];
       decoded: DecodedSwapSummary;
+      identity?: IdentityGateResult;
     }
   | {
       ok: false;
@@ -114,9 +130,11 @@ export type UniswapVerifyResult =
       trace: TraceEvent[];
       diagnostics: Diagnostic[];
       decoded?: DecodedSwapSummary;
+      identity?: IdentityGateResult;
     };
 
 const STEPS = [
+  "identity",
   "mandate",
   "policy",
   "quote",
@@ -420,6 +438,35 @@ export async function verifyUniswapSwap(
   const allowedFeeTiers = options.allowedFeeTiers ?? V3_FEE_TIERS;
   const tolerance = options.quoteToleranceBps ?? DEFAULT_QUOTE_TOLERANCE_BPS;
 
+  let identity: IdentityGateResult | undefined;
+  if (options.identityGate && options.identityGate.enabled !== false) {
+    identity = await verifyIdentityGate(
+      options.identityGate.input,
+      options.identityGate.provider,
+    );
+    if (!identity.allowed) {
+      trace.emit("identity", "fail", identity.code, {
+        reasons: identity.reasons,
+        snapshot: identity.snapshot,
+      });
+      for (let i = 1; i < STEPS.length; i += 1) {
+        trace.emit(STEPS[i]!, "skip");
+      }
+      return {
+        ok: false,
+        code: identity.code,
+        details: identity.reasons.join("; "),
+        trace: trace.list(),
+        diagnostics: [],
+        identity,
+      };
+    }
+    trace.emit("identity", "pass", undefined, {
+      code: identity.code,
+      checks: identity.snapshot.checks,
+    });
+  }
+
   let parsed: ParsedCall | undefined;
   let parsedError: string | undefined;
   let commandVerdict: ReturnType<typeof checkCommands> | undefined;
@@ -478,6 +525,7 @@ export async function verifyUniswapSwap(
         trace: trace.list(),
         diagnostics,
         decoded: decoded!,
+        ...(identity !== undefined ? { identity } : {}),
       };
     }
 
@@ -494,6 +542,7 @@ export async function verifyUniswapSwap(
       trace: trace.list(),
       diagnostics,
       ...(decoded !== undefined ? { decoded } : {}),
+      ...(identity !== undefined ? { identity } : {}),
     };
   };
 
