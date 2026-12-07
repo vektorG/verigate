@@ -32,13 +32,6 @@ interface RunState {
 
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-const HERO_STATS = [
-  { label: "checks per payload", value: "8" },
-  { label: "attacks blocked", value: "9/9" },
-  { label: "parity comparisons · 0 mismatches", value: "264" },
-  { label: "signing calls", value: "0" },
-];
-
 function verdictLabel(result: UniswapVerifyResult): string {
   return result.ok ? "Allows" : result.code;
 }
@@ -581,32 +574,14 @@ export function Guardrail() {
   return (
     <HighlightProvider>
       <div className="space-y-24">
-        <section className="grid gap-10 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:items-start">
-          <div className="min-w-0">
-            <p className="text-[13px] text-secondary">
-              Inherited MandateFleet pre-sign calldata verification &amp; ENSv2 layer · Sepolia
-            </p>
-            <h2 className="mt-3 max-w-[18ch] text-[clamp(32px,4.4vw,46px)] font-semibold leading-[1.04] tracking-[-0.03em] text-primary">
-              The payload the chain accepts is not the one you signed.
-            </h2>
-            <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-secondary">
-              Universal Router 2.1.2 supports per-hop price floors. The Trading API returned them
-              empty — which disables that check on-chain. MandateFleet rebuilds that one field and
-              verifies the exact calldata before the agent signs. VeriGate keeps this guardrail
-              behind the identity gate, unchanged.
-            </p>
-            <div className="mt-10 grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4 sm:divide-x sm:divide-line">
-              {HERO_STATS.map((stat, index) => (
-                <div key={stat.label} className={`min-w-0 ${index > 0 ? "sm:pl-5" : ""}`}>
-                  <p className="text-[44px] font-semibold leading-none tracking-[-0.03em] text-primary tabular-nums xl:text-[50px]">
-                    {stat.value}
-                  </p>
-                  <p className="mt-2 text-[12px] leading-snug text-secondary">{stat.label}</p>
-                </div>
-              ))}
-            </div>
+        <section>
+          <SectionHead
+            title="Calldata Guardrail"
+            aside="Inherited MandateFleet pre-sign verification · Sepolia"
+          />
+          <div className="mt-6">
+            <AttackReel />
           </div>
-          <AttackReel />
         </section>
 
         <section>

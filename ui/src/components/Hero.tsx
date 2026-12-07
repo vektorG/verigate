@@ -11,15 +11,11 @@ const CHECK_LABELS: { key: keyof typeof ccdProvenance.primaryAgent.checks; label
 
 export function Hero() {
   const agent = ccdProvenance.primaryAgent;
-  const kpis = [
-    { label: "Primary agent", value: `#${agent.tokenId} · ${agent.status}`, mono: true },
-    {
-      label: "Live Concordium txs",
-      value: `${ccdProvenance.transactions.length}`,
-      mono: false,
-    },
-    { label: "Decoder parity", value: "264/264", mono: true },
-    { label: "Signing calls on block", value: "0", mono: false },
+  const kpis: { label: string; value: string; badge?: string }[] = [
+    { label: "Primary agent", value: `#${agent.tokenId}`, badge: agent.status },
+    { label: "Live Concordium txs", value: `${ccdProvenance.transactions.length}` },
+    { label: "Decoder parity", value: "264/264" },
+    { label: "Signing calls on block", value: "0" },
   ];
 
   return (
@@ -36,19 +32,21 @@ export function Hero() {
           and CIS-8 key binding — before the inherited MandateFleet calldata verifier lets a
           Sepolia swap reach a signer.
         </p>
-        <div className="mt-10 grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4 sm:divide-x sm:divide-line">
+        <div className="mt-10 grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-4 sm:divide-x sm:divide-line">
           {kpis.map((stat, index) => (
-            <div key={stat.label} className={`min-w-0 ${index > 0 ? "sm:pl-5" : ""}`}>
-              <p
-                className={`text-primary tabular-nums ${
-                  index === 0
-                    ? "text-[26px] font-semibold leading-none tracking-[-0.02em] xl:text-[28px]"
-                    : "text-[44px] font-semibold leading-none tracking-[-0.03em] xl:text-[50px]"
-                }`}
-              >
-                {stat.value}
-              </p>
-              <p className="mt-2 text-[12px] leading-snug text-secondary">{stat.label}</p>
+            <div key={stat.label} className={`min-w-0 ${index > 0 ? "sm:pl-4" : ""}`}>
+              <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1">
+                <p className="whitespace-nowrap text-2xl font-semibold leading-none tracking-[-0.02em] text-primary tabular-nums sm:text-3xl">
+                  {stat.value}
+                </p>
+                {stat.badge !== undefined ? (
+                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-passed/30 bg-passed/10 px-1.5 py-0.5 text-[10px] font-medium leading-none text-passed">
+                    <span className="h-1 w-1 rounded-full bg-passed" />
+                    {stat.badge}
+                  </span>
+                ) : null}
+              </div>
+              <p className="mt-2 text-[11.5px] leading-snug text-secondary">{stat.label}</p>
             </div>
           ))}
         </div>

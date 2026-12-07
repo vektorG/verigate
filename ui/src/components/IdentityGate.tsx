@@ -200,12 +200,14 @@ function PrimaryPanel() {
         </div>
 
         <div className="border-t border-line px-5 py-3">
-          <p className="flex items-start gap-2 text-[11.5px] leading-relaxed text-secondary">
+          <div className="flex items-start gap-2">
             <Fingerprint size={13} strokeWidth={1.5} className="mt-[2px] shrink-0 text-muted" />
-            The EVM key is proven by the CIS-8 external-key binding.{" "}
-            <span className="font-mono text-[10.5px]">setAgentWallet</span> is not used because it
-            requires a Base58 Concordium account and an ed25519 proof.
-          </p>
+            <p className="min-w-0 text-[11.5px] leading-relaxed text-secondary">
+              The EVM key is proven by the CIS-8 external-key binding.{" "}
+              <span className="font-mono text-[10.5px]">setAgentWallet</span> is not used because it
+              requires a Base58 Concordium account and an ed25519 proof.
+            </p>
+          </div>
         </div>
       </article>
     </div>
@@ -223,10 +225,17 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
 
 function ScenarioPipeline({ scenario }: { scenario: Scenario }) {
   const checks = scenario.checks;
+  const firstFailure = STEPS.findIndex((step) => !checks[step.key]);
   return (
     <div className="grid gap-2 sm:grid-cols-4">
       {STEPS.map((step, index) => {
         const passed = checks[step.key];
+        const skipped = firstFailure >= 0 && index > firstFailure;
+        const tone = passed
+          ? "text-passed"
+          : skipped
+            ? "text-muted"
+            : "text-blocked";
         return (
           <div key={step.key} className="min-w-0">
             <div className="flex items-center gap-2">
@@ -234,18 +243,26 @@ function ScenarioPipeline({ scenario }: { scenario: Scenario }) {
                 className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border text-[11px] ${
                   passed
                     ? "border-passed/50 bg-passed/10 text-passed"
-                    : "border-blocked/50 bg-blocked/10 text-blocked"
+                    : skipped
+                      ? "border-line bg-surface-2 text-muted"
+                      : "border-blocked/50 bg-blocked/10 text-blocked"
                 }`}
               >
-                {passed ? <Check size={12} strokeWidth={2.5} /> : <X size={12} strokeWidth={2.5} />}
+                {passed ? (
+                  <Check size={12} strokeWidth={2.5} />
+                ) : skipped ? (
+                  <Minus size={12} strokeWidth={2.5} />
+                ) : (
+                  <X size={12} strokeWidth={2.5} />
+                )}
               </span>
               {index < STEPS.length - 1 ? (
                 <span className="hidden h-px flex-1 bg-line sm:block" aria-hidden />
               ) : null}
             </div>
             <p className="mt-2 text-[12px] text-primary">{step.label}</p>
-            <p className={`text-[11px] ${passed ? "text-passed" : "text-blocked"}`}>
-              {passed ? "pass" : "blocked"}
+            <p className={`text-[11px] ${tone}`}>
+              {passed ? "pass" : skipped ? "skipped" : "blocked"}
             </p>
           </div>
         );
@@ -421,7 +438,9 @@ export function IdentityGate() {
                 aria-pressed={active}
                 className={`flex min-h-[64px] flex-col items-start justify-center gap-1 rounded-control border px-3.5 py-2.5 text-left transition-colors ${
                   active
-                    ? "border-accent/50 bg-accent/10"
+                    ? item.allowed
+                      ? "border-accent/50 bg-accent/10"
+                      : "border-red-500/40 bg-red-500/[0.06]"
                     : "border-line bg-surface hover:border-accent/35 hover:bg-surface-2"
                 }`}
               >
