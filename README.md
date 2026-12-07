@@ -1,8 +1,16 @@
-# MandateFleet — pre-sign calldata verification for agent swaps
+# VeriGate — Concordium identity & accountability gate for agent swaps
 
-[Demo video](https://youtu.be/330N5-LI33I) · [Live demo](https://vektorg.github.io/mandate-fleet/) · Sepolia `11155111` · [FEEDBACK.md](https://github.com/vektorG/mandate-fleet/blob/55b1eb27950f9544548ebc0b6424db39360e426b/FEEDBACK.md) · [specs/DECISIONS.md](https://github.com/vektorG/mandate-fleet/blob/55b1eb27950f9544548ebc0b6424db39360e426b/specs/DECISIONS.md)
+[Live demo](https://vektorg.github.io/verigate/) · Sepolia `11155111` + Concordium Testnet · [specs/DECISIONS.md](specs/DECISIONS.md)
 
-MandateFleet is a fail-closed pre-sign verifier for agent swaps on Uniswap Universal Router 2.1.2. The owner signs a mandate; the agent may only execute calldata that fits it. The live console is read-only — no keys, no signing, no broadcast.
+VeriGate is a fail-closed pre-sign gate for autonomous agents. Before an EVM swap can be signed, VeriGate proves that the agent's Concordium identity is **Active**, that its off-chain card matches the on-chain hash, that its badge is valid, and that the EVM signing key is bound to the agent through CIS-8. Only then does the inherited MandateFleet calldata guardrail verify the executable payload against the owner's signed mandate. The live console is read-only — no keys, no signing, no broadcast.
+
+### Inherited from MandateFleet vs built for VeriGate
+
+**Inherited from MandateFleet (kept compatible):** the EIP-712 mandate model, the deterministic policy engine, Universal Router 2.1.2 calldata decoding, per-hop slippage-floor hardening, quote cross-checks, the pre-sign verifier, the daily-spend ledger, the browser-safe verifier barrel, and the read-only verification console. Legacy verifier signatures remain valid; identity enforcement is opt-in there.
+
+**Built for VeriGate:** the Concordium CIS-8004 agent registration and card flow, two-pass card hashing, `setAgentURI`, the CIS-8 external-key binding, Concordium badge verification, the MCP/gRPC clients, and the mandatory identity gate. `src/ccd/gate.ts` runs `is_active` → `verify_agent_card` → `check_badge` → CIS-8 binding in strict order, and `src/verigate/pipeline.ts` makes that gate mandatory before swap verification. A failed identity check aborts with 0 EVM signing calls and `IDENTITY_REVOKED`, `CARD_HASH_MISMATCH`, `BADGE_INVALID`, or `KEY_NOT_BOUND`.
+
+The original MandateFleet brief and implementation notes are preserved in [specs/mandatefleet/](specs/mandatefleet/).
 
 ## Problem
 
