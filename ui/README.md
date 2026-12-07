@@ -1,6 +1,7 @@
-# MandateFleet console
+# VeriGate console
 
-Read-only React + Vite console for the MandateFleet verifier.
+Read-only React + Vite console for the VeriGate identity gate and the inherited
+MandateFleet calldata verifier.
 
 ## What runs where
 
@@ -28,7 +29,7 @@ Read-only React + Vite console for the MandateFleet verifier.
 npm run export:ui      # regenerate provenance data from evidence
 npm run typecheck:ui   # root tsc + UI tsc
 npm run build:ui       # Vite build + post-build secret/Node-builtin scan
-npm run preview -w ui  # local preview at /mandate-fleet/
+npm run preview -w ui  # local preview at /verigate/
 ```
 
 ## Tests

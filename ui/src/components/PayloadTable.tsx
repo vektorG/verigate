@@ -76,7 +76,7 @@ function Broadcast({ payload }: { payload: Payload }) {
 export function PayloadTable({ raw, hardened }: { raw: Payload; hardened: Payload }) {
   const rows: { label: string; raw: ReactNode; hardened: ReactNode }[] = [
     { label: "Chain call", raw: <ChainCall payload={raw} />, hardened: <ChainCall payload={hardened} /> },
-    { label: "MandateFleet", raw: <Verdict payload={raw} />, hardened: <Verdict payload={hardened} /> },
+    { label: "Guardrail verdict", raw: <Verdict payload={raw} />, hardened: <Verdict payload={hardened} /> },
     { label: "minHopPriceX36", raw: <Floor payload={raw} />, hardened: <Floor payload={hardened} /> },
     { label: "Broadcast", raw: <Broadcast payload={raw} />, hardened: <Broadcast payload={hardened} /> },
     {

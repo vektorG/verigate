@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { ExternalLink, RefreshCw } from "lucide-react";
 import { captured } from "../lib/captured";
+import { ccdProvenance } from "../data/ccd-provenance";
 import { readPoolLiquidity } from "../lib/ens";
 import { formatUsdc, formatWeth, shortHash } from "../lib/format";
 import { CopyButton, Prov } from "./Provenance";
@@ -150,18 +151,20 @@ export function Evidence() {
     <div className="space-y-24">
       <section className="flex flex-wrap items-end justify-between gap-5">
         <div className="min-w-0">
-          <p className="text-[13px] text-secondary">Evidence on Sepolia</p>
-          <h1 className="mt-4 max-w-[22ch] text-[clamp(40px,5.6vw,60px)] font-semibold leading-[1.02] tracking-[-0.03em] text-primary">
+          <p className="text-[13px] text-secondary">Evidence on two chains</p>
+          <h1 className="mt-4 max-w-[24ch] text-[clamp(40px,5.6vw,60px)] font-semibold leading-[1.02] tracking-[-0.03em] text-primary">
             Every value has a source file and a transaction.
           </h1>
           <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-secondary">
-            The console never invents a hash. Each row traces back to{" "}
+            The console never invents a hash. Concordium rows trace back to{" "}
+            <span className="text-primary">data/ccd-evidence.json</span>; Sepolia rows trace back to{" "}
             <span className="text-primary">data/ens-evidence.json</span> or{" "}
-            <span className="text-primary">data/uniswap-evidence.json</span> through the generated{" "}
-            <span className="text-primary">captured.json</span> provenance record.
+            <span className="text-primary">data/uniswap-evidence.json</span> through the generated
+            provenance records.
           </p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
+          <Prov kind="RECORDED" meta={ccdProvenance.sources.evidence} />
           <Prov kind="RECORDED" meta={captured.sources.uniswap} />
           <button
             type="button"
@@ -173,6 +176,81 @@ export function Evidence() {
             Re-read liquidity
           </button>
         </div>
+      </section>
+
+      <section className="overflow-hidden rounded-panel border border-line bg-surface">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3.5">
+          <div>
+            <h2 className="text-[14px] font-medium text-primary">
+              Concordium testnet transactions
+            </h2>
+            <p className="mt-0.5 text-[12px] text-secondary">
+              Identity plane · {ccdProvenance.transactions.length} live transactions
+            </p>
+          </div>
+          <span className="inline-flex items-center gap-1.5 rounded-field border border-line bg-bg px-2 py-1 text-[11px] text-secondary">
+            <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+            {ccdProvenance.network.nameLabel} · CIS-8004{" "}
+            {ccdProvenance.network.cis8004Label}
+          </span>
+        </div>
+        <div className="hidden grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,1fr)_120px] gap-4 border-b border-line px-4 py-2 text-[11px] text-secondary sm:grid">
+          <span>Transaction</span>
+          <span>Receive name</span>
+          <span>Hash</span>
+          <span>Status</span>
+        </div>
+        {ccdProvenance.transactions.map((tx) => (
+          <div
+            key={tx.hash}
+            className="grid grid-cols-2 gap-x-4 gap-y-1.5 border-b border-line px-4 py-2.5 last:border-b-0 sm:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,1fr)_120px] sm:items-center"
+          >
+            <div className="col-span-2 min-w-0 sm:col-span-1">
+              <p className="truncate text-[12.5px] text-primary" title={tx.label}>
+                {tx.label}
+              </p>
+              <p className="mt-0.5 font-mono text-[10.5px] text-muted">
+                contract {tx.contract}
+              </p>
+            </div>
+            <div className="min-w-0">
+              <p className="text-[10.5px] text-muted sm:hidden">Receive</p>
+              <p className="truncate font-mono text-[10.5px] text-secondary" title={tx.receiveName}>
+                {tx.receiveName}
+              </p>
+            </div>
+            <div className="min-w-0">
+              <p className="text-[10.5px] text-muted sm:hidden">Hash</p>
+              <span className="flex items-center gap-1.5">
+                <span className="truncate font-mono text-[10.5px] text-secondary" title={tx.hash}>
+                  {shortHash(tx.hash)}
+                </span>
+                <CopyButton value={tx.hash} />
+              </span>
+            </div>
+            <div className="flex min-w-0 items-center justify-between gap-2 sm:justify-start sm:gap-3">
+              <span className="inline-flex items-center gap-1.5 text-[11px] text-passed">
+                <span className="h-1.5 w-1.5 rounded-full bg-passed" />
+                {tx.finalised ? "finalised" : "broadcast"}
+              </span>
+              <a
+                href={tx.ccdscanUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex shrink-0 items-center gap-1 text-[11px] text-secondary transition-colors hover:text-primary"
+              >
+                CCDScan
+                <ExternalLink size={10} strokeWidth={1.5} />
+              </a>
+            </div>
+          </div>
+        ))}
+        <p className="border-t border-line px-4 py-2.5 text-[11.5px] leading-relaxed text-secondary">
+          Primary agent #{ccdProvenance.primaryAgent.tokenId} remains{" "}
+          <span className="text-passed">{ccdProvenance.primaryAgent.status}</span>. The canary #
+          {ccdProvenance.canaryAgent.tokenId} was revoked live:{" "}
+          <span className="text-blocked">{ccdProvenance.canaryAgent.statusAfter}</span>.
+        </p>
       </section>
 
       <section className="grid grid-cols-1 border-t border-line sm:grid-cols-3 sm:divide-x sm:divide-line">
@@ -203,7 +281,7 @@ export function Evidence() {
         </div>
         <p className="mt-1.5 max-w-4xl text-[12.5px] leading-relaxed text-secondary">
           The raw payload simulated successfully on-chain (Chain{" "}
-          <span className="text-primary">{raw.chainCall}</span>) but MandateFleet blocked it with{" "}
+          <span className="text-primary">{raw.chainCall}</span>) but the guardrail blocked it with{" "}
           <span className="font-mono text-[11.5px] text-blocked">{raw.verdict.code}</span>, so it was
           never signed and never sent. The only swap transaction is the hardened payload, which
           added the missing per-hop floor:

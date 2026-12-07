@@ -1,88 +1,107 @@
 import { captured } from "../lib/captured";
+import { ccdProvenance } from "../data/ccd-provenance";
 
 const ARCHITECTURE = [
   {
     tag: "01",
-    title: "Intent",
-    body: "The agent proposes token, amount, recipient, and deadline.",
+    title: "Identity",
+    body: "Concordium CIS-8004 is_active, the served card hash, and the Concordium badge are read in order.",
   },
   {
     tag: "02",
-    title: "Mandate",
-    body: "An owner-signed policy bounds the intent; the EIP-712 signature is checked.",
+    title: "Binding",
+    body: "CIS-8 binds the EVM signing key to the agent owner on eip155:11155111.",
   },
   {
     tag: "03",
+    title: "Mandate",
+    body: "The inherited EIP-712 mandate bounds token, amount, recipient, router, and deadline.",
+  },
+  {
+    tag: "04",
     title: "Hardening",
     body: "Missing minHopPriceX36 floors are derived and injected — one field, nothing else.",
   },
   {
-    tag: "04",
+    tag: "05",
     title: "Verify ×8",
-    body: "The same verifier module runs in the browser, CI, and the backend with a fail-closed trace; CI also runs 264 differential comparisons vs the official SDK with 0 mismatches.",
+    body: "The same calldata verifier runs in the browser and CI with a fail-closed trace and 264 parity checks.",
   },
   {
-    tag: "05",
+    tag: "06",
     title: "Broadcast",
-    body: "Only an allowed verdict can leave the system; the console itself never sends.",
+    body: "Only an allowed verdict can reach a signer; the console itself never sends.",
   },
 ];
 
 const ROADMAP = [
   {
     state: "shipped",
-    title: "Calldata hardening",
-    body: "Raw payload blocked, hardened payload executed, nine attacks recorded with expected codes.",
+    title: "Concordium identity gate",
+    body: "Agent #1834 is Active with a matching card, a valid badge, and a CIS-8 key binding.",
   },
   {
     state: "shipped",
-    title: "ENS identity",
-    body: "ENSIP-25 / 26 / 28 / 31 records live on Sepolia; AgentRegistry ownerOf read back.",
+    title: "Live revoke proof",
+    body: "Canary #1979 was revoked on testnet; the gate returns IDENTITY_REVOKED with 0 signing calls.",
   },
   {
     state: "shipped",
-    title: "Browser parity",
-    body: "The UI imports src/browser.ts; 264 differential comparisons vs the official SDK (V2_1_2) pass with 0 mismatches.",
+    title: "Article 12 anchor",
+    body: "A three-entry SHA-256 journal is anchored with CIS-8004.setMetadata; readback matches.",
+  },
+  {
+    state: "shipped",
+    title: "Inherited guardrail",
+    body: "Raw payload blocked, hardened payload executed, nine attacks recorded, ENSv2 records live.",
+  },
+  {
+    state: "next",
+    title: "Mainnet config",
+    body: "Swap the testnet contracts, genesis, and gRPC endpoint; no Rust contract changes are required.",
   },
   {
     state: "next",
     title: "More venues",
-    body: "SwapRouter02 fallback is verified; next is a second router family and Permit2 batch flows.",
-  },
-  {
-    state: "next",
-    title: "Policy registry",
-    body: "Per-agent mandates stored as ENS records with revocation and rotation.",
+    body: "SwapRouter02 is verified; next is a second router family and Permit2 batch flows.",
   },
 ];
 
 const WORKSTREAMS = [
   {
-    role: "Agentic execution",
-    body: "Universal Router calldata, Permit2 approvals, Sepolia evidence.",
+    role: "Concordium accountability",
+    body: "CIS-8004 registration, card hashing, badge checks, CIS-8 binding, revoke proof, Merkle anchor.",
   },
   {
     role: "Verification and policy",
-    body: "Eight-step trace, fail-closed reason codes, parity and provenance tests.",
+    body: "Identity gate first, then the inherited eight-step calldata trace, fail-closed.",
   },
   {
     role: "Interface and evidence",
-    body: "Read-only console, live ENS reads, public deployment and build scan.",
+    body: "Read-only console, downloadable Article 12 exports, live CCDScan and Etherscan records.",
   },
 ];
 
 const LIMITATIONS = [
   {
     title: "Testnet only",
-    body: "Sepolia (11155111); no mainnet funds.",
+    body: "Concordium TestNet plus Sepolia (11155111); no mainnet funds.",
+  },
+  {
+    title: "x402Support: false",
+    body: "The hosted agent card explicitly disables x402 support; no payment claim is made.",
+  },
+  {
+    title: "setAgentWallet skipped",
+    body: "CIS-8004 setAgentWallet requires a Base58 Concordium account and an ed25519 proof; AGENT_A is an EVM key. The EVM binding is proven through CIS-8 instead.",
+  },
+  {
+    title: "InvalidMetadata -7208",
+    body: "Storing the 32 raw Merkle-root bytes was rejected. The root is stored as UTF-8 ASCII hex and read back as the same 64-character string.",
   },
   {
     title: "Single-hop redundancy",
     body: "minHopPriceX36 is redundant with amountOutMin on a 1-hop route; load-bearing on multi-hop.",
-  },
-  {
-    title: "Runtime decoder",
-    body: "Pure-viem. Official @uniswap/universal-router-sdk V2_1_2 is the CI differential parity reference (264 checks, 0 mismatches).",
   },
   {
     title: "Draft ENSIPs",
@@ -90,30 +109,35 @@ const LIMITATIONS = [
   },
   {
     title: "Public RPC reads",
-    body: "Browser reads depend on public Sepolia RPCs (multi-provider fallback + explicit RECORDED — live RPC unavailable fallback badge).",
+    body: "Sepolia reads depend on public RPCs (multi-provider fallback plus an explicit recorded fallback badge). Concordium values are recorded from the live evidence files.",
   },
 ];
 
 const LINKS = [
   {
-    label: "Source",
-    value: "github.com/vektorG/mandate-fleet",
-    href: captured.links.github,
+    label: "Live console",
+    value: "vektorg.github.io/verigate",
+    href: ccdProvenance.links.demo,
   },
   {
-    label: "ENS app",
-    value: captured.ens.names[0]?.name ?? "mfleet-alpha.eth",
-    href: `https://sepolia.app.ens.domains/${captured.ens.names[0]?.name ?? ""}`,
+    label: "Agent card v2",
+    value: "cards/v2.json",
+    href: ccdProvenance.links.agentCard,
   },
   {
-    label: "AgentRegistry",
-    value: captured.ens.agentRegistry.address,
-    href: `https://sepolia.etherscan.io/address/${captured.ens.agentRegistry.address}`,
+    label: "Article 12 anchor",
+    value: ccdProvenance.audit.anchor.txHash,
+    href: ccdProvenance.audit.anchor.ccdscanUrl,
   },
   {
     label: "Hardened swap",
     value: captured.hardened.txHash ?? "",
     href: captured.hardened.explorer ?? "#",
+  },
+  {
+    label: "Source",
+    value: "github.com/vektorG/verigate",
+    href: ccdProvenance.links.github,
   },
 ];
 
@@ -132,16 +156,14 @@ export function BelowFold() {
   return (
     <div className="mt-24 space-y-24 border-t border-line pt-12">
       <section>
-        <SectionHead title="Architecture" aside="One verifier, two runtimes" />
-        <div className="grid md:grid-cols-5 md:divide-x md:divide-line">
+        <SectionHead title="Architecture" aside="Two planes, one gate" />
+        <div className="grid md:grid-cols-3 lg:grid-cols-6 lg:divide-x lg:divide-line">
           {ARCHITECTURE.map((item, index) => (
             <div
               key={item.title}
-              className={`min-w-0 py-5 md:px-4 ${
-                index === 0 ? "md:pl-0" : ""
-              } border-b border-line last:border-b-0 md:border-b-0 ${
-                index === ARCHITECTURE.length - 1 ? "md:pr-0" : ""
-              }`}
+              className={`min-w-0 border-b border-line py-5 lg:border-b-0 lg:px-4 ${
+                index === 0 ? "lg:pl-0" : ""
+              } ${index === ARCHITECTURE.length - 1 ? "lg:pr-0" : ""}`}
             >
               <p className="text-[11px] text-muted">{item.tag}</p>
               <h3 className="mt-1.5 text-[13px] font-medium text-primary">{item.title}</h3>
@@ -188,7 +210,8 @@ export function BelowFold() {
           <div className="border-b border-line py-3">
             <p className="text-[13px] font-medium text-primary">kolit_vlom · GitHub vektorG</p>
             <p className="mt-0.5 text-[12px] leading-relaxed text-secondary">
-              Independent build covering execution, verification, and the read-only console.
+              Independent build covering the Concordium identity plane, the inherited execution
+              guardrail, and the read-only console.
             </p>
           </div>
           <p className="mt-3 text-[12px] text-muted">Workstreams</p>
@@ -204,15 +227,10 @@ export function BelowFold() {
       </section>
 
       <section>
-        <SectionHead title="Limitations" aside="Known scope and constraints" />
+        <SectionHead title="Honest limitations" aside="Known scope and constraints" />
         <div className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
-          {LIMITATIONS.map((item, index) => (
-            <div
-              key={item.title}
-              className={`min-w-0 border-t border-line py-5 pr-2 ${
-                index === LIMITATIONS.length - 1 ? "sm:col-span-2" : ""
-              }`}
-            >
+          {LIMITATIONS.map((item) => (
+            <div key={item.title} className="min-w-0 border-t border-line py-5 pr-2">
               <h3 className="text-[13px] font-medium text-primary">{item.title}</h3>
               <p className="mt-1 text-[12px] leading-relaxed text-secondary">{item.body}</p>
             </div>
@@ -222,7 +240,7 @@ export function BelowFold() {
 
       <section>
         <SectionHead title="Links" aside="Public records" />
-        <div className="grid gap-x-6 gap-y-0 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-x-6 gap-y-0 sm:grid-cols-2 lg:grid-cols-5">
           {LINKS.map((link) => (
             <a
               key={link.label}
@@ -243,7 +261,9 @@ export function BelowFold() {
       </section>
 
       <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-4">
-        <p className="text-[12px] text-muted">MandateFleet · pre-sign guardrails · Sepolia 11155111</p>
+        <p className="text-[12px] text-muted">
+          VeriGate · Concordium identity + Sepolia execution · inherited MandateFleet guardrails
+        </p>
         <p className="text-[12px] text-muted">Read-only console · no keys · no signing · no broadcast</p>
       </footer>
     </div>

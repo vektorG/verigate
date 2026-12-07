@@ -1,21 +1,16 @@
 import { useEffect, useState } from "react";
-import { Header, type BlockState, type TabId } from "./components/Header";
+import { Header, type BlockState } from "./components/Header";
+import { Hero } from "./components/Hero";
+import { IdentityGate } from "./components/IdentityGate";
+import { Audit } from "./components/Audit";
 import { Guardrail } from "./components/Guardrail";
-import { Fleet } from "./components/Fleet";
 import { Evidence } from "./components/Evidence";
 import { BelowFold } from "./components/BelowFold";
 import { publicClient } from "./lib/ens";
 
-const TABS: TabId[] = ["guardrail", "fleet", "evidence"];
 const BLOCK_INTERVAL_MS = 12_000;
 
-function initialTab(): TabId {
-  const hash = window.location.hash.replace("#", "") as TabId;
-  return TABS.includes(hash) ? hash : "guardrail";
-}
-
 export function App() {
-  const [tab, setTab] = useState<TabId>(initialTab);
   const [block, setBlock] = useState<BlockState>({ number: null, stale: false });
 
   useEffect(() => {
@@ -43,20 +38,26 @@ export function App() {
     };
   }, []);
 
-  const changeTab = (next: TabId) => {
-    setTab(next);
-    window.history.replaceState(null, "", `#${next}`);
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
   return (
     <div className="min-h-screen">
-      <Header tab={tab} onTab={changeTab} block={block} />
+      <Header block={block} />
       <main className="mx-auto w-full max-w-[1240px] px-5 pb-16 pt-10 sm:px-8">
-        <div key={tab} className="animate-fade-up">
-          {tab === "guardrail" ? <Guardrail /> : null}
-          {tab === "fleet" ? <Fleet /> : null}
-          {tab === "evidence" ? <Evidence /> : null}
+        <div className="animate-fade-up">
+          <Hero />
+        </div>
+        <div className="mt-24 space-y-28">
+          <section id="identity-gate" className="scroll-mt-24">
+            <IdentityGate />
+          </section>
+          <section id="audit" className="scroll-mt-24">
+            <Audit />
+          </section>
+          <section id="guardrail" className="scroll-mt-24">
+            <Guardrail />
+          </section>
+          <section id="evidence" className="scroll-mt-24">
+            <Evidence />
+          </section>
         </div>
         <BelowFold />
       </main>
