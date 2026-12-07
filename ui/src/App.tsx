@@ -39,27 +39,34 @@ export function App() {
   }, []);
 
   return (
-    <div className="min-h-screen">
+    <div className="relative flex min-h-screen flex-col">
+      <div className="arch-grid-bg pointer-events-none fixed inset-0 z-0" aria-hidden="true" />
       <Header block={block} />
-      <main className="mx-auto w-full max-w-[1240px] px-5 pb-16 pt-10 sm:px-8">
-        <div className="animate-fade-up">
-          <Hero />
-        </div>
-        <div className="mt-24 space-y-28">
-          <section id="identity-gate" className="scroll-mt-24">
+      <main className="relative z-10 flex-1">
+        <div className="mx-auto w-full max-w-page px-6 lg:px-8">
+          <div className="animate-fade-up pb-16 pt-10 lg:pb-section lg:pt-14">
+            <Hero />
+          </div>
+          <section
+            id="identity-gate"
+            className="scroll-mt-24 border-t border-dark-outline-variant py-16"
+          >
             <IdentityGate />
           </section>
-          <section id="audit" className="scroll-mt-24">
+          <section id="audit" className="scroll-mt-24 border-t border-dark-outline-variant py-16">
             <Audit />
           </section>
-          <section id="guardrail" className="scroll-mt-24">
+          <section
+            id="calldata-guardrail"
+            className="scroll-mt-24 border-t border-dark-outline-variant py-16"
+          >
             <Guardrail />
           </section>
-          <section id="evidence" className="scroll-mt-24">
+          <section id="evidence" className="scroll-mt-24 border-t border-dark-outline-variant py-16">
             <Evidence />
           </section>
+          <BelowFold />
         </div>
-        <BelowFold />
       </main>
     </div>
   );

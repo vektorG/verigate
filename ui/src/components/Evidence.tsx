@@ -8,6 +8,46 @@ import { CopyButton, Prov } from "./Provenance";
 
 type PoolRead = { status: "reading" | "live" | "error"; liquidity?: bigint; tick?: number; error?: string };
 
+const TWO_PLANES = [
+  { tag: "01", title: "Identity", body: "CIS-8004 active & card hash" },
+  { tag: "02", title: "Binding", body: "CIS-8 secp256k1 key link" },
+  { tag: "03", title: "Mandate", body: "EIP-712 token & cap bounds" },
+  { tag: "04", title: "Hardening", body: "Derive minHopPriceX36" },
+  { tag: "05", title: "Verify ×8", body: "264/264 decoder parity" },
+  { tag: "06", title: "Broadcast", body: "Signer only on allow" },
+];
+
+function TwoPlanes({ sepoliaCount }: { sepoliaCount: number }) {
+  return (
+    <section className="flex flex-col gap-6 rounded-md border border-dark-outline-variant bg-dark-surface-container-low p-6 lg:p-8">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <h2 className="font-headline text-headline-md text-dark-on-surface">Two planes, one gate</h2>
+        <span className="font-mono text-mono-sm text-dark-primary">
+          {sepoliaCount} SEPOLIA TXS · {ccdProvenance.transactions.length} CONCORDIUM TXS
+        </span>
+      </div>
+      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+        {TWO_PLANES.map((step) => (
+          <div
+            key={step.tag}
+            className="flex flex-col gap-1 rounded border border-dark-outline-variant bg-dark-surface-container-lowest p-4"
+          >
+            <span
+              className={`font-mono text-mono-sm ${
+                step.tag === "06" ? "text-live-emerald" : "text-dark-primary"
+              }`}
+            >
+              {step.tag}
+            </span>
+            <span className="font-headline text-title-md text-dark-on-surface">{step.title}</span>
+            <span className="font-body text-body-md text-dark-on-surface-variant">{step.body}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function TxRows({
   rows,
   empty,
@@ -150,17 +190,20 @@ export function Evidence() {
   return (
     <div className="space-y-24">
       <section className="flex flex-wrap items-end justify-between gap-5">
-        <div className="min-w-0">
-          <p className="text-[13px] text-secondary">Evidence on two chains</p>
-          <h1 className="mt-4 max-w-[24ch] text-[clamp(40px,5.6vw,60px)] font-semibold leading-[1.02] tracking-[-0.03em] text-primary">
-            Every value has a source file and a transaction.
-          </h1>
-          <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-secondary">
-            The console never invents a hash. Concordium rows trace back to{" "}
-            <span className="text-primary">data/ccd-evidence.json</span>; Sepolia rows trace back to{" "}
-            <span className="text-primary">data/ens-evidence.json</span> or{" "}
-            <span className="text-primary">data/uniswap-evidence.json</span> through the generated
-            provenance records.
+        <div className="flex min-w-0 flex-col gap-1">
+          <h2 className="font-headline text-headline-lg-mobile text-dark-on-surface md:text-headline-lg">
+            Evidence
+          </h2>
+          <p className="max-w-2xl font-body text-body-lg text-dark-on-surface-variant">
+            Every value has a source file and a transaction. Concordium rows trace back to{" "}
+            <span className="font-mono text-mono-md text-dark-on-surface">data/ccd-evidence.json</span>
+            ; Sepolia rows trace back to{" "}
+            <span className="font-mono text-mono-md text-dark-on-surface">data/ens-evidence.json</span>{" "}
+            or{" "}
+            <span className="font-mono text-mono-md text-dark-on-surface">
+              data/uniswap-evidence.json
+            </span>{" "}
+            through the generated provenance records.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-3">
@@ -170,15 +213,17 @@ export function Evidence() {
             type="button"
             onClick={() => void loadPools()}
             disabled={refreshing}
-            className="inline-flex items-center gap-1.5 rounded-control border border-line bg-surface px-3 py-2 text-[12.5px] text-secondary transition-colors hover:border-accent/40 hover:text-primary disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded border border-dark-outline-variant bg-dark-surface-container-low px-3 py-2 font-label text-label-lg text-dark-on-surface transition-colors duration-state-change hover:border-dark-outline hover:bg-dark-surface-container disabled:opacity-50"
           >
-            <RefreshCw size={12} strokeWidth={1.75} className={refreshing ? "animate-spin" : ""} />
+            <RefreshCw size={13} strokeWidth={1.75} className={refreshing ? "animate-spin" : ""} />
             Re-read liquidity
           </button>
         </div>
       </section>
 
-      <section className="overflow-hidden rounded-panel border border-line bg-surface">
+      <TwoPlanes sepoliaCount={allTransactions.length} />
+
+      <section className="overflow-hidden rounded-md border border-dark-outline-variant bg-dark-surface-container-low">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3.5">
           <div>
             <h2 className="text-[14px] font-medium text-primary">
@@ -382,7 +427,7 @@ export function Evidence() {
         </div>
       </section>
 
-      <section className="overflow-hidden border-t border-line">
+      <section className="overflow-hidden rounded-md border border-dark-outline-variant bg-dark-surface-container-low">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3.5">
           <div>
             <h2 className="text-[14px] font-medium text-primary">Pools</h2>
@@ -461,7 +506,7 @@ export function Evidence() {
         </p>
       </section>
 
-      <section className="overflow-hidden border-t border-line">
+      <section className="overflow-hidden rounded-md border border-dark-outline-variant bg-dark-surface-container-low">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3.5">
           <h2 className="text-[14px] font-medium text-primary">All recorded transactions</h2>
           <span className="text-[12px] text-muted">{allTransactions.length} rows</span>

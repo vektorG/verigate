@@ -1,39 +1,6 @@
 import { captured } from "../lib/captured";
 import { ccdProvenance } from "../data/ccd-provenance";
 
-const ARCHITECTURE = [
-  {
-    tag: "01",
-    title: "Identity",
-    body: "Concordium CIS-8004 is_active, the served card hash, and the Concordium badge are read in order.",
-  },
-  {
-    tag: "02",
-    title: "Binding",
-    body: "CIS-8 binds the EVM signing key to the agent owner on eip155:11155111.",
-  },
-  {
-    tag: "03",
-    title: "Mandate",
-    body: "The inherited EIP-712 mandate bounds token, amount, recipient, router, and deadline.",
-  },
-  {
-    tag: "04",
-    title: "Hardening",
-    body: "Missing minHopPriceX36 floors are derived and injected — one field, nothing else.",
-  },
-  {
-    tag: "05",
-    title: "Verify ×8",
-    body: "The same calldata verifier runs in the browser and CI with a fail-closed trace and 264 parity checks.",
-  },
-  {
-    tag: "06",
-    title: "Broadcast",
-    body: "Only an allowed verdict can reach a signer; the console itself never sends.",
-  },
-];
-
 const ROADMAP = [
   {
     state: "shipped",
@@ -143,36 +110,20 @@ const LINKS = [
 
 function SectionHead({ title, aside }: { title: string; aside: string }) {
   return (
-    <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-4">
-      <h2 className="text-[28px] font-semibold leading-tight tracking-[-0.02em] text-primary sm:text-[30px]">
-        {title}
-      </h2>
-      <p className="text-[13px] text-secondary">{aside}</p>
+    <div className="flex flex-wrap items-end justify-between gap-4 border-b border-dark-outline-variant pb-4">
+      <div className="flex flex-col gap-1">
+        <h2 className="font-headline text-headline-lg-mobile text-dark-on-surface md:text-headline-lg">
+          {title}
+        </h2>
+        <p className="font-body text-body-lg text-dark-on-surface-variant">{aside}</p>
+      </div>
     </div>
   );
 }
 
 export function BelowFold() {
   return (
-    <div className="mt-24 space-y-24 border-t border-line pt-12">
-      <section>
-        <SectionHead title="Architecture" aside="Two planes, one gate" />
-        <div className="grid md:grid-cols-3 lg:grid-cols-6 lg:divide-x lg:divide-line">
-          {ARCHITECTURE.map((item, index) => (
-            <div
-              key={item.title}
-              className={`min-w-0 border-b border-line py-5 lg:border-b-0 lg:px-4 ${
-                index === 0 ? "lg:pl-0" : ""
-              } ${index === ARCHITECTURE.length - 1 ? "lg:pr-0" : ""}`}
-            >
-              <p className="text-[11px] text-muted">{item.tag}</p>
-              <h3 className="mt-1.5 text-[13px] font-medium text-primary">{item.title}</h3>
-              <p className="mt-1 text-[12px] leading-relaxed text-secondary">{item.body}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
+    <div className="mt-16 space-y-20 border-t border-dark-outline-variant py-12">
       <section className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] lg:gap-12">
         <div>
           <SectionHead title="Roadmap" aside="Shipped and next" />

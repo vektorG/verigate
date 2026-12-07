@@ -36,13 +36,18 @@ function verdictLabel(result: UniswapVerifyResult): string {
   return result.ok ? "Allows" : result.code;
 }
 
-function SectionHead({ title, aside }: { title: string; aside: string }) {
+function SectionHead({ title, aside, right }: { title: string; aside: string; right?: string }) {
   return (
-    <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-4">
-      <h2 className="text-[28px] font-semibold leading-tight tracking-[-0.02em] text-primary sm:text-[30px]">
-        {title}
-      </h2>
-      <p className="text-[13px] text-secondary">{aside}</p>
+    <div className="flex flex-wrap items-end justify-between gap-4">
+      <div className="flex flex-col gap-1">
+        <h2 className="font-headline text-headline-lg-mobile text-dark-on-surface md:text-headline-lg">
+          {title}
+        </h2>
+        <p className="font-body text-body-lg text-dark-on-surface-variant">{aside}</p>
+      </div>
+      {right !== undefined ? (
+        <span className="font-mono text-mono-sm text-live-emerald">{right}</span>
+      ) : null}
     </div>
   );
 }
@@ -578,6 +583,7 @@ export function Guardrail() {
           <SectionHead
             title="Calldata Guardrail"
             aside="Inherited MandateFleet pre-sign verification · Sepolia"
+            right="8/8 CHECKS ENFORCED"
           />
           <div className="mt-6">
             <AttackReel />

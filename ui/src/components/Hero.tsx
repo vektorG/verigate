@@ -1,120 +1,224 @@
-import { Check } from "lucide-react";
+import { useState } from "react";
 import { ccdProvenance } from "../data/ccd-provenance";
-import { Corners } from "./Drafting";
+import { shortAddress } from "../lib/format";
 
-const CHECK_LABELS: { key: keyof typeof ccdProvenance.primaryAgent.checks; label: string }[] = [
-  { key: "active", label: "Active" },
+const STEPS: { key: keyof (typeof ccdProvenance.scenarios)[number]["checks"]; label: string }[] = [
+  { key: "active", label: "Active status" },
   { key: "card", label: "Card hash" },
-  { key: "badge", label: "Badge" },
+  { key: "badge", label: "Concordium badge" },
   { key: "binding", label: "CIS-8 binding" },
 ];
 
+type Scenario = (typeof ccdProvenance.scenarios)[number];
+
+function toneFor(code: string): { text: string; border: string; dot: string } {
+  if (code === "IDENTITY_VERIFIED") {
+    return { text: "text-live-emerald", border: "border-live-emerald", dot: "bg-live-emerald" };
+  }
+  if (code === "KEY_NOT_BOUND") {
+    return { text: "text-warning-amber", border: "border-warning-amber", dot: "bg-warning-amber" };
+  }
+  return { text: "text-danger-rose", border: "border-danger-rose", dot: "bg-danger-rose" };
+}
+
+function tabLabel(scenario: Scenario): string {
+  return scenario.id === "revoked" ? `Revoked #${scenario.tokenId}` : scenario.title;
+}
+
+function shortCaip(caip: string): string {
+  return `${caip.slice(0, 12)}…${caip.slice(-6)}`;
+}
+
 export function Hero() {
   const agent = ccdProvenance.primaryAgent;
-  const kpis: { label: string; value: string; badge?: string }[] = [
-    { label: "Primary agent", value: `#${agent.tokenId}`, badge: agent.status },
-    { label: "Live Concordium txs", value: `${ccdProvenance.transactions.length}` },
+  const [selected, setSelected] = useState(ccdProvenance.scenarios[0]?.id ?? "authorized");
+  const scenario =
+    ccdProvenance.scenarios.find((item) => item.id === selected) ?? ccdProvenance.scenarios[0];
+  if (scenario === undefined) return null;
+
+  const tone = toneFor(scenario.code);
+  const firstFailure = STEPS.findIndex((step) => !scenario.checks[step.key]);
+  const reason =
+    scenario.reasons.length > 0
+      ? scenario.reasons[0]
+      : "All four checks passed. Proceeding to the MandateFleet calldata verifier.";
+
+  const kpis: { label: string; value: string; tone?: string }[] = [
+    { label: "Active agent", value: `#${agent.tokenId}`, tone: "text-live-emerald" },
+    { label: "Concordium txs", value: `${ccdProvenance.transactions.length}` },
     { label: "Decoder parity", value: "264/264" },
-    { label: "Signing calls on block", value: "0" },
+    { label: "Signing calls", value: "0" },
   ];
 
   return (
-    <section id="top" className="grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-start">
-      <div className="min-w-0">
-        <p className="text-[13px] text-secondary">
-          Concordium identity plane · Sepolia execution plane
-        </p>
-        <h1 className="mt-4 max-w-[20ch] text-[clamp(40px,5.6vw,60px)] font-semibold leading-[1.02] tracking-[-0.03em] text-primary">
-          No EVM signature without a live Concordium identity.
+    <section id="top" className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
+      <div className="flex min-w-0 flex-col gap-6 lg:col-span-5">
+        <div className="inline-flex items-center gap-2 self-start rounded-sm border border-dark-outline-variant bg-dark-surface-container-low px-3 py-1">
+          <span
+            className="inline-block h-2 w-2 rounded-full bg-live-emerald"
+            role="status"
+            aria-label="Dual-plane active"
+          />
+          <span className="font-mono text-mono-sm text-dark-on-surface-variant">
+            CONCORDIUM IDENTITY · SEPOLIA EXECUTION
+          </span>
+        </div>
+
+        <h1 className="max-w-[22ch] text-balance font-display text-display-lg-mobile text-dark-on-surface md:text-display-lg">
+          No EVM signature without a live{" "}
+          <span className="text-accent">Concordium identity</span>.
         </h1>
-        <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-secondary">
-          VeriGate checks the agent&rsquo;s Concordium identity — Active status, card hash, badge,
-          and CIS-8 key binding — before the inherited MandateFleet calldata verifier lets a
-          Sepolia swap reach a signer.
+
+        <p className="max-w-prose text-pretty font-body text-body-lg text-dark-on-surface-variant">
+          VeriGate checks the agent’s Concordium identity — Active status, card hash, badge, and
+          CIS-8 key binding — before the inherited MandateFleet calldata verifier lets a Sepolia
+          swap reach a signer.
         </p>
-        <div className="mt-10 grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-4 sm:divide-x sm:divide-line">
-          {kpis.map((stat, index) => (
-            <div key={stat.label} className={`min-w-0 ${index > 0 ? "sm:pl-4" : ""}`}>
-              <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1">
-                <p className="whitespace-nowrap text-2xl font-semibold leading-none tracking-[-0.02em] text-primary tabular-nums sm:text-3xl">
-                  {stat.value}
-                </p>
-                {stat.badge !== undefined ? (
-                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-passed/30 bg-passed/10 px-1.5 py-0.5 text-[10px] font-medium leading-none text-passed">
-                    <span className="h-1 w-1 rounded-full bg-passed" />
-                    {stat.badge}
-                  </span>
-                ) : null}
-              </div>
-              <p className="mt-2 text-[11.5px] leading-snug text-secondary">{stat.label}</p>
+
+        <div className="flex flex-wrap items-center gap-4">
+          <a
+            href="#identity-gate"
+            className="inline-flex items-center justify-center gap-2 rounded bg-dark-primary-container px-6 py-3 font-label text-label-lg text-dark-on-primary-container transition-colors duration-state-change ease-state-change hover:bg-accent"
+          >
+            Inspect Identity Gate
+          </a>
+          <a
+            href="#calldata-guardrail"
+            className="inline-flex items-center justify-center gap-2 rounded border border-dark-outline-variant bg-dark-surface-container-low px-6 py-3 font-label text-label-lg text-dark-on-surface transition-colors duration-state-change ease-state-change hover:border-dark-outline hover:bg-dark-surface-container"
+          >
+            Replay 9 Attacks
+          </a>
+        </div>
+
+        <div className="grid grid-cols-2 gap-4 border-t border-dark-outline-variant pt-4 sm:grid-cols-4">
+          {kpis.map((stat) => (
+            <div key={stat.label} className="flex min-w-0 flex-col gap-1">
+              <span className="font-headline text-headline-md tabular-nums text-dark-on-surface">
+                {stat.value}
+              </span>
+              <span className={`font-label text-label-sm ${stat.tone ?? "text-dark-on-surface-variant"}`}>
+                {stat.label}
+              </span>
             </div>
           ))}
         </div>
       </div>
 
-      <div className="relative min-w-0 rounded-panel border border-line bg-surface">
-        <Corners />
-        <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-3.5">
-          <div>
-            <p className="text-[12px] text-secondary">Gate snapshot</p>
-            <p className="mt-0.5 font-mono text-[11px] text-muted">
-              {ccdProvenance.network.caipPrefix}
-            </p>
+      <div className="min-w-0 lg:col-span-7">
+        <div className="overflow-hidden rounded-md border border-dark-outline-variant bg-dark-surface-container-low">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-dark-outline-variant bg-dark-surface-container px-6 py-3">
+            <div className="flex items-center gap-2">
+              <span className="h-2 w-2 rounded-full bg-live-emerald" aria-hidden="true" />
+              <span className="font-mono text-mono-sm text-dark-primary">
+                GATE SNAPSHOT • {shortCaip(ccdProvenance.network.caipPrefix)}
+              </span>
+            </div>
+            <span
+              role="status"
+              className={`inline-flex items-center gap-1.5 rounded-sm border bg-dark-surface-container-lowest px-2.5 py-0.5 font-mono text-mono-sm ${tone.border} ${tone.text}`}
+            >
+              <span className={`h-1.5 w-1.5 rounded-full ${tone.dot}`} aria-hidden="true" />
+              {scenario.code}
+            </span>
           </div>
-          <span className="inline-flex items-center gap-1.5 text-[12px] text-passed">
-            <span className="h-1.5 w-1.5 rounded-full bg-passed" />
-            IDENTITY_VERIFIED
-          </span>
-        </div>
 
-        <div className="grid gap-0 sm:grid-cols-3 sm:divide-x sm:divide-line">
-          <div className="min-w-0 p-4">
-            <p className="text-[11px] uppercase tracking-[0.08em] text-muted">Identity</p>
-            <p className="mt-1.5 text-[13px] text-primary">Concordium TestNet</p>
-            <p className="mt-1 font-mono text-[11px] text-secondary">
-              CIS-8004 {ccdProvenance.network.cis8004Label}
-            </p>
+          <div className="grid grid-cols-1 border-b border-dark-outline-variant bg-dark-surface-container-lowest sm:grid-cols-3">
+            <div className="flex flex-col gap-1 border-b border-dark-outline-variant px-6 py-3 sm:border-b-0 sm:border-r">
+              <span className="font-mono text-mono-sm text-dark-on-surface-variant">IDENTITY</span>
+              <span className="font-mono text-mono-md text-dark-on-surface">
+                {ccdProvenance.network.nameLabel}
+              </span>
+              <span className="font-mono text-mono-sm text-dark-on-surface-variant">
+                CIS-8004 {ccdProvenance.network.cis8004Label}
+              </span>
+            </div>
+            <div className="flex flex-col gap-1 border-b border-dark-outline-variant px-6 py-3 sm:border-b-0 sm:border-r">
+              <span className="font-mono text-mono-sm text-dark-on-surface-variant">BINDING</span>
+              <span className="font-mono text-mono-md text-dark-on-surface">
+                {agent.binding.namespace}
+              </span>
+              <span className="font-mono text-mono-sm text-dark-on-surface-variant">
+                {agent.binding.keyType}
+              </span>
+            </div>
+            <div className="flex flex-col gap-1 px-6 py-3">
+              <span className="font-mono text-mono-sm text-dark-on-surface-variant">EXECUTION</span>
+              <span className="font-mono text-mono-md text-dark-on-surface">Sepolia 11155111</span>
+              <span className="font-mono text-mono-sm text-dark-on-surface-variant">
+                MandateFleet guardrail
+              </span>
+            </div>
           </div>
-          <div className="min-w-0 border-t border-line p-4 sm:border-t-0">
-            <p className="text-[11px] uppercase tracking-[0.08em] text-muted">Binding</p>
-            <p className="mt-1.5 text-[13px] text-primary">{agent.binding.namespace}</p>
-            <p className="mt-1 font-mono text-[11px] text-secondary">{agent.binding.keyType}</p>
-          </div>
-          <div className="min-w-0 border-t border-line p-4 sm:border-t-0">
-            <p className="text-[11px] uppercase tracking-[0.08em] text-muted">Execution</p>
-            <p className="mt-1.5 text-[13px] text-primary">Sepolia 11155111</p>
-            <p className="mt-1 font-mono text-[11px] text-secondary">MandateFleet guardrail</p>
-          </div>
-        </div>
 
-        <div className="border-t border-line p-4">
-          <p className="text-[11px] text-muted">
-            Agent #{agent.tokenId} · {agent.tokenAddress}
-          </p>
-          <div className="mt-3 grid grid-cols-2 gap-2">
-            {CHECK_LABELS.map((check) => {
-              const passed = agent.checks[check.key];
-              return (
-                <div
-                  key={check.key}
-                  className="flex items-center gap-2 rounded-field border border-line bg-bg px-2.5 py-2 text-[12px]"
-                >
-                  <span
-                    className={`flex h-4 w-4 items-center justify-center rounded-full ${
-                      passed ? "bg-passed/15 text-passed" : "bg-blocked/15 text-blocked"
-                    }`}
-                  >
-                    <Check size={10} strokeWidth={2.5} />
-                  </span>
-                  <span className="text-secondary">{check.label}</span>
+          <div className="flex flex-col gap-4 p-6">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="font-mono text-mono-sm text-dark-on-surface-variant">
+                {scenario.agentLabel.toUpperCase()} · {scenario.tokenAddress}
+              </span>
+              <div role="tablist" aria-label="Recorded gate scenarios">
+                <div className="inline-flex items-center gap-1 rounded border border-dark-outline-variant bg-dark-surface-container-lowest p-1">
+                  {ccdProvenance.scenarios.map((item) => {
+                    const active = item.id === selected;
+                    return (
+                      <button
+                        key={item.id}
+                        role="tab"
+                        type="button"
+                        aria-selected={active}
+                        tabIndex={active ? 0 : -1}
+                        onClick={() => setSelected(item.id)}
+                        className={`rounded-sm px-2.5 py-1 font-label text-label-sm transition-colors duration-state-change ${
+                          active
+                            ? "bg-dark-surface-container-high text-dark-on-surface"
+                            : "text-dark-on-surface-variant hover:text-dark-on-surface"
+                        }`}
+                      >
+                        {tabLabel(item)}
+                      </button>
+                    );
+                  })}
                 </div>
-              );
-            })}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              {STEPS.map((step, index) => {
+                const passed = scenario.checks[step.key];
+                const skipped = !passed && firstFailure >= 0 && index > firstFailure;
+                const status = passed ? "PASS" : skipped ? "SKIPPED" : "FAIL";
+                const statusTone = passed
+                  ? "text-live-emerald"
+                  : skipped
+                    ? "text-dark-outline"
+                    : "text-danger-rose";
+                return (
+                  <div
+                    key={step.key}
+                    className="flex items-center justify-between rounded border border-dark-outline-variant bg-dark-surface-container-lowest px-4 py-3"
+                  >
+                    <span className="font-label text-label-lg text-dark-on-surface">{step.label}</span>
+                    <span className={`font-mono text-mono-sm ${statusTone}`}>{status}</span>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="flex items-center justify-between gap-4 rounded border border-dark-outline-variant bg-dark-surface-container-lowest p-4">
+              <p className="min-w-0 text-body-md text-dark-on-surface-variant">{reason}</p>
+              <span className="shrink-0 font-mono text-mono-sm text-dark-primary">
+                {shortAddress(scenario.signingEvmAddress)}
+              </span>
+            </div>
           </div>
-          <p className="mt-3 text-[11.5px] leading-relaxed text-muted">
-            The identity gate runs first. On failure, swap verification never starts and zero
-            signing calls are made.
-          </p>
+
+          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-dark-outline-variant bg-dark-surface-container-lowest px-6 py-2.5">
+            <span className="font-mono text-mono-sm text-dark-on-surface-variant">
+              FAIL-CLOSED: SWAP VERIFICATION BLOCKED ON IDENTITY FAILURE
+            </span>
+            <span className="font-mono text-mono-sm tabular-nums text-dark-primary">
+              SIGNING CALLS: {scenario.signingCalls}
+            </span>
+          </div>
         </div>
       </div>
     </section>

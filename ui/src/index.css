@@ -4,14 +4,30 @@
 
 :root {
   color-scheme: dark;
-  --bg: #0a0a0b;
-  --surface: #131316;
-  --surface-2: #1a1a1e;
-  --line: rgba(255, 255, 255, 0.08);
-  --text-primary: #e4e4e7;
-  --text-secondary: #a9a9b2;
-  --text-muted: #7d7d87;
-  --accent: #2dd4bf;
+
+  --surface: #13121b;
+  --surface-lowest: #0e0d15;
+  --surface-low: #1c1b23;
+  --surface-container: #201f27;
+  --surface-high: #2a2932;
+  --surface-highest: #35343d;
+  --outline: #928ea0;
+  --outline-variant: #474554;
+
+  --text-primary: #e5e0ed;
+  --text-secondary: #c9c4d7;
+  --text-muted: #928ea0;
+
+  --accent: #7c6bff;
+  --accent-strong: #6d5ae6;
+  --emerald: #10b981;
+  --amber: #f59e0b;
+  --rose: #ef4444;
+
+  --font-display: "Wix Madefor Display", sans-serif;
+  --font-body: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "Source Code Pro", ui-monospace, monospace;
+
   --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
 }
 
@@ -26,9 +42,9 @@ html {
 
 body {
   margin: 0;
-  background: var(--bg);
+  background: var(--surface);
   color: var(--text-primary);
-  font-family: Geist, Inter, system-ui, sans-serif;
+  font-family: var(--font-body);
   font-size: 15px;
   font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
@@ -41,28 +57,40 @@ h3,
 h4 {
   min-width: 0;
   overflow-wrap: break-word;
+  font-family: var(--font-display);
 }
 
 ::selection {
-  background: rgba(45, 212, 191, 0.22);
+  background: rgba(109, 90, 230, 0.45);
+  color: #f9f4ff;
 }
 
 *:focus-visible {
-  outline: 1px solid var(--accent);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+/* 48 × 48 px architectural backdrop, radially masked to the hero. */
+.arch-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(71, 69, 84, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(71, 69, 84, 0.22) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 85% 70% at 50% 18%, #000 40%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 18%, #000 40%, transparent 100%);
 }
 
 /* Quiet, code-like scrollbars. */
 .scroll-thin {
   scrollbar-width: thin;
-  scrollbar-color: #2a2a30 transparent;
+  scrollbar-color: var(--surface-high) transparent;
 }
 .scroll-thin::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 .scroll-thin::-webkit-scrollbar-thumb {
-  background: #2a2a30;
+  background: var(--surface-high);
   border-radius: 999px;
 }
 
@@ -118,45 +146,6 @@ h4 {
   }
 }
 
-.animate-fade-up {
-  animation: fade-up 300ms var(--ease-out) both;
-}
-
-.animate-verdict {
-  animation: verdict-in 200ms ease-out both;
-}
-
-.reason-fade {
-  animation: reason-in 150ms ease-out both;
-}
-
-/* Trace append: 120ms fade + 2px rise. Never jumps. */
-.trace-row {
-  animation: trace-in 120ms ease-out both;
-}
-
-.pipeline-token {
-  position: absolute;
-  left: 0;
-  width: 8px;
-  height: 8px;
-  border-radius: 9999px;
-  background: var(--accent);
-  box-shadow: 0 0 0 4px rgba(45, 212, 191, 0.12);
-  transition: transform 500ms ease-in-out;
-  will-change: transform;
-}
-
-.dot-live {
-  animation: dot-pulse 2.4s ease-in-out infinite;
-}
-
-/* Diff rows: field-level highlight with a 60ms stagger (delay set inline). */
-.diff-row {
-  animation: fade-up 120ms ease-out both;
-}
-
-/* Raw → hardened: the empty array is struck through, the floor types in. */
 @keyframes strike-line {
   from {
     transform: scaleX(0);
@@ -173,6 +162,30 @@ h4 {
   to {
     clip-path: inset(0 0 0 0);
   }
+}
+
+.animate-fade-up {
+  animation: fade-up 300ms var(--ease-out) both;
+}
+
+.animate-verdict {
+  animation: verdict-in 200ms ease-out both;
+}
+
+.reason-fade {
+  animation: reason-in 150ms ease-out both;
+}
+
+.trace-row {
+  animation: trace-in 120ms ease-out both;
+}
+
+.dot-live {
+  animation: dot-pulse 2.4s ease-in-out infinite;
+}
+
+.diff-row {
+  animation: fade-up 120ms ease-out both;
 }
 
 .strike-line {
@@ -195,15 +208,6 @@ h4 {
   animation: type-line 200ms steps(16, end) both;
 }
 
-/* Diagonal hatch: blocked / untrusted regions only. Kept below 7% alpha. */
-.hatch-blocked {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    rgba(248, 113, 113, 0.06) 0 4px,
-    transparent 4px 10px
-  );
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -215,8 +219,5 @@ h4 {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     animation-delay: 0ms !important;
-  }
-  .pipeline-token {
-    transition-duration: 0.001ms !important;
   }
 }

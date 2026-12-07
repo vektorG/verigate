@@ -5,15 +5,15 @@ import type { ProvenanceMeta } from "../lib/captured";
 export type ProvKind = "LIVE" | "RECORDED" | "SIMULATED";
 
 const DOT: Record<ProvKind, string> = {
-  LIVE: "bg-passed",
-  RECORDED: "bg-secondary",
-  SIMULATED: "border border-muted/70 bg-transparent",
+  LIVE: "bg-live-emerald",
+  RECORDED: "bg-dark-outline",
+  SIMULATED: "border border-dark-outline bg-transparent",
 };
 
 const TEXT: Record<ProvKind, string> = {
-  LIVE: "text-passed",
-  RECORDED: "text-secondary",
-  SIMULATED: "text-muted",
+  LIVE: "text-live-emerald",
+  RECORDED: "text-dark-on-surface-variant",
+  SIMULATED: "text-dark-outline",
 };
 
 const WORD: Record<ProvKind, string> = {
@@ -24,7 +24,7 @@ const WORD: Record<ProvKind, string> = {
 
 /**
  * Data-honesty marker: one small dot + one word, once per panel. No border,
- * no icon noise. REAL rows stay green and carry the external-link affordance.
+ * no icon noise. Real rows stay green and carry the external-link affordance.
  */
 export function Prov({
   kind,
@@ -38,7 +38,7 @@ export function Prov({
   const label = typeof meta === "string" ? meta : meta?.sourceFile;
   return (
     <span
-      className={`inline-flex shrink-0 items-center gap-1.5 text-[12px] ${TEXT[kind]}`}
+      className={`inline-flex shrink-0 items-center gap-1.5 font-mono text-mono-sm ${TEXT[kind]}`}
       title={title ?? label}
     >
       <span className={`h-1.5 w-1.5 rounded-full ${DOT[kind]}`} />
@@ -63,8 +63,8 @@ export function CopyButton({ value, label }: { value: string; label?: string }) 
       }}
       className={
         label === undefined
-          ? "inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-field text-muted transition-colors hover:text-primary"
-          : "inline-flex h-6 shrink-0 items-center gap-1 rounded-field px-1.5 text-[11px] text-secondary transition-colors hover:text-primary"
+          ? "inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-sm text-dark-outline transition-colors hover:text-dark-on-surface"
+          : "inline-flex h-6 shrink-0 items-center gap-1 rounded-sm px-1.5 font-mono text-mono-sm text-dark-on-surface-variant transition-colors hover:text-dark-on-surface"
       }
     >
       {copied ? <Check size={11} strokeWidth={2} /> : <Copy size={11} strokeWidth={1.5} />}
@@ -76,7 +76,7 @@ export function CopyButton({ value, label }: { value: string; label?: string }) 
 export function SourceLine({ meta }: { meta?: ProvenanceMeta }) {
   if (!meta) return null;
   return (
-    <p className="mt-1 flex items-center gap-1 text-[11px] text-muted">
+    <p className="mt-1 flex items-center gap-1 font-mono text-mono-sm text-dark-outline">
       <span className="min-w-0 truncate">
         {meta.sourceFile}
         {meta.txHash ? ` · ${shortHash(meta.txHash)}` : ""}
