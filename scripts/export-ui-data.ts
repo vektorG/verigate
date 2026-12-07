@@ -21,12 +21,380 @@ import { verifyUniswapSwap } from "../src/uniswap/verify.js";
 
 const ENS_PATH = "data/ens-evidence.json";
 const UNISWAP_PATH = "data/uniswap-evidence.json";
+const CCD_PATH = "data/ccd-evidence.json";
+const AUDIT_JSON_PATH = "data/audit-article12.json";
+const AUDIT_CSV_PATH = "data/audit-article12.csv";
 const OUT_PATH = "ui/src/data/captured.json";
+const CCD_OUT_PATH = "ui/src/data/ccd-provenance.ts";
 
 type Json = Record<string, any>;
 
 function readJson(path: string): Json {
   return JSON.parse(readFileSync(path, "utf8")) as Json;
+}
+
+function readText(path: string): string {
+  return readFileSync(path, "utf8");
+}
+
+interface CcdTransaction {
+  key: string;
+  label: string;
+  contract: string;
+  receiveName: string;
+  hash: string;
+  ccdscanUrl: string;
+  blockHash: string | null;
+  broadcast: boolean;
+  finalised: boolean;
+  sourceFile: string;
+}
+
+function ccdTransaction(
+  key: string,
+  label: string,
+  contract: string,
+  receiveName: string,
+  raw: Json,
+): CcdTransaction {
+  const hash = raw.transaction_hash;
+  if (typeof hash !== "string" || hash.length === 0) {
+    throw new Error(`Concordium transaction ${key} has no transaction_hash`);
+  }
+  const ccdscanUrl =
+    typeof raw.ccdscan_url === "string"
+      ? raw.ccdscan_url
+      : `https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=${hash}`;
+  const finalization = raw.finalization as Json | null | undefined;
+  return {
+    key,
+    label,
+    contract,
+    receiveName,
+    hash,
+    ccdscanUrl,
+    blockHash:
+      finalization !== null && finalization !== undefined
+        ? String(finalization.blockHash)
+        : null,
+    broadcast: raw.broadcast === true,
+    finalised: finalization !== null && finalization !== undefined,
+    sourceFile: CCD_PATH,
+  };
+}
+
+function scenarioFrom(
+  id: string,
+  title: string,
+  agentLabel: string,
+  tokenId: string,
+  tokenAddress: string | null,
+  input: Json,
+  extra: Json = {},
+): Json {
+  const verdict = input.verdict as Json;
+  const snapshot = verdict.snapshot as Json;
+  return {
+    id,
+    title,
+    agentLabel,
+    tokenId,
+    tokenAddress,
+    signingEvmAddress: input.signing_evm_address,
+    signingCalls: input.signing_calls,
+    allowed: verdict.allowed,
+    code: verdict.code,
+    reasons: verdict.reasons,
+    checks: snapshot.checks,
+    snapshot: {
+      network: snapshot.network,
+      namespace: snapshot.namespace,
+      agentTokenId: snapshot.agentTokenId,
+      tokenAddress: snapshot.tokenAddress,
+      isActive: snapshot.isActive,
+      status: snapshot.status,
+      cardMatch: snapshot.cardMatch,
+      cardOnChainHash: snapshot.cardOnChainHash,
+      cardFetchedHash: snapshot.cardFetchedHash,
+      agentOwnerAccount: snapshot.agentOwnerAccount,
+      badgeValid: snapshot.badgeValid,
+      extensionConformant: snapshot.extensionConformant,
+      verificationPresent: snapshot.verificationPresent,
+      badgeIssues: snapshot.badgeIssues,
+      keyOwner: snapshot.keyOwner,
+      keyStatus: snapshot.keyStatus,
+      externalReferenceTokenId: snapshot.externalReferenceTokenId,
+    },
+    sourceFile: CCD_PATH,
+    ...extra,
+  };
+}
+
+function buildCcdProvenance(ccd: Json, audit: Json, auditCsv: string): Json {
+  const gate = ccd.identity_gate as Json;
+  const agentA = gate.agent_a as Json;
+  const agentB = gate.agent_b as Json;
+  const canary = ccd.canary_agent as Json;
+  const auditAnchor = ccd.audit_anchor as Json;
+
+  const registerReceive =
+    ccd.register.finalization.summary.events[0].receiveName as string;
+  const setUriReceive =
+    ccd.set_agent_uri.finalization.summary.events[0].receiveName as string;
+  const cis8Receive =
+    ccd.cis8_register.finalization.summary.events[0].receiveName as string;
+  const externalReferenceReceive =
+    ccd.set_external_reference.finalization.summary.events[0].receiveName as string;
+  const canaryRegisterReceive =
+    canary.register.finalization?.summary?.events?.[0]?.receiveName ??
+    "CIS-8004.register";
+  const canaryRevokeReceive =
+    canary.revoke.finalization.summary.events[0].receiveName as string;
+  const auditReceive =
+    auditAnchor.finalization.summary.events[0].receiveName as string;
+
+  const transactions: CcdTransaction[] = [
+    ccdTransaction(
+      "register:1834",
+      "Register agent #1834",
+      ccd.contracts.cis8004 as string,
+      registerReceive,
+      ccd.register as Json,
+    ),
+    ccdTransaction(
+      "setAgentURI:1834",
+      "Pin agent card v2 (#1834)",
+      ccd.contracts.cis8004 as string,
+      setUriReceive,
+      ccd.set_agent_uri as Json,
+    ),
+    ccdTransaction(
+      "CIS-8.registerExternalKey:AGENT_A",
+      "Bind AGENT_A key in CIS-8",
+      ccd.contracts.cis8 as string,
+      cis8Receive,
+      ccd.cis8_register as Json,
+    ),
+    ccdTransaction(
+      "CIS-8004.setExternalReference:1834",
+      "Publish CIS-8 reference (#1834)",
+      ccd.contracts.cis8004 as string,
+      externalReferenceReceive,
+      ccd.set_external_reference as Json,
+    ),
+    ccdTransaction(
+      "register:1979",
+      "Register canary agent #1979",
+      ccd.contracts.cis8004 as string,
+      canaryRegisterReceive,
+      canary.register as Json,
+    ),
+    ccdTransaction(
+      "revoke:1979",
+      "Revoke canary #1979",
+      ccd.contracts.cis8004 as string,
+      canaryRevokeReceive,
+      canary.revoke as Json,
+    ),
+    ccdTransaction(
+      "setMetadata:audit",
+      "Anchor Article 12 Merkle root",
+      auditAnchor.contract as string,
+      auditReceive,
+      auditAnchor as Json,
+    ),
+  ];
+
+  if (transactions.length !== 7) {
+    throw new Error(`expected 7 Concordium transactions, got ${transactions.length}`);
+  }
+
+  const scenarios: Json[] = [
+    scenarioFrom(
+      "authorized",
+      "Authorized",
+      "AGENT_A → #1834",
+      gate.agent_token_id as string,
+      agentA.verdict.snapshot.tokenAddress,
+      agentA,
+      { proceedsToVerifier: true },
+    ),
+    scenarioFrom(
+      "unbound",
+      "Unbound key",
+      "AGENT_B → #1834",
+      gate.agent_token_id as string,
+      agentB.verdict.snapshot.tokenAddress,
+      agentB,
+      { proceedsToVerifier: false },
+    ),
+    scenarioFrom(
+      "revoked",
+      "Revoked identity",
+      "Canary #1979",
+      canary.token_id as string,
+      canary.token_address,
+      canary,
+      {
+        proceedsToVerifier: false,
+        revokeTx: {
+          hash: canary.revoke.transaction_hash,
+          ccdscanUrl: canary.revoke.ccdscan_url,
+        },
+      },
+    ),
+  ];
+
+  return {
+    generatedAt: new Date().toISOString(),
+    sources: {
+      evidence: {
+        sourceFile: CCD_PATH,
+        capturedAt: (ccd.verification.checked_at_utc as string) ?? gate.checked_at_utc,
+      },
+      auditJson: {
+        sourceFile: AUDIT_JSON_PATH,
+        capturedAt: audit.generatedAt as string,
+      },
+      auditCsv: {
+        sourceFile: AUDIT_CSV_PATH,
+        capturedAt: audit.generatedAt as string,
+      },
+    },
+    network: {
+      name: ccd.network as string,
+      nameLabel: "Concordium TestNet",
+      cis8004: ccd.contracts.cis8004 as string,
+      cis8004Label: (ccd.contracts.cis8004 as string).replace(".", ","),
+      cis8: ccd.contracts.cis8 as string,
+      cis8Label: (ccd.contracts.cis8 as string).replace(".", ","),
+      caipPrefix: ccd.caip_prefix as string,
+      genesisHash: ccd.genesis_hash as string,
+      grpcEndpoint: "https://grpc.testnet.concordium.com:20000",
+      explorerBase: "https://testnet.ccdscan.io",
+    },
+    primaryAgent: {
+      tokenId: ccd.agent.token_id as string,
+      tokenAddress: ccd.agent.token_address as string,
+      status: ccd.verification.status as string,
+      ownerAccount: ccd.agent.owner_account as string,
+      card: {
+        path: ccd.card_v2.path as string,
+        url: ccd.set_agent_uri.agent_uri as string,
+        sha256: ccd.card_v2.sha256 as string,
+        bytes: ccd.card_v2.bytes as number,
+        x402Support: ccd.card_v2.x402Support as boolean,
+        active: ccd.card_v2.active as boolean,
+        caipPrefix: ccd.card_v2.caip_prefix as string,
+        caipCheck: ccd.card_v2.caip_check as string,
+      },
+      badge: {
+        badgeValid: ccd.verification.badge_valid as boolean,
+        extensionConformant: ccd.verification.extension_conformant as boolean,
+        verificationPresent: ccd.verification.verification_present as boolean,
+        issues: ccd.verification.issues as string[],
+      },
+      binding: {
+        namespace: ccd.cis8_register.external_key.namespace as string,
+        keyType: ccd.cis8_register.external_key.key_type as string,
+        signingEvmAddress: agentA.signing_evm_address as string,
+        publicKeyHex: ccd.cis8_register.external_key.public_key_hex as string,
+        canonicalSha256: ccd.cis8_register.canonical_sha256 as string,
+        ownerAccount: ccd.verification.cis8_owner as string,
+        status: ccd.verification.cis8_status as string,
+        externalReferenceTokenId: ccd.verification.external_reference_token_id as string,
+      },
+      checks: agentA.verdict.snapshot.checks,
+      mandateHash: audit.entries[0].mandateHash as string,
+    },
+    canaryAgent: {
+      tokenId: canary.token_id as string,
+      tokenAddress: canary.token_address as string,
+      ownerAccount: canary.owner_account as string,
+      statusBefore: canary.status_before as string,
+      statusAfter: canary.status_after as string,
+      register: ccdTransaction(
+        "register:1979",
+        "Register canary #1979",
+        ccd.contracts.cis8004 as string,
+        canaryRegisterReceive,
+        canary.register as Json,
+      ),
+      revoke: ccdTransaction(
+        "revoke:1979",
+        "Revoke canary #1979",
+        ccd.contracts.cis8004 as string,
+        canaryRevokeReceive,
+        canary.revoke as Json,
+      ),
+      signingEvmAddress: canary.signing_evm_address as string,
+      signingCalls: canary.signing_calls as number,
+      verdict: {
+        allowed: canary.verdict.allowed as boolean,
+        code: canary.verdict.code as string,
+        reasons: canary.verdict.reasons as string[],
+      },
+      primaryAgentStatus: canary.primary_agent_1834_status as string,
+    },
+    transactions,
+    scenarios,
+    audit: {
+      regulation: audit.regulation as string,
+      generatedAt: audit.generatedAt as string,
+      entryCount: audit.entryCount as number,
+      merkleRoot: audit.merkleRoot as string,
+      anchor: {
+        contract: audit.anchor.contract as string,
+        tokenId: audit.anchor.tokenId as string,
+        metadataKey: audit.anchor.metadataKey as string,
+        txHash: audit.anchor.txHash as string,
+        ccdscanUrl: audit.anchor.ccdscanUrl as string,
+        readbackStatus: auditAnchor.readback_match === true ? "MATCH" : "MISMATCH",
+        readbackValue: auditAnchor.get_metadata_readback.value_text as string,
+      },
+      entries: (audit.entries as Json[]).map((entry) => ({
+        id: entry.id,
+        timestamp: entry.timestamp,
+        agentTokenId: entry.agentTokenId,
+        tokenAddress: entry.tokenAddress,
+        concordiumOwner: entry.concordiumOwner,
+        namespace: entry.namespace,
+        signingEvmAddress: entry.signingEvmAddress,
+        mandateHash: entry.mandateHash,
+        identityVerdictCode: entry.identityVerdictCode,
+        identityAllowed: entry.identityAllowed,
+        signingCalls: entry.signingCalls,
+        txHash: entry.txHash,
+        entryHash: entry.entryHash,
+      })),
+      rawJson: readText(AUDIT_JSON_PATH),
+      rawCsv: auditCsv,
+    },
+    links: {
+      demo: "https://vektorg.github.io/verigate/",
+      cardV2: ccd.set_agent_uri.agent_uri as string,
+      agentCard: "https://vektorg.github.io/verigate/cards/v2.json",
+      github: "https://github.com/vektorG/verigate",
+      ccdscanTx: "https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=",
+      etherscanTx: "https://sepolia.etherscan.io/tx/",
+    },
+  };
+}
+
+function writeCcdProvenance(provenance: Json): void {
+  const body = [
+    "// AUTO-GENERATED by scripts/export-ui-data.ts — do not edit by hand.",
+    `// Sources: ${CCD_PATH}, ${AUDIT_JSON_PATH}, ${AUDIT_CSV_PATH}`,
+    "// Re-run `npm run export:ui` after changing evidence.",
+    "",
+    `export const ccdProvenance = ${JSON.stringify(provenance, null, 2)};`,
+    "",
+    "export type CcdProvenance = typeof ccdProvenance;",
+    "",
+  ].join("\n");
+  mkdirSync(dirname(CCD_OUT_PATH), { recursive: true });
+  writeFileSync(CCD_OUT_PATH, body);
+  console.log(`wrote ${CCD_OUT_PATH}`);
 }
 
 function jsonify(value: unknown): any {
@@ -153,6 +521,9 @@ function attackLabel(id: string): string {
 async function main(): Promise<void> {
   const ens = readJson(ENS_PATH);
   const uni = readJson(UNISWAP_PATH);
+  const ccd = readJson(CCD_PATH);
+  const audit = readJson(AUDIT_JSON_PATH);
+  const auditCsv = readText(AUDIT_CSV_PATH);
   const p = uni.patch2b as Json;
   if (p === undefined) throw new Error("uniswap evidence has no patch2b section");
 
@@ -383,7 +754,7 @@ async function main(): Promise<void> {
     transactions: [...transactions, ...permitTxs],
     agentTxs,
     links: {
-      github: "https://github.com/vektorG/mandate-fleet",
+      github: "https://github.com/vektorG/verigate",
       explorerTx: "https://sepolia.etherscan.io/tx/",
       explorerAddress: "https://sepolia.etherscan.io/address/",
     },
@@ -392,6 +763,16 @@ async function main(): Promise<void> {
   mkdirSync(dirname(OUT_PATH), { recursive: true });
   writeFileSync(OUT_PATH, `${JSON.stringify(captured, null, 2)}\n`);
   console.log(`wrote ${OUT_PATH}`);
+
+  const ccdProvenance = buildCcdProvenance(ccd, audit, auditCsv);
+  writeCcdProvenance(ccdProvenance);
+  console.log(
+    `ccd: agent=#${ccdProvenance.primaryAgent.tokenId} ` +
+      `txs=${(ccdProvenance.transactions as Json[]).length} ` +
+      `scenarios=${(ccdProvenance.scenarios as Json[]).length} ` +
+      `auditEntries=${ccdProvenance.audit.entryCount} ` +
+      `root=${ccdProvenance.audit.merkleRoot}`,
+  );
   console.log(
     `raw=${rawVerdict.code} hardened=ok attacks=${attacks.length} hashes=${new Set(
       JSON.stringify(captured).match(/0x[0-9a-fA-F]{64}/g) ?? [],
