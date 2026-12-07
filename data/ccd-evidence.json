@@ -398,5 +398,170 @@
     },
     "agent_1834_status": "Active",
     "revoke_broadcast": false
+  },
+  "canary_agent": {
+    "purpose": "TASK-02 live Revoke -> IDENTITY_REVOKED proof; primary agent 1834 is untouched",
+    "token_id": "1979",
+    "token_address": "JyP9XR6yuRdZNpXqrUJpy",
+    "owner_account": "3zPcrWdCByHSw2CS2DGHco4LTkgNvw4jtdNtit4Sk6sKXjev1E",
+    "status_before": "Active",
+    "register": {
+      "transaction_hash": "3dcc48c67195acb9b36e44c9d3fc803d9b0ff53b490ae76a93eee3daf3602b9a",
+      "ccdscan_url": "https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=3dcc48c67195acb9b36e44c9d3fc803d9b0ff53b490ae76a93eee3daf3602b9a",
+      "finalization": null,
+      "broadcast": true
+    },
+    "primary_agent_1834_token_id": "1834",
+    "checked_at_utc": "2026-12-07T17:27:59.570Z",
+    "status_after": "Revoked",
+    "revoke": {
+      "transaction_hash": "0271c3ebb1b189851e023584e5bf4321d7df4c3b9dea66cef28e1a3278c1f91b",
+      "ccdscan_url": "https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=0271c3ebb1b189851e023584e5bf4321d7df4c3b9dea66cef28e1a3278c1f91b",
+      "resumed": true,
+      "broadcast": true,
+      "finalization": {
+        "blockHash": "801986a44b6e20f5536994ce03805536203865afb5af222986721b03afc17e14",
+        "summary": {
+          "index": "0",
+          "energyCost": {
+            "value": "2022",
+            "__type": "ccd_energy"
+          },
+          "hash": "0271c3ebb1b189851e023584e5bf4321d7df4c3b9dea66cef28e1a3278c1f91b",
+          "type": "accountTransaction",
+          "cost": "21876360",
+          "sender": "3zPcrWdCByHSw2CS2DGHco4LTkgNvw4jtdNtit4Sk6sKXjev1E",
+          "transactionType": "update",
+          "events": [
+            {
+              "tag": "Updated",
+              "contractVersion": 1,
+              "address": {
+                "index": "12802",
+                "subindex": "0",
+                "__type": "ccd_contract_address"
+              },
+              "instigator": {
+                "type": "AddressAccount",
+                "address": "3zPcrWdCByHSw2CS2DGHco4LTkgNvw4jtdNtit4Sk6sKXjev1E"
+              },
+              "amount": "0",
+              "message": "08bb0700000000000001560000005665726947617465205441534b2d303220646973706f7361626c652063616e6172793a2070726f7665204944454e544954595f5245564f4b454420776974686f757420746f756368696e67206167656e742031383334",
+              "receiveName": "CIS-8004.revoke",
+              "events": [
+                "f408bb0700000000000089b4009fe702a95587c5c3a9ae584983a23e03b2f0beab32556fa73a2506ff2c01560000005665726947617465205441534b2d303220646973706f7361626c652063616e6172793a2070726f7665204944454e544954595f5245564f4b454420776974686f757420746f756368696e67206167656e74203138333439598a51a2010000"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "signing_evm_address": "0x55e6b3638fF4191dC5824120103Ebe90aA2388f6",
+    "signing_calls": 0,
+    "verdict": {
+      "allowed": false,
+      "code": "IDENTITY_REVOKED",
+      "reasons": [
+        "is_active(1979) returned active=false status=Revoked"
+      ],
+      "snapshot": {
+        "network": "testnet",
+        "namespace": "eip155:11155111",
+        "agentTokenId": "1979",
+        "signingEvmAddress": "0x55e6b3638fF4191dC5824120103Ebe90aA2388f6",
+        "signingPublicKeyHex": "0498cfe970a70b264a31627e86a077409cc6078da8ec5f1db50e53850f1aa75bbd40d0f2dbaca4de928115609ed00dace9893f3a43e382a456d2b7f026d059a761",
+        "isActive": false,
+        "status": "Revoked",
+        "cardMatch": null,
+        "cardOnChainHash": null,
+        "cardFetchedHash": null,
+        "tokenAddress": null,
+        "agentOwnerAccount": null,
+        "badgeValid": null,
+        "extensionConformant": null,
+        "verificationPresent": null,
+        "badgeIssues": [],
+        "keyOwner": null,
+        "keyStatus": null,
+        "externalReferenceTokenId": null,
+        "checks": {
+          "active": false,
+          "card": false,
+          "badge": false,
+          "binding": false
+        }
+      }
+    },
+    "primary_agent_1834_status": "Active",
+    "balance_after": {
+      "ccd": "19849.066799",
+      "micro_ccd": "19849066799",
+      "nonce": "7"
+    }
+  },
+  "audit_anchor": {
+    "anchored_at_utc": "2026-12-07T17:33:17.299Z",
+    "regulation": "EU AI Act Article 12",
+    "contract": "12802,0",
+    "agent_token_id": "1834",
+    "metadata_key": "verigate.audit.merkle_root",
+    "merkle_root": "8ae3026ec58342371d41816263a514257fc3ad57ee235cc42757e4bb01fe3ffc",
+    "metadata_value_hex": "38616533303236656335383334323337316434313831363236336135313432353766633361643537656532333563633432373537653462623031666533666663",
+    "metadata_value_encoding": "utf8-ascii-hex",
+    "entry_count": 3,
+    "transaction_hash": "c1cf683406da24670fc252bee43f7414652a6dbbb02c66b842cd0c6f340e3b41",
+    "ccdscan_url": "https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=c1cf683406da24670fc252bee43f7414652a6dbbb02c66b842cd0c6f340e3b41",
+    "nonce": "8",
+    "expires_at_unix": "1796665080",
+    "suggested_energy": 30000,
+    "estimated_fee_micro_ccd": "327993923",
+    "finalization": {
+      "blockHash": "64d5754fd898eb5a1d84003f8d695451c4bf43ab9c94e0830fc219e23313d376",
+      "summary": {
+        "index": "0",
+        "energyCost": {
+          "value": "2185",
+          "__type": "ccd_energy"
+        },
+        "hash": "c1cf683406da24670fc252bee43f7414652a6dbbb02c66b842cd0c6f340e3b41",
+        "type": "accountTransaction",
+        "cost": "23639884",
+        "sender": "3zPcrWdCByHSw2CS2DGHco4LTkgNvw4jtdNtit4Sk6sKXjev1E",
+        "transactionType": "update",
+        "events": [
+          {
+            "tag": "Updated",
+            "contractVersion": 1,
+            "address": {
+              "index": "12802",
+              "subindex": "0",
+              "__type": "ccd_contract_address"
+            },
+            "instigator": {
+              "type": "AddressAccount",
+              "address": "3zPcrWdCByHSw2CS2DGHco4LTkgNvw4jtdNtit4Sk6sKXjev1E"
+            },
+            "amount": "0",
+            "message": "082a070000000000001a00000076657269676174652e61756469742e6d65726b6c655f726f6f744000000038616533303236656335383334323337316434313831363236336135313432353766633361643537656532333563633432373537653462623031666533666663",
+            "receiveName": "CIS-8004.setMetadata",
+            "events": [
+              "f3082a070000000000001a00000076657269676174652e61756469742e6d65726b6c655f726f6f74400000003861653330323665633538333432333731643431383136323633613531343235376663336164353765653233356363343237353765346262303166653366666329089151a2010000"
+            ]
+          }
+        ]
+      }
+    },
+    "get_metadata_readback": {
+      "value_hex": "38616533303236656335383334323337316434313831363236336135313432353766633361643537656532333563633432373537653462623031666533666663",
+      "value_text": "8ae3026ec58342371d41816263a514257fc3ad57ee235cc42757e4bb01fe3ffc"
+    },
+    "readback_match": true,
+    "audit_json": "data/audit-article12.json",
+    "audit_csv": "data/audit-article12.csv",
+    "balance_after": {
+      "ccd": "19815.85195",
+      "micro_ccd": "19815851950",
+      "nonce": "9"
+    }
   }
 }
