@@ -241,5 +241,22 @@ export async function awaitFinalization(
     throw new Error("transaction hash must be 32 bytes of hex");
   }
   const hash = TransactionHash.fromHexString(normalised);
-  return client.waitForTransactionFinalization(hash, timeoutMs);
+  // A just-submitted transaction can briefly be unknown to the node. Polling
+  // again is safe: this function never re-submits anything.
+  const deadline = Date.now() + timeoutMs;
+  let lastError: unknown;
+  for (;;) {
+    const remaining = deadline - Date.now();
+    if (remaining <= 0) {
+      throw lastError ?? new Error(`transaction ${normalised} did not finalise in time`);
+    }
+    try {
+      return await client.waitForTransactionFinalization(hash, remaining);
+    } catch (error) {
+      lastError = error;
+      const message = error instanceof Error ? error.message : String(error);
+      if (!/transaction not found/i.test(message)) throw error;
+      await new Promise((resolve) => setTimeout(resolve, Math.min(5_000, remaining)));
+    }
+  }
 }

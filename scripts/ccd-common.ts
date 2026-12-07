@@ -93,6 +93,7 @@ export async function submitBuiltPayload(
   runtime: Runtime,
   payload: BuiltPayload,
   broadcast: boolean,
+  onSubmitted?: (transactionHash: string, summary: SubmitSummary) => void | Promise<void>,
 ): Promise<SubmitSummary> {
   const summary: SubmitSummary = {
     broadcast,
@@ -125,6 +126,7 @@ export async function submitBuiltPayload(
   if (broadcast) {
     summary.transaction_hash = await submitPreparedTransaction(runtime.client, prepared);
     console.log(`submitted: ${summary.transaction_hash}`);
+    if (onSubmitted) await onSubmitted(summary.transaction_hash, summary);
     summary.finalization = await awaitFinalization(runtime.client, summary.transaction_hash);
     console.log(JSON.stringify({ finalized: jsonSafe(summary.finalization) }, null, 2));
   } else {

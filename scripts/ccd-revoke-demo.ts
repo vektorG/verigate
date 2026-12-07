@@ -24,7 +24,7 @@ import {
   type IdentityGateResult,
 } from "../src/ccd/gate.js";
 import { buildRegister, buildRevoke } from "../src/ccd/registry.js";
-import { readAccountSummary } from "../src/ccd/wallet.js";
+import { awaitFinalization, readAccountSummary } from "../src/ccd/wallet.js";
 import {
   argValue,
   hasFlag,
@@ -63,7 +63,12 @@ async function ownedAgents(runtime: Runtime): Promise<OwnedAgent[]> {
     owner_account: runtime.account,
     limit: 500,
   });
-  return Array.isArray(result) ? (result as OwnedAgent[]) : [];
+  if (Array.isArray(result)) return result as OwnedAgent[];
+  if (result && typeof result === "object") {
+    const agents = (result as { agents?: unknown }).agents;
+    if (Array.isArray(agents)) return agents as OwnedAgent[];
+  }
+  return [];
 }
 
 async function waitForNewAgent(
@@ -106,6 +111,7 @@ async function main(): Promise<void> {
   const runtime = loadRuntime();
   const broadcast = hasFlag("--broadcast");
   const explicitTokenId = argValue("--token-id")?.trim();
+  const explicitRegisterTx = argValue("--register-tx")?.trim().replace(/^0x/i, "");
 
   console.log("=== TASK-02 live revoke proof (disposable canary) ===");
   console.log(`network: ${runtime.network}`);
@@ -133,6 +139,13 @@ async function main(): Promise<void> {
     tokenId = explicitTokenId;
     assertNotPrimary(tokenId);
     tokenAddress = await tokenAddressOf(runtime, tokenId);
+    if (explicitRegisterTx !== undefined) {
+      if (!/^[0-9a-f]{64}$/.test(explicitRegisterTx)) {
+        throw new Error("--register-tx must be a 32-byte transaction hash");
+      }
+      registerTx = explicitRegisterTx;
+      registerFinalization = await awaitFinalization(runtime.client, explicitRegisterTx);
+    }
     console.log(`idempotency: reusing canary token_id ${tokenId}; no register broadcast`);
   } else {
     const payload = await buildRegister(runtime.mcp, {
@@ -161,10 +174,14 @@ async function main(): Promise<void> {
     console.log(`canary token_address: ${tokenAddress}`);
   }
 
+  const resumeRevokeTx = argValue("--revoke-tx")?.trim().replace(/^0x/i, "");
   const activeBefore = await isActive(runtime, tokenId);
   console.log(`is_active(${tokenId}) before: ${JSON.stringify(activeBefore)}`);
-  if (activeBefore.active !== true) {
+  if (activeBefore.active !== true && resumeRevokeTx === undefined) {
     throw new Error(`canary ${tokenId} is not Active before revoke`);
+  }
+  if (activeBefore.active !== true) {
+    console.log("idempotency: canary is already revoked; resuming by --revoke-tx");
   }
 
   // Persist the canary identity before the destructive step.
@@ -175,7 +192,8 @@ async function main(): Promise<void> {
       token_id: tokenId,
       token_address: tokenAddress,
       owner_account: runtime.account,
-      status_before: activeBefore.status ?? "Active",
+      status_before:
+        resumeRevokeTx !== undefined ? "Active" : activeBefore.status ?? "Active",
       register: registerTx
         ? {
             transaction_hash: registerTx,
@@ -191,15 +209,63 @@ async function main(): Promise<void> {
     writeEvidence(evidence);
   }
 
-  assertNotPrimary(tokenId);
-  const revokePayload = await buildRevoke(runtime.mcp, {
-    sender: runtime.account,
-    tokenId,
-    reason: "VeriGate TASK-02 disposable canary: prove IDENTITY_REVOKED without touching agent 1834",
-  });
-  const revokeSummary = await submitBuiltPayload(runtime, revokePayload, true);
-  const revokeTx = revokeSummary.transaction_hash;
-  if (!revokeTx) throw new Error("canary revoke returned no tx hash");
+  let revokeTx: string;
+  let revokeMeta: Record<string, unknown>;
+  if (resumeRevokeTx !== undefined) {
+    if (!/^[0-9a-f]{64}$/.test(resumeRevokeTx)) {
+      throw new Error("--revoke-tx must be a 32-byte transaction hash");
+    }
+    revokeTx = resumeRevokeTx;
+    console.log(`idempotency: resuming canary revoke tx ${revokeTx}; no new revoke broadcast`);
+    const finalization = await awaitFinalization(runtime.client, revokeTx);
+    revokeMeta = {
+      transaction_hash: revokeTx,
+      ccdscan_url: ccdscanUrl(revokeTx),
+      resumed: true,
+      broadcast: true,
+      finalization: jsonSafe(finalization),
+    };
+  } else {
+    assertNotPrimary(tokenId);
+    const revokePayload = await buildRevoke(runtime.mcp, {
+      sender: runtime.account,
+      tokenId,
+      reason:
+        "VeriGate TASK-02 disposable canary: prove IDENTITY_REVOKED without touching agent 1834",
+    });
+    const revokeSummary = await submitBuiltPayload(
+      runtime,
+      revokePayload,
+      true,
+      (transactionHash) => {
+        // Persist the hash immediately so a finalisation race can be resumed.
+        const current = readEvidence();
+        const canary = (current[EVIDENCE_KEY] ?? {}) as Record<string, unknown>;
+        current[EVIDENCE_KEY] = {
+          ...canary,
+          revoke: {
+            transaction_hash: transactionHash,
+            ccdscan_url: ccdscanUrl(transactionHash),
+            broadcast: true,
+          },
+        };
+        writeEvidence(current);
+      },
+    );
+    const submitted = revokeSummary.transaction_hash;
+    if (!submitted) throw new Error("canary revoke returned no tx hash");
+    revokeTx = submitted;
+    revokeMeta = {
+      transaction_hash: revokeTx,
+      ccdscan_url: ccdscanUrl(revokeTx),
+      nonce: revokeSummary.nonce,
+      expires_at_unix: revokeSummary.expires_at_unix,
+      suggested_energy: revokeSummary.suggested_energy,
+      estimated_fee_micro_ccd: revokeSummary.estimated_fee_micro_ccd,
+      broadcast: true,
+      finalization: jsonSafe(revokeSummary.finalization),
+    };
+  }
   console.log(`canary revoke tx: ${revokeTx}`);
   console.log(`canary revoke ccdscan: ${ccdscanUrl(revokeTx)}`);
 
@@ -248,16 +314,7 @@ async function main(): Promise<void> {
     ...existing,
     checked_at_utc: new Date().toISOString(),
     status_after: activeAfter.status ?? "Revoked",
-    revoke: {
-      transaction_hash: revokeTx,
-      ccdscan_url: ccdscanUrl(revokeTx),
-      nonce: revokeSummary.nonce,
-      expires_at_unix: revokeSummary.expires_at_unix,
-      suggested_energy: revokeSummary.suggested_energy,
-      estimated_fee_micro_ccd: revokeSummary.estimated_fee_micro_ccd,
-      broadcast: true,
-      finalization: jsonSafe(revokeSummary.finalization),
-    },
+    revoke: revokeMeta,
     signing_evm_address: account.address,
     signing_calls: signingCalls,
     verdict,

@@ -156,7 +156,18 @@ function buildEntries(evidence: Record<string, unknown>): AuditEntry[] {
       {
         signing_evm_address: canary.signing_evm_address ?? identity.agent_a.signing_evm_address,
         signing_calls: canary.signing_calls ?? 0,
-        verdict: canary.verdict,
+        verdict: {
+          ...canary.verdict,
+          snapshot: {
+            ...canary.verdict.snapshot,
+            // The gate short-circuits at is_active for a revoked agent, so the
+            // live evidence stores the known owner/token separately.
+            agentOwnerAccount:
+              canary.verdict.snapshot.agentOwnerAccount ?? canary.owner_account ?? null,
+            tokenAddress:
+              canary.verdict.snapshot.tokenAddress ?? canary.token_address ?? agentAToken,
+          },
+        },
       },
       canary.revoke.transaction_hash,
     ),
@@ -217,11 +228,16 @@ async function main(): Promise<void> {
   console.log(`wrote ${JSON_PATH}`);
   console.log(`wrote ${CSV_PATH}`);
 
+  // The live contract rejects raw non-UTF-8 bytes with `InvalidMetadata` (-7208),
+  // so the 64-char hex root is stored as UTF-8 ASCII bytes. `get_metadata`
+  // returns those bytes hex-encoded; decoding them yields the root exactly.
+  const valueHex = Buffer.from(merkleRoot, "utf8").toString("hex");
+  console.log(`metadata value (UTF-8 root, value_hex): ${valueHex}`);
   const payload = await buildSetMetadata(runtime.mcp, {
     sender: runtime.account,
     tokenId: PRIMARY_TOKEN_ID,
     key: METADATA_KEY,
-    valueHex: merkleRoot,
+    valueHex,
   });
   const summary = await submitBuiltPayload(runtime, payload, broadcast);
   if (!broadcast) {
@@ -252,17 +268,26 @@ async function main(): Promise<void> {
   console.log(JSON.stringify(readback, null, 2));
 
   const onChainHex = readbackHex(readback);
+  const decodedReadback =
+    onChainHex === null ? null : Buffer.from(onChainHex, "hex").toString("utf8");
   const readbackMatches =
     onChainHex === merkleRoot ||
+    decodedReadback === merkleRoot ||
     JSON.stringify(readback).toLowerCase().includes(merkleRoot.toLowerCase());
   if (!readbackMatches) {
     throw new Error(
       `on-chain metadata does not match local root; on-chain=${String(
         onChainHex,
-      )} local=${merkleRoot}`,
+      )} decoded=${String(decodedReadback)} local=${merkleRoot}`,
     );
   }
-  console.log(`get_metadata readback match: ${onChainHex === merkleRoot ? "MATCH" : "MATCH (embedded)"}`);
+  console.log(
+    `get_metadata readback match: ${
+      onChainHex === merkleRoot || decodedReadback === merkleRoot
+        ? "MATCH"
+        : "MATCH (embedded)"
+    }`,
+  );
 
   const balance = await readAccountSummary(runtime.client, runtime.account);
   console.log(
@@ -277,6 +302,8 @@ async function main(): Promise<void> {
     agent_token_id: PRIMARY_TOKEN_ID,
     metadata_key: METADATA_KEY,
     merkle_root: merkleRoot,
+    metadata_value_hex: valueHex,
+    metadata_value_encoding: "utf8-ascii-hex",
     entry_count: entries.length,
     transaction_hash: txHash,
     ccdscan_url: ccdscanUrl(txHash),
