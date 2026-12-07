@@ -1,6 +1,6 @@
 # VeriGate — Concordium identity & accountability gate for agent swaps
 
-[Live demo](https://vektorg.github.io/verigate/) · Sepolia `11155111` + Concordium Testnet · [specs/DECISIONS.md](specs/DECISIONS.md)
+[Live console](https://vektorg.github.io/verigate/) · [Hosted agent card](https://vektorg.github.io/verigate/cards/v2.json) · Sepolia `11155111` + Concordium TestNet · [specs/DECISIONS.md](specs/DECISIONS.md)
 
 VeriGate is a fail-closed pre-sign gate for autonomous agents. Before an EVM swap can be signed, VeriGate proves that the agent's Concordium identity is **Active**, that its off-chain card matches the on-chain hash, that its badge is valid, and that the EVM signing key is bound to the agent through CIS-8. Only then does the inherited MandateFleet calldata guardrail verify the executable payload against the owner's signed mandate. The live console is read-only — no keys, no signing, no broadcast.
 
@@ -69,10 +69,18 @@ On the recorded Sepolia route, the Uniswap Trading API returned `minHopPriceX36:
 | Permit2 approvals are correct and separate | `USDC.approve(Permit2)` tx `0x1931d7f1f4880145f0695511724e7e07da1a94cfc18e1a791b4dc8e6587af6d0`; `Permit2.approve(USDC, UR)` tx `0xf3a08da2cad67b012bd21eedb0fa31ac6afde17e1842c8fa7526709f446ee9ae`. |
 | ENSIP-28 consent is valid for AGENT_B | `tests/consent.test.ts`; live UI **Fleet** tab; `scripts/ens-verify.ts`. |
 | Per-name resolver isolation is real | Phase A success tx `0xb41cdcfe287b07e7a50c69a919696ee29b54f474f58d7974048131c38e5fc141`; Phase B revert tx `0x9f87e2a9f9fcc288eede9eed9fcc02534076c8f2920d3e2547eb4a0fff24b2e2`; live UI **Evidence** tab. |
+| Agent `#1834` is `Active` on Concordium TestNet | `data/ccd-evidence.json` (`verification.status`); live UI **Identity Gate**. |
+| The served card hash matches the on-chain hash | Card v2 SHA-256 `02a05ed1121de36d713b448b404bcd955bcb83371caf66e44df03e2d4ec3d741`; `verify_agent_card` result in `data/ccd-evidence.json`; live UI **Identity Gate** → **Card SHA-256**. |
+| The Concordium badge is valid with zero issues | `badge_valid`, `extension_conformant`, `verification_present`, `issues: []` in `data/ccd-evidence.json`. |
+| The EVM key is bound to the agent through CIS-8 | `AGENT_A 0x55e6…88f6` on `eip155:11155111` → Concordium owner `3zPcrW…jev1E`; CIS-8 register tx [`c0ae18cd…`](https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=c0ae18cdfbe4fd0c2454e01b7583abe58a9b3985ec031e23ebd363e9c117f0) (the full hash is read from `data/ccd-evidence.json`). |
+| An unbound key is blocked before signing | `tests/ccd/gate.test.ts`; live UI **Identity Gate** → **Unbound key** → `KEY_NOT_BOUND`, signing calls `0`. |
+| A revoked identity is blocked before signing | Canary `#1979` was revoked live in tx [`0271c3eb…`](https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=0271c3ebb1b189851e023584e5bf4321d7df4c3b9dea66cef28e1a3278c1f91b); live UI **Identity Gate** → **Revoked identity** → `IDENTITY_REVOKED`, signing calls `0`. |
+| The Article 12 journal is anchored on-chain | Merkle root `8ae3026ec58342371d41816263a514257fc3ad57ee235cc42757e4bb01fe3ffc`; `setMetadata` tx [`c1cf6834…`](https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=c1cf683406da24670fc252bee43f7414652a6dbbb02c66b842cd0c6f340e3b41) at `12802,0`, key `verigate.audit.merkle_root`; readback `MATCH`; live UI **Audit (Art. 12)**. |
+| Every console value traces to a committed evidence file | `scripts/export-ui-data.ts` generates `ui/src/data/ccd-provenance.ts`; `ui/tests/provenance.test.ts` asserts it matches `data/ccd-evidence.json` and `data/audit-article12.json`. |
 
 ## Engineering
 
-`192 tests · 264 differential comparisons vs official @uniswap/universal-router-sdk (V2_1_2) · 0 mismatches`
+`212 tests · 264 differential comparisons vs official @uniswap/universal-router-sdk (V2_1_2) · 0 mismatches`
 
 The runtime uses one pure-viem decoder shared by the backend and the browser through [`src/browser.ts`](https://github.com/vektorG/mandate-fleet/blob/55b1eb27950f9544548ebc0b6424db39360e426b/src/browser.ts#L1-L50). The official `@uniswap/universal-router-sdk` is enforced only as a CI parity reference in [`tests/decoder-parity.node.test.ts`](https://github.com/vektorG/mandate-fleet/blob/55b1eb27950f9544548ebc0b6424db39360e426b/tests/decoder-parity.node.test.ts#L518-L577); it is never imported by `ui/` and never bundled into browser `dist`. `scripts/scan-ui-build.mjs` rejects the SDK module in the build and fails on any private key, API key, `node:fs`, `node:module`, or `createRequire` reference.
 
@@ -89,7 +97,7 @@ npx tsx scripts/readiness.ts
 npm --prefix ui run build && node scripts/scan-ui-build.mjs
 ```
 
-`npm test` runs all 206 tests, including the Node-only SDK parity gate and the TASK-02 audit tests. `scripts/ens-verify.ts` re-reads the live Sepolia records and isolation evidence. `scripts/readiness.ts` checks RPC, contract bytecode, ENS records, and balances without signing or broadcasting.
+`npm test` runs all 212 tests, including the Node-only SDK parity gate and the TASK-02 audit tests. `scripts/ens-verify.ts` re-reads the live Sepolia records and isolation evidence. `scripts/readiness.ts` checks RPC, contract bytecode, ENS records, and balances without signing or broadcasting.
 
 ## On-chain evidence
 
@@ -106,13 +114,52 @@ npm --prefix ui run build && node scripts/scan-ui-build.mjs
 | `Permit2.approve(USDC, UR)` | [`0xf3a08da2cad67b012bd21eedb0fa31ac6afde17e1842c8fa7526709f446ee9ae`](https://sepolia.etherscan.io/tx/0xf3a08da2cad67b012bd21eedb0fa31ac6afde17e1842c8fa7526709f446ee9ae) |
 | Hardened swap | [`0x20ae60b9047bcb18bdae831104519fa1e75c0de9ae268a52bfbec83b22af1540`](https://sepolia.etherscan.io/tx/0x20ae60b9047bcb18bdae831104519fa1e75c0de9ae268a52bfbec83b22af1540) |
 
-## Limitations
+### Concordium TestNet identity & accountability plane
 
-- **Testnet only.** Sepolia `11155111`; no mainnet funds.
+All seven live transactions below are copied from `data/ccd-evidence.json` into the
+generated console provenance; none is typed by hand in the UI.
+
+| Item | Concordium transaction |
+| --- | --- |
+| Register agent `#1834` (`CIS-8004: 12802,0`) | [`ef7bb400…`](https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=ef7bb4004c0bba4e0ea6fbd71b53e3eb37e048bc4aba82346c26745858820056) |
+| `setAgentURI` — pin card v2 | [`6489d691…`](https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=6489d69178bcdc522fd51573faf1cac2443aa92c52682ef03a28b9fd012a0aac) |
+| `CIS-8.registerExternalKey` — bind `AGENT_A` | [`c0ae18cd…`](https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=c0ae18cdfbe4fd0c2454e01b7583abe58a9b3985ec031e23ebd363e9c117f0) |
+| `CIS-8004.setExternalReference` — publish CIS-8 reference | [`c35cce2d…`](https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=c35cce2d54135359f964f5517c4a3e37c2db81c8d39fcb14748024f861c896c3) |
+| Register canary `#1979` | [`3dcc48c6…`](https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=3dcc48c67195acb9b36e44c9d3fc803d9b0ff53b490ae76a93eee3daf3602b9a) |
+| Revoke canary `#1979` — live revoke proof | [`0271c3eb…`](https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=0271c3ebb1b189851e023584e5bf4321d7df4c3b9dea66cef28e1a3278c1f91b) |
+| `setMetadata` — anchor Article 12 Merkle root | [`c1cf6834…`](https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=c1cf683406da24670fc252bee43f7414652a6dbbb02c66b842cd0c6f340e3b41) |
+
+## Path to mainnet
+
+VeriGate is testnet-only today. Moving the Concordium identity plane to mainnet is a
+configuration change, not a contract rewrite: the CIS-8004 and CIS-8 modules are
+unchanged, and zero Rust contract changes are required.
+
+| Setting | TestNet (now) | MainNet (target) |
+| --- | --- | --- |
+| CIS-8004 contract index | `12802,0` | `10082,0` |
+| CIS-8 contract index | `12801,0` | `10081,0` |
+| Genesis hash | `4221332d34e1694168c2a0c0b3fd0f27…` | `9dd9ca4d…` |
+| gRPC endpoint | `https://grpc.testnet.concordium.com:20000` | `https://grpc.mainnet.concordium.com:20000` |
+| Explorer | `testnet.ccdscan.io` | `ccdscan.io` |
+| Sepolia execution plane | `eip155:11155111` | unchanged until an EVM mainnet deployment is funded |
+
+## Limitations & honest scope
+
+**Pre-existing (inherited MandateFleet) constraints**
+
 - **Single-hop redundancy.** `minHopPriceX36` is redundant with `amountOutMin` on a 1-hop route; it becomes load-bearing on multi-hop routes.
-- **Runtime decoder.** Pure-viem. Official `@uniswap/universal-router-sdk` V2_1_2 is the CI differential parity reference (264 checks, 0 mismatches).
+- **Runtime decoder.** Pure-viem. Official `@uniswap/universal-router-sdk` V2_1_2 is the CI differential parity reference (264 checks, 0 mismatches), never bundled into the browser.
 - **Draft ENSIPs.** ENSIP-25/26/28/31 are draft standards; pinned specs with retrieval dates are in `specs/DECISIONS.md`.
 - **Public RPC reads.** Browser reads depend on public Sepolia RPCs (multi-provider fallback + explicit `RECORDED — live RPC unavailable` fallback badge).
+
+**New in VeriGate (Concordium plane)**
+
+- **Testnet only.** Concordium TestNet plus Sepolia `11155111`; no mainnet funds.
+- **`x402Support: false`.** The hosted agent card explicitly disables x402 support; no payment claim is made.
+- **`setAgentWallet` skipped, recorded.** CIS-8004 `setAgentWallet` requires a Base58 Concordium account and an ed25519 proof; `AGENT_A` is an EVM key. The EVM key is proven through the CIS-8 external-key binding instead, and `tests/ccd/*` asserts the skip.
+- **`InvalidMetadata -7208` finding.** Storing the 32 raw Merkle-root bytes was rejected by the contract. The root is stored as UTF-8 ASCII hex at `verigate.audit.merkle_root` and read back as the same 64-character string (`MATCH`).
+- **Recorded Concordium reads.** The console renders recorded evidence from `data/ccd-evidence.json` and `data/audit-article12.json`; it does not open a live Concordium gRPC connection from the browser. Re-run `npm run export:ui` after re-capturing evidence.
 
 ## AI usage
 
